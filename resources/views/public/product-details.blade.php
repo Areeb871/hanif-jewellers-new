@@ -646,9 +646,14 @@
                         @php
                             $isRingSizeProduct = $product->requiresAsianRingSize();
                             $asianRingSizes = range(4, 27);
-                            $pricePositive = ($product->price ?? 0) > 0;
+                            $showRingSizeSelector = $isRingSizeProduct && $canShowPrice;
                         @endphp
+<<<<<<< HEAD
                          @if($isRingSizeProduct)
+=======
+
+                        @if($showRingSizeSelector)
+>>>>>>> areeb_v1
                             <div class="ring-size-panel" id="productSizePanel">
                                 <div class="ring-size-heading">
                                     <label for="productSizeToggle">Select - Asian Ring Size</label>
@@ -1985,8 +1990,13 @@
         }
 
         // ===== CART FUNCTIONALITY =====
+<<<<<<< HEAD
         // Check if product requires size selection (for gold bracelets, gold rings, and diamond rings)
                 const requiresSizeSelection = @json($isRingSizeProduct);
+=======
+        // Ring and supported gold-colour tags require an Asian ring size.
+        const requiresSizeSelection = @json($showRingSizeSelector);
+>>>>>>> areeb_v1
 
         const productSizePanel = document.getElementById('productSizePanel');
         const productSizeToggle = document.getElementById('productSizeToggle');

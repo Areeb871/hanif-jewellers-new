@@ -832,7 +832,7 @@
                     <div class="os-sub-filters-wrap">
                         <button type="button" class="os-filter-scroll-btn os-filter-scroll-prev" aria-label="Scroll filters left">&#8249;</button>
                         <div id="osSubFilters" class="os-sub-filters">
-                        <button type="button" class="filter-tag-btn" data-tags="ehed,gold_rings,diamond_rings">Rings</button>
+                        <button type="button" class="filter-tag-btn" data-tags="gold_rings,diamond_rings,ehed">Rings</button>
 
                 
                         <button type="button" class="filter-tag-btn" data-tags="gold_earrings,diamond_earrings,gold_tops">Earrings</button>
@@ -1275,7 +1275,7 @@
                 });
             </script>
       {{-- Dynamic Products Grid --}}
-<div class="row onlineStore os-products-grid">
+<div id="os-products" class="row onlineStore os-products-grid">
 
     @php
         $absoluteStart = ($products->perPage() * ($products->currentPage() - 1)) + 1;
@@ -1524,16 +1524,6 @@
         });
     })();
 
-    // Function to scroll to products section
-    function scrollToProducts() {
-        const productsSection = document.querySelector('.onlineStore');
-        if (productsSection) {
-            productsSection.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    }
 
     // Handle mobile video responsiveness
     function handleMobileVideoResize() {

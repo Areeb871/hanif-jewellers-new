@@ -41,6 +41,9 @@ Route::get('/pages/contact-us', [HomeController::class, 'contact_us'])->name('co
 Route::get('/pages/locator', [HomeController::class, 'locator']);
 Route::get('/pages/assurance', [HomeController::class, 'assurance']);
 Route::get('/pages/about-us', [HomeController::class, 'about_us']);
+Route::get('/pages/friends-of-the-brand', [HomeController::class, 'friendsOfTheBrand'])->name('friends-of-the-brand');
+Route::get('/pages/social-links', [HomeController::class, 'socialLinks'])->name('social-links');
+Route::get('/pages/social-links/{slug}', [HomeController::class, 'locationProfile'])->name('location-profile');
 Route::get('/pages/after-sale-services', [HomeController::class, 'after_sale_services']);
 Route::get('/pages/care-instructions', [HomeController::class, 'care_instructions']);
 Route::get('/forevermark', [HomeController::class, 'forevermark'])->name('forevermark');
@@ -48,6 +51,8 @@ Route::redirect('/contact-us', '/pages/contact-us', 301);
 Route::redirect('/locator', '/pages/locator', 301);
 Route::redirect('/assurance', '/pages/assurance', 301);
 Route::redirect('/about-us', '/pages/about-us', 301);
+Route::redirect('/friends-of-the-brand', '/pages/friends-of-the-brand', 301);
+Route::redirect('/social-links', '/pages/social-links', 301);
 Route::redirect('/after-sale-services', '/pages/after-sale-services', 301);
 Route::redirect('/care-instructions', '/pages/care-instructions', 301);
 Route::get('/collections/bovet', [HomeController::class, 'bovet']);
@@ -59,6 +64,8 @@ Route::redirect('cleopatra', '/collections/cleopatra', 301);
 // EHÉD Collection - shows only Rose Gold, White Gold, and Yellow Gold products
 Route::get('/collections/ehed', [HomeController::class, 'ehedCollection'])->name('collections.ehed');
 Route::get('collections/hasht', [HomeController::class, 'hasht'])->name('hasht');
+Route::get('collections/miras', [HomeController::class, 'miras'])->name('miras');
+Route::redirect('collections/Miras', '/collections/miras', 301);
 Route::get('collections/misterio', [HomeController::class, 'misterio'])->name('misterio');
 Route::get('collections/gohar', [HomeController::class, 'gohar'])->name('gohar');
 Route::get('collections/qaws-al-matar', [HomeController::class, 'qaws_al_matar'])->name('qaws-al-matar');

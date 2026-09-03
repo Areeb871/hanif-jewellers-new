@@ -119,6 +119,7 @@ class HomeController extends Controller
 
     // ✅ Dynamic: after Row3 (start from index 16 till end) in rows of 4
     $dynamicBottomRows = $allProducts->slice(16)->chunk(4);
+    $totalProducts = $allProducts->count();
 
     $subcategory = Subcategory::where(function ($q) {
             $q->whereRaw('LOWER(slug) = ?', ['haphazard'])
@@ -133,6 +134,7 @@ class HomeController extends Controller
         'bottomProductsRow2',
         'bottomProductsRow3',
         'dynamicBottomRows',
+        'totalProducts',
         'subcategory'
     ));
 }
@@ -1285,7 +1287,7 @@ public function Online_Shopping_Store(Request $request)
 
     // Default page: featured collections only (backend-only; not tied to filter buttons).
     if ($activeTags === '' && $useDefaults) {
-        $activeTags = 'Hania Amir,monalisa,heritage-jewellery,purelook,breathtaking,jewelphabets,ehed,hasht,onlinestoreeid,';
+        $activeTags = 'Hania Amir,breathtaking,monalisa,purelook,jewelphabets,ehed,selene,hasht,onlinestoreeid';
     }
 
     // Featured collections: subcategory slugs (primary) + tag aliases (fallback for ordering/filters).
@@ -2308,6 +2310,45 @@ public function Online_Shopping_Store(Request $request)
         $watchCategories = Categories::with('subcategories')->where('name', 'like', '%watch%')->get();
         return view('public.about-us', compact('categories', 'watchCategories'));
     }
+    public function friendsOfTheBrand()
+    {
+        $categories = Categories::with('subcategories')->where('name', 'not like', '%watch%')->get();
+        $watchCategories = Categories::with('subcategories')->where('name', 'like', '%watch%')->get();
+
+        return view('public.friends-of-the-brand', compact('categories', 'watchCategories'));
+    }
+    public function socialLinks()
+    {
+        $categories = Categories::with('subcategories')->where('name', 'not like', '%watch%')->get();
+        $watchCategories = Categories::with('subcategories')->where('name', 'like', '%watch%')->get();
+
+        return view('public.social-links', compact('categories', 'watchCategories'));
+    }
+
+    public function locationProfile($slug)
+    {
+        $locations = [
+            'dha' => ['name' => 'DHA Premium Store, Lahore', 'review_url' => 'https://g.page/r/CScW4gIKzKZPEAE/review'],
+            'mm-alam' => ['name' => 'MM Alam Flagship Store, Lahore', 'review_url' => 'https://g.page/r/CdiW7j5S5SMTEAE/review'],
+            'f6-islamabad' => ['name' => 'F6 Flagship Store, Islamabad', 'review_url' => 'https://g.page/r/CZ-bWf0KYjnDEAE/review'],
+            'serena-islamabad' => ['name' => 'Serena Exclusive Store, Islamabad', 'review_url' => 'https://g.page/r/CcQ6-lecmSrqEAE/review'],
+            'marriott-islamabad' => ['name' => 'Marriott Lifestyle Store, Islamabad', 'review_url' => 'https://g.page/r/CSJkqD4ZVsaTEAE/review'],
+            'dolmen-mall' => ['name' => 'Dolmen Premium Store, Lahore', 'review_url' => 'https://g.page/r/CYp_YF50r60TEAE/review'],
+            'dubai' => ['name' => 'Flagship Store, Dubai', 'review_url' => 'https://g.page/r/CbeYicQsEHflEAE/review'],
+            'franck-muller' => ['name' => 'Franck Muller Boutique, Lahore', 'review_url' => 'https://g.page/r/CViIXJGaBTPyEAE/review'],
+            'zartash-couture' => ['name' => 'Zartash Couture', 'review_url' => 'https://g.page/r/CWV3wNZpmaxFEAE/review'],
+        ];
+
+        if (!isset($locations[$slug])) {
+            abort(404);
+        }
+
+        $location = $locations[$slug];
+        $categories = Categories::with('subcategories')->where('name', 'not like', '%watch%')->get();
+        $watchCategories = Categories::with('subcategories')->where('name', 'like', '%watch%')->get();
+
+        return view('public.location-profile', compact('location', 'categories', 'watchCategories'));
+    }
     public function after_sale_services()
     {
         $categories = Categories::with('subcategories')->where('name', 'not like', '%watch%')->get();
@@ -3162,8 +3203,37 @@ public function ehedCollection(Request $request)
   public function hasht()
 {
     $subcategory = \App\Models\Subcategory::where('slug', 'hasht')->first();
+    $products = Products::with(['category', 'subcategory', 'images', 'tags'])
+        ->where('status', 'published')
+        ->whereHas('subcategory', function ($query) {
+            $query->whereRaw('LOWER(slug) = ?', ['hasht']);
+        })
+        ->orderBy('id')
+        ->get();
 
-    return view('public.hasht', compact('subcategory'));
+    return view('public.hasht', compact('subcategory', 'products'));
+}
+public function miras()
+{
+    $subcategory = \App\Models\Subcategory::whereRaw('LOWER(slug) = ?', ['miras'])
+        ->orWhereRaw('LOWER(name) = ?', ['miras'])
+        ->first();
+
+    $products = Products::with(['category', 'subcategory', 'images', 'tags'])
+        ->where('status', 'published')
+        ->whereHas('category', function ($qc) {
+            $qc->whereRaw('LOWER(name) = ?', ['jewellery']);
+        })
+        ->whereHas('subcategory', function ($qs) {
+            $qs->where(function ($query) {
+                $query->whereRaw('LOWER(name) = ?', ['miras'])
+                    ->orWhereRaw('LOWER(slug) = ?', ['miras']);
+            });
+        })
+        ->orderBy('id')
+        ->get();
+
+    return view('public.miras', compact('subcategory', 'products'));
 }
     public function misterio()
     {

@@ -338,6 +338,10 @@
   transition: transform .45s ease;
 }
 
+<<<<<<< HEAD
+=======
+/* Logo ALWAYS inside box */
+>>>>>>> areeb_v1
 .lux-logo{
   max-width: 100%;
   max-height: 100%;
@@ -382,6 +386,10 @@
 .lux-card:hover::before{ transform: scaleX(1); }
 .lux-card:hover::after{ transform: scaleY(1); }
 
+<<<<<<< HEAD
+=======
+/* Mobile: overlay stays visible so logo + tagline can be read without hover */
+>>>>>>> areeb_v1
 @media (max-width: 767px){
   .lux-hover{ opacity: .85; }
   .lux-box{
@@ -996,8 +1004,6 @@ towering peaks</div>
                                 <div class="lux-box">
                                     @if(!empty($product->hover_image))
                                         <img src="{{ asset($product->hover_image) }}" alt="{{ $product->name }}" class="lux-logo">
-                                    @else
-                                        <span class="text-dark fw-semibold text-center px-2">{{ $product->name }}</span>
                                     @endif
                                 </div>
                             </div>
@@ -1036,8 +1042,6 @@ towering peaks</div>
                                 <div class="lux-box">
                                     @if(!empty($product->hover_image))
                                         <img src="{{ asset($product->hover_image) }}" alt="{{ $product->name }}" class="lux-logo">
-                                    @else
-                                        <span class="text-dark fw-semibold text-center px-2">{{ $product->name }}</span>
                                     @endif
                                 </div>
                             </div>
