@@ -137,7 +137,7 @@
                         @if($item->discount_type === 'percentage')
                             {{ $item->discount_percentage }}% OFF
                         @else
-                            {{ $order->currencyCode() }} {{ number_format((float)$item->discount_amount, 0, '.', ',') }} OFF
+                            {{ $order->formattedAmount($item->discount_amount) }} OFF
                         @endif
                     </small>
                 @endif
@@ -182,13 +182,13 @@
 
                     <!-- <div class="mb-1">
                         <strong>Variant Price:</strong>
-                        {{ $order->currencyCode() }} {{ number_format((float)($options['variant_price'] ?? $item->unit_price), 0, '.', ',') }}
+                        {{ $order->formattedAmount($options['variant_price'] ?? $item->unit_price) }}
                     </div> -->
 
                     <!-- @if(!empty($options['old_price']))
                         <div class="mb-1">
                             <strong>Old Price:</strong>
-                            {{ $order->currencyCode() }} {{ number_format((float)$options['old_price'], 0, '.', ',') }}
+                            {{ $order->formattedAmount($options['old_price']) }}
                         </div>
                     @endif -->
 
@@ -223,13 +223,13 @@
             <td>
                 @if((float)($item->original_price ?? 0) > (float)($item->unit_price ?? 0))
                     <span class="text-muted text-decoration-line-through">
-                        {{ $order->currencyCode() }} {{ number_format(round((float)$item->original_price, -3), 0, '.', ',') }}
+                        {{ $order->formattedAmount($item->original_price) }}
                     </span>
                     <br>
                 @endif
 
                 <strong>
-                    {{ $order->currencyCode() }} {{ number_format(round((float)$item->unit_price, -3), 0, '.', ',') }}
+                    {{ $order->formattedAmount($item->unit_price) }}
                 </strong>
             </td>
 
@@ -241,7 +241,7 @@
             {{-- Total --}}
             <td>
                 <strong>
-                    {{ $order->currencyCode() }} {{ number_format(round((float)$item->total_price, -3), 0, '.', ',') }}
+                    {{ $order->formattedAmount($item->total_price) }}
                 </strong>
             </td>
         </tr>
@@ -317,16 +317,16 @@
                                 <div class="card-body">
                                     <div class="d-flex justify-content-between mb-2">
                                         <span>Subtotal:</span>
-                                        <span>{{ $order->currencyCode() }}{{ number_format(round($order->subtotal,-3), 2) }}</span>
+                                        <span>{{ $order->formattedAmount($order->subtotal) }}</span>
                                     </div>
                                     <div class="d-flex justify-content-between mb-2">
                                         <span>Shipping:</span>
-                                        <span>{{ $order->currencyCode() }}{{ number_format(round($order->shipping_cost,-3), 2) }}</span>
+                                        <span>{{ $order->formattedAmount($order->shipping_cost) }}</span>
                                     </div>
                                     <hr>
                                     <div class="d-flex justify-content-between">
                                         <strong>Total:</strong>
-                                        <strong>{{ $order->currencyCode() }}{{ number_format(round($order->total_amount,-3), 2) }}</strong>
+                                        <strong>{{ $order->formattedAmount($order->total_amount) }}</strong>
                                     </div>
                                 </div>
                             </div>

@@ -58,14 +58,29 @@ class Order extends Model
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * Get the full name of the customer
-     */
     public function currencyCode(): string
     {
         return strtoupper((string) ($this->currency ?: 'PKR')) === 'AED' ? 'AED' : 'PKR';
     }
 
+    public function marketKey(): string
+    {
+        return $this->currencyCode() === 'AED' ? 'uae' : 'pk';
+    }
+
+    public function displayAmount(float|int|null $amount): float
+    {
+        return Products::roundDisplayPrice((float) ($amount ?? 0), $this->marketKey());
+    }
+
+    public function formattedAmount(float|int|null $amount): string
+    {
+        return $this->currencyCode().' '.number_format($this->displayAmount($amount), 0, '.', ',');
+    }
+
+    /**
+     * Get the full name of the customer
+     */
     public function getFullNameAttribute(): string
     {
         $name = $this->first_name . ' ' . $this->last_name;

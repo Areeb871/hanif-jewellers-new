@@ -93,7 +93,7 @@
         <img class="hasht-mobile__image" src="{{ asset($story['mobile_image']) }}" alt="Hasht {{ ucfirst(strtolower($story['name'])) }} pendant" loading="{{ $index === 0 ? 'eager' : 'lazy' }}">
         @if($index === 0)
             <div class="hasht-mobile__content">
-                <h2 class="hasht-mobile__title">HASHT {{ $story['name'] }}</h2>
+                <h2 class="hasht-mobile__title">{{ $story['name'] }}</h2>
                 <div class="hasht-mobile__copy-wrap">
                     @foreach((array) $story['copy'] as $paragraph)
                         <p class="hasht-mobile__copy">{{ $paragraph }}</p>

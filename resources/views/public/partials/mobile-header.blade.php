@@ -376,10 +376,15 @@
 
     header.mobile-header-main > .mobile-header-main .row {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        grid-template-columns: auto minmax(0, 1fr) auto;
         align-items: center;
         margin-left: 0;
         margin-right: 0;
+    }
+
+    header.mobile-header-main .mobile-logo {
+        max-width: 100px;
+        height: 28px;
     }
 
     header.mobile-header-main > .mobile-header-main .row > [class*="col-"] {
@@ -404,6 +409,20 @@
     header.mobile-header-main .mobile-nav-icons {
         gap: 6px !important;
         justify-content: flex-end !important;
+        flex-wrap: nowrap;
+    }
+
+    header.mobile-header-main .mobile-nav-icons .hj-lang-switch {
+        gap: 4px;
+        flex-shrink: 0;
+        color: #111;
+        font-size: 10px;
+        letter-spacing: 0.4px;
+    }
+
+    header.mobile-header-main .mobile-nav-icons .hj-lang-switch button {
+        padding: 2px 0;
+        min-height: 28px;
     }
 
     header.mobile-header-main .mobile-nav-icon {
@@ -543,6 +562,8 @@
 
                     @include('public.partials.gold-prices-menu')
 
+                    @include('public.partials.language-switch')
+
                     <!-- Search (same modal as desktop) -->
                     <a href="#"
                        class="mobile-nav-icon"
@@ -573,9 +594,6 @@
                 </div>
             </div>
 
-        </div>
-        <div class="hj-lang-mobile-bar">
-            @include('public.partials.language-switch')
         </div>
     </div>
 </div>
