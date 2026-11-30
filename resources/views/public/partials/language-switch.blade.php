@@ -8,7 +8,7 @@
 <form action="{{ route('locale.set') }}" method="POST" class="hj-lang-switch" aria-label="{{ $isAr ? 'الدولة واللغة' : 'Country / Language' }}">
     @csrf
     @if($isPk)
-        <button type="submit" name="choice" value="pk" class="is-active" lang="en" title="Pakistan · PK">PK</button>
+        <button type="submit" name="choice" value="pk" class="is-active" lang="en" title="Pakistan · PK">PAK</button>
     @else
         <button type="submit" name="choice" value="uae" class="{{ $isUaeEn ? 'is-active' : '' }}" lang="en" title="UAE · AED">UAE</button>
         <span class="hj-lang-divider" aria-hidden="true">|</span>

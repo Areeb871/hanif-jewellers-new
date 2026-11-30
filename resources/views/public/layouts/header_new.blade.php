@@ -848,6 +848,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           background: transparent !important;
         }
 
+        header.mobile-header-main .mobile-nav-icons .hj-lang-switch,
+        header.mobile-header-main .mobile-nav-icons .hj-lang-switch button {
+          color: #ffffff !important;
+        }
+
         header.mobile-header-main .mobile-menu-toggle:hover,
         header.mobile-header-main .mobile-nav-icon:hover {
           background: transparent !important;
@@ -866,6 +871,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
 
         header.mobile-header-main.hero-passed .mobile-nav-icon {
+          color: #000000 !important;
+        }
+
+        header.mobile-header-main.hero-passed .mobile-nav-icons .hj-lang-switch,
+        header.mobile-header-main.hero-passed .mobile-nav-icons .hj-lang-switch button {
           color: #000000 !important;
         }
 
