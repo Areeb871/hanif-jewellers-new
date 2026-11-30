@@ -309,11 +309,7 @@
     z-index: 3;
 }
 
-<<<<<<< HEAD
 .home-hero-scroll ~ .homepage-background-video + .watch {
-=======
-.home-hero-scroll + .watch {
->>>>>>> origin/main
     margin-top: calc(var(--hero-scroll, 70vh) * -1);
     background-color: #f6f3ee;
 }
@@ -397,14 +393,7 @@
   transition: transform .45s ease;
 }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 /* Logo ALWAYS inside box */
->>>>>>> areeb_v1
-=======
-/* Logo ALWAYS inside box */
->>>>>>> 7580b4362a52647bb1002f91b2002b40627855ab
 .lux-logo{
   width: 100%;
   height: 100%;
@@ -450,14 +439,7 @@
 .lux-card:hover::before{ transform: scaleX(1); }
 .lux-card:hover::after{ transform: scaleY(1); }
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 /* Mobile: overlay stays visible so logo + tagline can be read without hover */
->>>>>>> areeb_v1
-=======
-/* Mobile: overlay stays visible so logo + tagline can be read without hover */
->>>>>>> 7580b4362a52647bb1002f91b2002b40627855ab
 @media (max-width: 767px){
   .lux-hover{ opacity: .85; }
   .lux-box{
@@ -892,11 +874,7 @@ section.watch .card:hover {
     font-weight: 300;
     margin: 0;
     padding: 80px 0;
-<<<<<<< HEAD
     color: white;
-=======
-    color: #111;
->>>>>>> origin/main
 }
 
 .watch-brands-section {
@@ -1009,11 +987,7 @@ culminating in a true resemblance of experience pure art.</div>
 <div class="home-hero-scroll">
 <section class="custom-banner d-none d-md-block">
     <video class="custom-banner-video" autoplay muted loop playsinline>
-<<<<<<< HEAD
         <source src="{{ asset('assets/f_assets/image/watches/FMPK-banner.mp4') }}" type="video/mp4">
-=======
-        <source src="{{ asset('assets/f_assets/image/homepage video/desktop ayeza.mp4') }}" type="video/mp4">
->>>>>>> origin/main
         Your browser does not support the video tag.
     </video>
 </section>
@@ -1054,11 +1028,7 @@ towering peaks</div>
 <section class="home-hero-mobile d-block d-md-none">
   <div class="mobileStackImgWrap">
   <video class="mobileStackVideo" autoplay muted loop playsinline preload="metadata">
-<<<<<<< HEAD
     <source src="{{ asset('assets/f_assets/image/watches/FMPK-banner.mp4') }}" type="video/mp4">
-=======
-    <source src="{{ asset('assets/f_assets/image/homepage video/mobile ayeza.mp4') }}" type="video/mp4">
->>>>>>> origin/main
   </video>
   
   
@@ -1081,14 +1051,10 @@ towering peaks</div>
 <a href="/collections/franck-muller" class="custom-banner-btn-new d-inline-block d-md-none">{{ __('site.discover_more') }}</a>
     <div class="home-hero-runway" aria-hidden="true"></div>
 </div>
-<<<<<<< HEAD
-
 <video class="homepage-background-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
     <source src="{{ asset('assets/f_assets/image/Background.webm') }}" type="video/mp4">
 </video>
 
-=======
->>>>>>> origin/main
     <!-- Watches / Featured Products Scroller (unified responsive) -->
     <section class="onlineStore watch" style="background-color:#f6f3ee;">
         <div class="watch-slider-viewport">
@@ -2191,11 +2157,6 @@ document.addEventListener('DOMContentLoaded', () => {
   width: 100%;
   margin: 0;
   padding: 0 12px;
-<<<<<<< HEAD
-  /* background: #fff; */
-=======
-  background: #fff;
->>>>>>> origin/main
 }
 
 .brand-editorial__item{
@@ -2231,11 +2192,7 @@ document.addEventListener('DOMContentLoaded', () => {
   letter-spacing: 0.22em;
   line-height: 1.4;
   text-transform: uppercase;
-<<<<<<< HEAD
   color: white;
-=======
-  color: #111;
->>>>>>> origin/main
 }
 
 .brand-editorial__text{
@@ -2247,19 +2204,11 @@ document.addEventListener('DOMContentLoaded', () => {
   font-weight: 400;
   line-height: 1.65;
   text-align: center;
-<<<<<<< HEAD
   color: white;
 }
 
 .brand-editorial__link{
   color: white;
-=======
-  color: #6d6d6d;
-}
-
-.brand-editorial__link{
-  color: #111;
->>>>>>> origin/main
   font-family: "poppins", sans-serif;
   font-size: 15px;
   line-height: 1.4;
@@ -2275,11 +2224,7 @@ document.addEventListener('DOMContentLoaded', () => {
   justify-content: center;
   margin-top: 6px;
   padding: 12px 22px;
-<<<<<<< HEAD
   border: 1px solid white;
-=======
-  border: 1px solid #111;
->>>>>>> origin/main
   text-decoration: none;
 }
 

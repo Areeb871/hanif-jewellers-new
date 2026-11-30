@@ -677,16 +677,7 @@
                             };
                             $useEasternSizes = app()->getLocale() === 'ar';
                         @endphp
-<<<<<<< HEAD
-<<<<<<< HEAD
-                         @if($isRingSizeProduct)
-=======
-
                         @if($showRingSizeSelector)
->>>>>>> areeb_v1
-=======
-                        @if($showRingSizeSelector)
->>>>>>> 7580b4362a52647bb1002f91b2002b40627855ab
                             <div class="ring-size-panel" id="productSizePanel">
                                 <div class="ring-size-heading">
                                     <label for="productSizeToggle">{{ __('site.select_asian_ring_size') }}</label>
@@ -2116,18 +2107,8 @@
         }
 
         // ===== CART FUNCTIONALITY =====
-<<<<<<< HEAD
-<<<<<<< HEAD
-        // Check if product requires size selection (for gold bracelets, gold rings, and diamond rings)
-                const requiresSizeSelection = @json($isRingSizeProduct);
-=======
         // Ring and supported gold-colour tags require an Asian ring size.
         const requiresSizeSelection = @json($showRingSizeSelector);
->>>>>>> areeb_v1
-=======
-        // Ring and supported gold-colour tags require an Asian ring size.
-        const requiresSizeSelection = @json($showRingSizeSelector);
->>>>>>> 7580b4362a52647bb1002f91b2002b40627855ab
 
         const productSizePanel = document.getElementById('productSizePanel');
         const productSizeToggle = document.getElementById('productSizeToggle');

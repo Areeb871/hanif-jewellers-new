@@ -1321,11 +1321,7 @@ public function Online_Shopping_Store(Request $request)
 
     // Default page: featured collections only (backend-only; not tied to filter buttons).
     if ($activeTags === '' && $useDefaults) {
-<<<<<<< HEAD
-        $activeTags = 'Hania Amir,breathtaking,monalisa,purelook,jewelphabets,ehed,selene,hasht,onlinestoreeid';
-=======
         $activeTags = 'Hania Amir,miras,breathtaking,monalisa,purelook,jewelphabets,ehed,selene,hasht,onlinestoreeid';
->>>>>>> 7580b4362a52647bb1002f91b2002b40627855ab
     }
 
     // Featured collections: subcategory slugs (primary) + tag aliases (fallback for ordering/filters).

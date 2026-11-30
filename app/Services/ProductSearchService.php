@@ -20,11 +20,7 @@ class ProductSearchService
             ->get()
             ->map(fn (Subcategory $subcategory) => $this->mapCollection($subcategory));
 
-<<<<<<< HEAD
         $products = Products::with(['images', 'category:id,name,slug'])
-=======
-        $products = Products::with(['images', 'category'])
->>>>>>> origin/main
             ->where('status', 'published')
             ->select(
                 'id',
@@ -37,11 +33,7 @@ class ProductSearchService
                 'hover_image',
                 'description',
                 'online_store_description',
-<<<<<<< HEAD
                 'uae_online_store_description',
-=======
-                'category_id',
->>>>>>> origin/main
                 'subcategory_id'
             )
             ->orderBy('name')
@@ -92,11 +84,7 @@ class ProductSearchService
         ];
 
         $url = route('product.details', ['slug' => $product->slug]);
-<<<<<<< HEAD
-        if ($isStoreProduct) {
-=======
-        if ($forStore && !$product->isWatchProduct()) {
->>>>>>> origin/main
+        if ($isStoreProduct && ! $product->isWatchProduct()) {
             $url .= '?store=1';
         }
 
