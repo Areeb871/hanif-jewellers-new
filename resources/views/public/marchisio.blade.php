@@ -214,11 +214,7 @@ html, body{
     <div class="row g-3 py-5 d-none d-md-flex">
         <div class="col-md-6 justify-content-center d-flex align-items-center">
             <div class="text-center my-5 collection-text">
-                <p>
-                    For The Modern Urban Man
-                    Since 1859 Marchisio has been creating
-                    trend setting, fabulously designed and hand-crafted, breath-taking pieces of jewellery, that at a glance can be mistaken for lace, must-have contemporary pieces that have fascinated connoisseurs for ages.
-                </p>
+                <p>{{ __('site.marchisio_copy') }}</p>
             </div>
         </div>
 
@@ -280,11 +276,7 @@ html, body{
 
     <div class="d-md-none mb-4">
         <div class="text-center collection-text">
-            <p>
-                For The Modern Urban Man
-                Since 1859 Marchisio has been creating
-                trend setting, fabulously designed and hand-crafted, breath-taking pieces of jewellery, that at a glance can be mistaken for lace, must-have contemporary pieces that have fascinated connoisseurs for ages.
-            </p>
+            <p>{{ __('site.marchisio_copy') }}</p>
         </div>
     </div>
 

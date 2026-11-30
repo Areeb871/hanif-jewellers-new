@@ -25,6 +25,7 @@ class Order extends Model
         'zip_code',
         'delivery_option',
         'payment_method',
+        'currency',
         'payment_receipt',
         'payment_status',
         'order_notes',
@@ -55,6 +56,26 @@ class Order extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function currencyCode(): string
+    {
+        return strtoupper((string) ($this->currency ?: 'PKR')) === 'AED' ? 'AED' : 'PKR';
+    }
+
+    public function marketKey(): string
+    {
+        return $this->currencyCode() === 'AED' ? 'uae' : 'pk';
+    }
+
+    public function displayAmount(float|int|null $amount): float
+    {
+        return Products::roundDisplayPrice((float) ($amount ?? 0), $this->marketKey());
+    }
+
+    public function formattedAmount(float|int|null $amount): string
+    {
+        return $this->currencyCode().' '.number_format($this->displayAmount($amount), 0, '.', ',');
     }
 
     /**

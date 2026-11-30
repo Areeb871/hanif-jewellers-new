@@ -36,6 +36,55 @@ Route::post('/login-user', [AuthController::class, 'loginUser'])->name('login-us
 
 Route::get('/', [HomeController::class, 'index'])->name('index');
 Route::post('/set-currency', [CurrencyController::class, 'set'])->name('set.currency');
+Route::post('/locale', function (Request $request) {
+    // Presets: PK (default English/PKR), UAE (English/AED), عربي (Arabic/UAE).
+    $choice = $request->input('choice');
+
+    if ($choice === null) {
+        // Backward compatible: old EN/AR buttons
+        $locale = $request->input('locale', 'en');
+        abort_unless(in_array($locale, ['en', 'ar'], true), 422);
+        $choice = $locale === 'ar' ? 'ar' : 'pk';
+    }
+
+    abort_unless(in_array($choice, ['pk', 'uae', 'ar'], true), 422);
+
+    [$locale, $market] = match ($choice) {
+        'uae' => ['en', 'uae'],
+        'ar' => ['ar', 'uae'],
+        default => ['en', 'pk'],
+    };
+
+    $isAuto = $request->input('source') === 'auto';
+
+    $request->session()->put('locale', $locale);
+    $request->session()->put('market', $market);
+    $request->session()->put('market_source', $isAuto ? 'geo' : 'manual');
+    $request->session()->save();
+
+    $region = $choice === 'ar' ? 'ar' : ($choice === 'uae' ? 'uae' : 'pk');
+    $referer = (string) $request->headers->get('referer', '');
+    $autoQuery = $isAuto ? '&auto=1' : '';
+
+    // Always land on a region URL so live/CDN caches of "/" cannot keep
+    // serving the Pakistan homepage after UAE or Arabic is selected.
+    if (str_contains($referer, '/locator') || str_contains($referer, '/social-links')) {
+        $target = $referer;
+        $separator = str_contains($target, '?') ? '&' : '?';
+        if (! str_contains($target, 'region=')) {
+            $target .= $separator.'region='.$region;
+        } else {
+            $target = preg_replace('/([?&])region=[^&]*/', '${1}region='.$region, $target) ?: $target;
+        }
+        if ($isAuto && ! str_contains($target, 'auto=')) {
+            $target .= (str_contains($target, '?') ? '&' : '?').'auto=1';
+        }
+
+        return redirect()->to($target);
+    }
+
+    return redirect()->to(url('/').'?region='.$region.$autoQuery);
+})->name('locale.set');
 Route::get('/collections/online-shopping-store', [HomeController::class, 'Online_Shopping_Store']);
 Route::get('/pages/contact-us', [HomeController::class, 'contact_us'])->name('contact-us');
 Route::get('/pages/locator', [HomeController::class, 'locator']);
@@ -46,6 +95,8 @@ Route::get('/pages/social-links', [HomeController::class, 'socialLinks'])->name(
 Route::get('/pages/social-links/{slug}', [HomeController::class, 'locationProfile'])->name('location-profile');
 Route::get('/pages/after-sale-services', [HomeController::class, 'after_sale_services']);
 Route::get('/pages/care-instructions', [HomeController::class, 'care_instructions']);
+Route::get('/pages/hanif-vault', [HomeController::class, 'hanifVault'])->name('hanif-vault');
+Route::get('/pages/hanif-gold-exchange', [HomeController::class, 'hanifGoldExchange'])->name('hanif-gold-exchange');
 Route::get('/forevermark', [HomeController::class, 'forevermark'])->name('forevermark');
 Route::redirect('/contact-us', '/pages/contact-us', 301);
 Route::redirect('/locator', '/pages/locator', 301);
@@ -67,6 +118,12 @@ Route::get('collections/hasht', [HomeController::class, 'hasht'])->name('hasht')
 Route::get('collections/miras', [HomeController::class, 'miras'])->name('miras');
 Route::redirect('collections/Miras', '/collections/miras', 301);
 Route::get('collections/misterio', [HomeController::class, 'misterio'])->name('misterio');
+<<<<<<< HEAD
+Route::get('collections/momentu', [HomeController::class, 'momentu'])->name('collections.momentu');
+Route::get('collections/timeless-jewels', [HomeController::class, 'timeless_jewels'])->name('timeless-jewels');
+=======
+Route::get('collections/momento', [HomeController::class, 'momentu'])->name('momento');
+>>>>>>> origin/main
 Route::get('collections/gohar', [HomeController::class, 'gohar'])->name('gohar');
 Route::get('collections/qaws-al-matar', [HomeController::class, 'qaws_al_matar'])->name('qaws-al-matar');
 Route::get('collections/marchisio', [HomeController::class, 'marchisio'])->name('marchisio');
@@ -97,6 +154,11 @@ Route::get('/collections/divine-treasures', [HomeController::class, 'divineTreas
 Route::get('/collections/haphazard', [HomeController::class, 'haphazard_new'])->name('collections.haphazard_new');
 Route::get('/collections/nagar', [HomeController::class, 'nagar'])->name('collections.nagar');
 Route::get('/solitaire-old', [HomeController::class, 'solitaire_new'])->name('collections.solitaire_new');
+Route::redirect('/solitaire-old', '/solitaire', 301);
+Route::redirect('/collections/solitaire', '/solitaire', 301);
+
+Route::redirect('/collections/online-jewellery-sales', '/collections/online-shopping-store', 301);
+
 // Route::get('/collection/qaws-al-matar', [HomeController::class, 'qaws_al_matar_collection'])->name('qaws-al-matar-collection-page');
 // Specific collection routes must be defined BEFORE the generic wildcard
 
@@ -261,10 +323,14 @@ Route::middleware(['web', 'auth'])->prefix('admin')->group(function () {
     // Gold rate settings
     Route::get('/gold-rates', [GoldRateController::class, 'index'])->name('admin.gold-rates.index');
     Route::post('/gold-rates', [GoldRateController::class, 'update'])->name('admin.gold-rates.update');
+    Route::get('/gold-rates-uae', [GoldRateController::class, 'indexUae'])->name('admin.gold-rates-uae.index');
+    Route::post('/gold-rates-uae', [GoldRateController::class, 'updateUae'])->name('admin.gold-rates-uae.update');
 
-    // Diamond rate settings (admin storage only; does not change product pricing yet)
+    // Diamond rate settings — Pakistan (PKR) and Dubai / UAE (AED)
     Route::get('/diamond-rates', [DiamondRateController::class, 'index'])->name('admin.diamond-rates.index');
     Route::post('/diamond-rates', [DiamondRateController::class, 'update'])->name('admin.diamond-rates.update');
+    Route::get('/diamond-rates-uae', [DiamondRateController::class, 'indexUae'])->name('admin.diamond-rates-uae.index');
+    Route::post('/diamond-rates-uae', [DiamondRateController::class, 'updateUae'])->name('admin.diamond-rates-uae.update');
 
     // Watch pricing settings by watch subcategory
     Route::get('/watch-pricing', [WatchPricingController::class, 'index'])->name('admin.watch-pricing.index');

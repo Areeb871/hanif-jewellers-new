@@ -19,11 +19,38 @@
                         })->first();
                         $url = $customRoutes[$collectionName] ?? ($collection ? route('subcategory', ['subcategory' => $collection->slug]) : '#');
                         $name = $collection ? $collection->name : $collectionName;
+                        $collectionLabels = [
+                            'EHED' => __('site.col_ehed'),
+                            'CLEOPATRA' => __('site.col_cleopatra'),
+                            'GOHAR' => __('site.col_gohar'),
+                            'HASHT' => __('site.dxb_hasht_title'),
+                            'QAWS-AL-MATAR' => __('site.col_qaws'),
+                            'MARCHISIO' => __('site.col_marchisio'),
+                            'TIMLESS JEWELS' => __('site.col_timeless_menu'),
+                            'GEHNAWA' => __('site.col_gehnawa'),
+                            'NAVRATAN' => __('site.col_navratan'),
+                            'TAJ MAHAL' => __('site.col_taj'),
+                            'GULPOSH' => __('site.col_gulposh'),
+                            'PURE LOCK' => __('site.col_pure_lock'),
+                            'MOMENTU' => 'MOMENTU',
+                            'NAGAR' => __('site.col_nagar'),
+                            'HAPHAZARD' => __('site.col_haphazard'),
+                            'HERITAGE' => __('site.col_heritage'),
+                            'DIVINE TREASURES' => __('site.col_divine'),
+                            'JEWELPHABETS' => __('site.col_jewelphabets'),
+                            'MONA LISA' => __('site.col_mona'),
+                            'SELENE' => __('site.col_selene'),
+                            'MIRAS' => __('site.col_miras'),
+                        ];
+                        $collectionLabel = $collectionLabels[$collectionName] ?? $collectionName;
+                        if (app()->getLocale() !== 'ar') {
+                            $collectionLabel = $collectionName;
+                        }
                     @endphp
                     @if($collection)
                         <a class="collection-card" href="{{ $url }}">
-                            <img src="{{ asset('assets/f_assets/image/jewelry-collection-logos/' . $name . '.jpg') }}" class="collection-card-img" alt="{{ $collectionName }}">
-                            <div class="collection-card-title">{{ $collectionName }}</div>
+                            <img src="{{ asset('assets/f_assets/image/jewelry-collection-logos/' . $name . '.jpg') }}" class="collection-card-img" alt="{{ $collectionName }}" width="1080" height="511" loading="lazy" decoding="async">
+                            <div class="collection-card-title">{{ $collectionLabel }}</div>
                         </a>
                     @endif
                 @endforeach
@@ -32,4 +59,4 @@
         
         @include('public.partials.mobile-offcanvas-footer')
     </div>
-</div> 
+</div>

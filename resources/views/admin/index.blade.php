@@ -232,7 +232,7 @@
                                         </a>
                                     </td>
                                     <td>{{ $order->full_name }}</td>
-                                    <td>${{ number_format($order->total_amount, 2) }}</td>
+                                    <td>{{ $order->formattedAmount($order->total_amount) }}</td>
                                     <td>
                                         @switch($order->status)
                                             @case('pending')

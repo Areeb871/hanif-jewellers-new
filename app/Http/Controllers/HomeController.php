@@ -476,34 +476,54 @@ $products = Products::with(['category', 'subcategory', 'images', 'tags'])
 
         // Optional sorting
         $sort = request('sort');
-                $productsQuery->pinnedFirst();
-        switch ($sort) {
-            case 'az':
-                $productsQuery->orderBy('name', 'asc');
-                break;
-            case 'za':
-                $productsQuery->orderBy('name', 'desc');
-                break;
-            case 'price_low_high':
-                $productsQuery->orderByRaw('CAST(price AS DECIMAL(15,2)) ASC');
-                break;
-            case 'price_high_low':
-                $productsQuery->orderByRaw('CAST(price AS DECIMAL(15,2)) DESC');
-                break;
-            case 'new_old':
-                $productsQuery->orderBy('created_at', 'desc');
-                break;
-            case 'old_new':
-                $productsQuery->orderBy('created_at', 'asc');
-                break;
-            default:
-                $productsQuery->orderByDesc('created_at');
+        $productsQuery->pinnedFirst();
+        $isPriceSort = in_array($sort, ['price_low_high', 'price_high_low'], true);
+
+        if (!$isPriceSort) {
+            switch ($sort) {
+                case 'az':
+                    $productsQuery->orderBy('name', 'asc');
+                    break;
+                case 'za':
+                    $productsQuery->orderBy('name', 'desc');
+                    break;
+                case 'new_old':
+                    $productsQuery->orderBy('created_at', 'desc');
+                    break;
+                case 'old_new':
+                    $productsQuery->orderBy('created_at', 'asc');
+                    break;
+                default:
+                    $productsQuery->orderByDesc('created_at');
+            }
+
+            $products = $productsQuery->paginate(20)->withQueryString();
+        } else {
+            // Sort by displayed watch price (not DB price column)
+            $sorted = $productsQuery
+                ->with(['category', 'subcategory.watchPricingSetting', 'images', 'tags'])
+                ->get();
+
+            $sorted = $sort === 'price_low_high'
+                ? $sorted->sortBy(fn ($p) => (float) $p->displayPrice())->values()
+                : $sorted->sortByDesc(fn ($p) => (float) $p->displayPrice())->values();
+
+            $perPage = 20;
+            $page = LengthAwarePaginator::resolveCurrentPage() ?: 1;
+            $products = new LengthAwarePaginator(
+                $sorted->forPage($page, $perPage)->values(),
+                $sorted->count(),
+                $perPage,
+                $page,
+                [
+                    'path' => request()->url(),
+                    'query' => request()->query(),
+                ]
+            );
         }
 
-        $products = $productsQuery->paginate(20)->withQueryString();
-
         // Get total count of filtered products (not just current page)
-        $totalFilteredProducts = $productsQuery->count();
+        $totalFilteredProducts = $products->total();
         $currentPageProducts = $products->count();
         $totalProducts = $products->total();
 
@@ -514,8 +534,7 @@ $products = Products::with(['category', 'subcategory', 'images', 'tags'])
             'total_products' => $totalProducts,
             'current_page' => $products->currentPage(),
             'last_page' => $products->lastPage(),
-            'query_sql' => $productsQuery->toSql(),
-            'query_bindings' => $productsQuery->getBindings()
+            'sort' => $sort,
         ]);
 
         $mauriceLacroixSubcategory = $mauriceLacroixSubcat;
@@ -684,39 +703,54 @@ public function index()
             ->take($perCategory)
             ->get();
 
-        // Interleave: Jewellery, Watch, Jewellery, Watch
-        $products = collect();
-        $max = max($jewellery->count(), $mixedWatches->count());
+        $isUae = Products::currentMarket() === 'uae'
+            || app()->getLocale() === 'ar'
+            || in_array(request()->query('region'), ['uae', 'ar'], true);
 
-        for ($i = 0; $i < $max; $i++) {
-            if (isset($jewellery[$i])) {
-                $products->push($jewellery[$i]);
+        // UAE: jewellery only (no watches). PK: interleave jewellery + watches.
+        if ($isUae) {
+            $products = $jewellery->values();
+            $watches = collect();
+        } else {
+            $products = collect();
+            $max = max($jewellery->count(), $mixedWatches->count());
+
+            for ($i = 0; $i < $max; $i++) {
+                if (isset($jewellery[$i])) {
+                    $products->push($jewellery[$i]);
+                }
+
+                if (isset($mixedWatches[$i])) {
+                    $products->push($mixedWatches[$i]);
+                }
             }
 
-            if (isset($mixedWatches[$i])) {
-                $products->push($mixedWatches[$i]);
-            }
+            $products = $products->values();
+
+            $watches = Products::with('category', 'subcategory')
+                ->where([
+                    ['status', 'published'],
+                    ['is_featured', 1],
+                    ['category_id', 3]
+                ])
+                ->get();
         }
 
-        // Reset keys
-        $products = $products->values();
+        $homeView = $isUae
+            ? 'public.index_dubai'
+            : 'public.index';
 
-        // All featured watches section
-        $watches = Products::with('category', 'subcategory')
-            ->where([
-                ['status', 'published'],
-                ['is_featured', 1],
-                ['category_id', 3]
-            ])
-            ->get();
-
-        return view('public.index', compact(
-            'categories',
-            'products',
-            'watchCategories',
-            'watches',
-            'products_new'
-        ));
+        return response()
+            ->view($homeView, compact(
+                'categories',
+                'products',
+                'watchCategories',
+                'watches',
+                'products_new'
+            ))
+            ->header('Cache-Control', 'private, no-store, no-cache, must-revalidate')
+            ->header('Pragma', 'no-cache')
+            ->header('Vary', 'Cookie, CF-IPCountry, CloudFront-Viewer-Country');
 
     } catch (\Throwable $th) {
         return response()->json([
@@ -1287,7 +1321,11 @@ public function Online_Shopping_Store(Request $request)
 
     // Default page: featured collections only (backend-only; not tied to filter buttons).
     if ($activeTags === '' && $useDefaults) {
+<<<<<<< HEAD
         $activeTags = 'Hania Amir,breathtaking,monalisa,purelook,jewelphabets,ehed,selene,hasht,onlinestoreeid';
+=======
+        $activeTags = 'Hania Amir,miras,breathtaking,monalisa,purelook,jewelphabets,ehed,selene,hasht,onlinestoreeid';
+>>>>>>> 7580b4362a52647bb1002f91b2002b40627855ab
     }
 
     // Featured collections: subcategory slugs (primary) + tag aliases (fallback for ordering/filters).
@@ -2296,7 +2334,9 @@ public function Online_Shopping_Store(Request $request)
     {
         $categories = Categories::with('subcategories')->where('name', 'not like', '%watch%')->get();
         $watchCategories = Categories::with('subcategories')->where('name', 'like', '%watch%')->get();
-        return view('public.locator', compact('categories', 'watchCategories'));
+        $market = \App\Models\Products::currentMarket();
+
+        return view('public.locator', compact('categories', 'watchCategories', 'market'));
     }
     public function assurance()
     {
@@ -2321,25 +2361,31 @@ public function Online_Shopping_Store(Request $request)
     {
         $categories = Categories::with('subcategories')->where('name', 'not like', '%watch%')->get();
         $watchCategories = Categories::with('subcategories')->where('name', 'like', '%watch%')->get();
+        $market = \App\Models\Products::currentMarket();
 
-        return view('public.social-links', compact('categories', 'watchCategories'));
+        return view('public.social-links', compact('categories', 'watchCategories', 'market'));
     }
 
     public function locationProfile($slug)
     {
         $locations = [
-            'dha' => ['name' => 'DHA Premium Store, Lahore', 'review_url' => 'https://g.page/r/CScW4gIKzKZPEAE/review'],
-            'mm-alam' => ['name' => 'MM Alam Flagship Store, Lahore', 'review_url' => 'https://g.page/r/CdiW7j5S5SMTEAE/review'],
-            'f6-islamabad' => ['name' => 'F6 Flagship Store, Islamabad', 'review_url' => 'https://g.page/r/CZ-bWf0KYjnDEAE/review'],
-            'serena-islamabad' => ['name' => 'Serena Exclusive Store, Islamabad', 'review_url' => 'https://g.page/r/CcQ6-lecmSrqEAE/review'],
-            'marriott-islamabad' => ['name' => 'Marriott Lifestyle Store, Islamabad', 'review_url' => 'https://g.page/r/CSJkqD4ZVsaTEAE/review'],
-            'dolmen-mall' => ['name' => 'Dolmen Premium Store, Lahore', 'review_url' => 'https://g.page/r/CYp_YF50r60TEAE/review'],
-            'dubai' => ['name' => 'Flagship Store, Dubai', 'review_url' => 'https://g.page/r/CbeYicQsEHflEAE/review'],
-            'franck-muller' => ['name' => 'Franck Muller Boutique, Lahore', 'review_url' => 'https://g.page/r/CViIXJGaBTPyEAE/review'],
-            'zartash-couture' => ['name' => 'Zartash Couture', 'review_url' => 'https://g.page/r/CWV3wNZpmaxFEAE/review'],
+            'dha' => ['name' => 'DHA Premium Store, Lahore', 'review_url' => 'https://g.page/r/CScW4gIKzKZPEAE/review', 'market' => 'pk'],
+            'mm-alam' => ['name' => 'MM Alam Flagship Store, Lahore', 'review_url' => 'https://g.page/r/CdiW7j5S5SMTEAE/review', 'market' => 'pk'],
+            'f6-islamabad' => ['name' => 'F6 Flagship Store, Islamabad', 'review_url' => 'https://g.page/r/CZ-bWf0KYjnDEAE/review', 'market' => 'pk'],
+            'serena-islamabad' => ['name' => 'Serena Exclusive Store, Islamabad', 'review_url' => 'https://g.page/r/CcQ6-lecmSrqEAE/review', 'market' => 'pk'],
+            'marriott-islamabad' => ['name' => 'Marriott Lifestyle Store, Islamabad', 'review_url' => 'https://g.page/r/CSJkqD4ZVsaTEAE/review', 'market' => 'pk'],
+            'dolmen-mall' => ['name' => 'Dolmen Premium Store, Lahore', 'review_url' => 'https://g.page/r/CYp_YF50r60TEAE/review', 'market' => 'pk'],
+            'dubai' => ['name' => 'Flagship Store, Dubai', 'review_url' => 'https://g.page/r/CbeYicQsEHflEAE/review', 'market' => 'uae'],
+            'franck-muller' => ['name' => 'Franck Muller Boutique, Lahore', 'review_url' => 'https://g.page/r/CViIXJGaBTPyEAE/review', 'market' => 'pk'],
+            'zartash-couture' => ['name' => 'Zartash Couture', 'review_url' => 'https://g.page/r/CWV3wNZpmaxFEAE/review', 'market' => 'pk'],
         ];
 
         if (!isset($locations[$slug])) {
+            abort(404);
+        }
+
+        $market = \App\Models\Products::currentMarket();
+        if (($locations[$slug]['market'] ?? 'pk') !== $market) {
             abort(404);
         }
 
@@ -2347,7 +2393,7 @@ public function Online_Shopping_Store(Request $request)
         $categories = Categories::with('subcategories')->where('name', 'not like', '%watch%')->get();
         $watchCategories = Categories::with('subcategories')->where('name', 'like', '%watch%')->get();
 
-        return view('public.location-profile', compact('location', 'categories', 'watchCategories'));
+        return view('public.location-profile', compact('location', 'categories', 'watchCategories', 'market'));
     }
     public function after_sale_services()
     {
@@ -2361,6 +2407,21 @@ public function Online_Shopping_Store(Request $request)
         $watchCategories = Categories::with('subcategories')->where('name', 'like', '%watch%')->get();
         return view('public.care-instructions', compact('categories', 'watchCategories'));
     }
+
+    public function hanifVault()
+    {
+        $categories = Categories::with('subcategories')->where('name', 'not like', '%watch%')->get();
+        $watchCategories = Categories::with('subcategories')->where('name', 'like', '%watch%')->get();
+        return view('public.hanif-vault', compact('categories', 'watchCategories'));
+    }
+
+        public function hanifGoldExchange()
+        {
+            $categories = Categories::with('subcategories')->where('name', 'not like', '%watch%')->get();
+            $watchCategories = Categories::with('subcategories')->where('name', 'like', '%watch%')->get();
+
+            return view('public.hanif-gold-exchange', compact('categories', 'watchCategories'));
+        }
     public function bovet()
     {
         $categories = Categories::with('subcategories')->where('name', 'not like', '%watch%')->get();
@@ -2496,13 +2557,23 @@ public function Online_Shopping_Store(Request $request)
                   ->orWhereRaw('LOWER(name) = ?', ['ehed']);
             })
             ->first();
+
+        $products = Products::with(['category', 'subcategory', 'images', 'tags'])
+            ->where('status', 'published')
+            ->whereHas('subcategory', function ($q) {
+                $q->whereRaw('LOWER(name) = ?', ['ehed'])
+                  ->orWhereRaw('LOWER(slug) = ?', ['ehed']);
+            })
+            ->orderBy('id')
+            ->get();
         
         return view('public.ehed', compact(
             'galleryImages',
             'productImages',
             'bottomImages',
             'bottomImagesRow2',
-            'subcategory'
+            'subcategory',
+            'products'
         ));
     }
     public function cleopatra()
@@ -2742,15 +2813,15 @@ public function Online_Shopping_Store(Request $request)
         }
     }
     
-     public function solitaire_new()
-{
-    $products = Products::with('category', 'subcategory', 'images')->where([
-            ['status', 'published'],
-            ['category_id', 7],
-            ['subcategory_id', 40]
-        ])->get();
-        return view('public.solitaire_new', compact('products'));
-}
+//      public function solitaire_new()
+// {
+//     $products = Products::with('category', 'subcategory', 'images')->where([
+//             ['status', 'published'],
+//             ['category_id', 7],
+//             ['subcategory_id', 40]
+//         ])->get();
+//         return view('public.solitaire_new', compact('products'));
+// }
 public function solitaire(Request $request)
 {
     $allProducts = SolitaireProduct::where('status', 1)
@@ -2905,7 +2976,7 @@ public function solitaire(Request $request)
         ]
     );
 
-    return view('public.solitaire', compact(
+    return view('public.solitaire_new', compact(
         'products',
         'availableShapes',
         'availableMetals',
@@ -3221,6 +3292,7 @@ public function miras()
 
     $products = Products::with(['category', 'subcategory', 'images', 'tags'])
         ->where('status', 'published')
+        ->whereNotIn('id', [2842, 2843, 2844, 2845, 2846])
         ->whereHas('category', function ($qc) {
             $qc->whereRaw('LOWER(name) = ?', ['jewellery']);
         })
@@ -3238,6 +3310,41 @@ public function miras()
     public function misterio()
     {
         return view('public.misterio');
+    }
+    public function momentu()
+    {
+        $subcategory = Subcategory::query()
+            ->whereHas('category', function ($query) {
+                $query->where(function ($categoryQuery) {
+                    $categoryQuery->whereRaw('LOWER(name) = ?', ['jewellery'])
+                        ->orWhereRaw('LOWER(slug) = ?', ['jewellery']);
+                });
+            })
+            ->where(function ($query) {
+                $query->whereIn(DB::raw('LOWER(name)'), ['momentu', 'momento'])
+                    ->orWhereIn(DB::raw('LOWER(slug)'), ['momentu', 'momento']);
+            })
+            ->first();
+
+        $products = Products::with(['category', 'subcategory', 'images', 'tags'])
+            ->where('status', 'published')
+            ->whereHas('category', function ($query) {
+                $query->where(function ($categoryQuery) {
+                    $categoryQuery->whereRaw('LOWER(name) = ?', ['jewellery'])
+                        ->orWhereRaw('LOWER(slug) = ?', ['jewellery']);
+                });
+            })
+            ->whereHas('subcategory', function ($query) {
+                $query->where(function ($subcategoryQuery) {
+                    $subcategoryQuery->whereIn(DB::raw('LOWER(name)'), ['momentu', 'momento'])
+                        ->orWhereIn(DB::raw('LOWER(slug)'), ['momentu', 'momento']);
+                });
+            })
+            ->pinnedFirst()
+            ->latest()
+            ->get();
+
+        return view('public.momentu', compact('subcategory', 'products'));
     }
     public function gohar()
     {
