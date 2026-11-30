@@ -67,7 +67,7 @@ img{
         $desktopIsVideo = \Illuminate\Support\Str::endsWith(strtolower($desktopBanner), ['.mp4', '.webm', '.ogg']);
 
         /* Dedicated mobile banner */
-        $mobileBanner = 'assets/f_assets/image/watches mobile view/LM-mobile-view.mp4';
+        $mobileBanner = 'assets/f_assets/image/watches mobile view/LM-mob.webp';
 
 
         $mobileIsVideo = \Illuminate\Support\Str::endsWith(strtolower($mobileBanner), ['.mp4', '.webm', '.ogg']);
@@ -756,7 +756,7 @@ img{
                         
                         // Check if we've reached the end
                         const currentTotal = parseInt(btn.getAttribute('data-total') || total, 10);
-                        const currentGrid = document.querySelector('#bovetGrid');
+                        const currentGrid = getGrid(document);
                         const currentShown = currentGrid ? currentGrid.querySelectorAll('.card.addToCartProductDetailsTop').length : 0;
                         const reachedEnd = currentShown >= currentTotal || appended === 0;
                         

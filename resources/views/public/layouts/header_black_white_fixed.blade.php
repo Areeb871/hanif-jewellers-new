@@ -68,7 +68,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <!-- TikTok Pixel Code End -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hanif Jewellers</title>
+    <title>Hanif Jewellers® OFFICIAL WEBSITE - Heritage Par Excellence Since 1978</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="shortcut icon" href="{{ asset('assets/f_assets/image/favicon_hanif_32x32.jpg') }}" type="image/x-icon">
     @include('public.partials.locale-assets')
@@ -89,7 +89,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
   --text:#000000;
   --border:#e5e5e5;
 
-  /* Controls how “close” icons/left links feel to HANIF */
+  /* Controls how “close” icons/left links feel to HA`NIF */
   --shellMax: 1320px;   /* 1200 / 1280 / 1320 / 1360 */
   --shellPad: 24px;     /* 18–32 */
 }

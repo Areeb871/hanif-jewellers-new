@@ -4,7 +4,11 @@
 .hj-footer{
   background:white;
   color:white;
+<<<<<<< HEAD
   /* padding: 60px 0 0; */
+=======
+  /*padding: 60px 0 0;*/
+>>>>>>> origin/main
 }
 footer h4 {
   font-size: 12px;
@@ -173,7 +177,7 @@ footer h4 {
 }
 
 .hj-footer .hj-bottom{
-  padding: 18px 0;
+  padding: 10px 0;
   text-align:center;
   font-family: "poppins", Almarai, Helvetica, Arial, sans-serif;
   font-size: 12px;
@@ -181,6 +185,11 @@ footer h4 {
   text-transform: uppercase;
   background-color:#B95124;
 
+}
+
+.registered-mark{
+  font-size:24px;
+  vertical-align:middle;
 }
 
 /* Responsive (keep desktop same) */
@@ -364,7 +373,11 @@ footer h4 {
         <ul class="hj-links">
           <li><a href="{{ url('locator') }}">{{ __('site.find_boutique') }} ↗</a></li>
           <li><a href="{{ url('about-us') }}">{{ __('site.about_us') }}</a></li>
+<<<<<<< HEAD
           <li><a href="{{ route('friends-of-the-brand') }}">{{ __('site.friends') }}</a></li>
+=======
+
+>>>>>>> origin/main
           <li><a href="{{ url('assurance') }}">{{ __('site.assurance') }}</a></li>
         </ul>
       </div>
@@ -407,9 +420,17 @@ footer h4 {
   </div>
 
 
+  <!--<div class="hj-bottom">-->
+  <!--  © <?= date("Y"); ?> Hanif ® | {{ __('site.rights') }}-->
+  <!--</div>-->
   <div class="hj-bottom">
+<<<<<<< HEAD
     © <?= date("Y"); ?> Hanif | {{ __('site.rights') }}
   </div>
+=======
+  © <?= date("Y"); ?> Hanif <span class="registered-mark">®</span> | All rights reserved.
+</div>
+>>>>>>> origin/main
 </footer>
 
 <!-- Accordion JS (Mobile only, 1 open at a time, smooth height) -->
