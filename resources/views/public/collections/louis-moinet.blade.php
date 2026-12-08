@@ -67,7 +67,7 @@ img{
         $desktopIsVideo = \Illuminate\Support\Str::endsWith(strtolower($desktopBanner), ['.mp4', '.webm', '.ogg']);
 
         /* Dedicated mobile banner */
-        $mobileBanner = 'assets/f_assets/image/watches mobile view/LM-mob.webp';
+        $mobileBanner = 'assets/f_assets/image/watches mobile view/LM Web Mob Banner.mp4';
 
 
         $mobileIsVideo = \Illuminate\Support\Str::endsWith(strtolower($mobileBanner), ['.mp4', '.webm', '.ogg']);

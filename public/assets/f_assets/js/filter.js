@@ -727,9 +727,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!detailDataScript && caratRange && caratBtn) {
         const caratValues = [
             "0.50 CARAT",
-            "0.60 CARAT",
             "0.70 CARAT",
-            "0.75 CARAT",
             "0.90 CARAT",
             "1 CARAT"
         ];

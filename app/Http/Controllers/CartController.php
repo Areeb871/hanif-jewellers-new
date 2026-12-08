@@ -56,6 +56,8 @@ class CartController extends Controller
             })
             ->get();
 
+        $cartItems->each->applySolitaireDefaults();
+
         return view('public.cart', compact('cartItems'));
     }
 
@@ -194,6 +196,8 @@ class CartController extends Controller
                 return $query->where('session_id', $sessionId);
             })
             ->get();
+
+        $cartItems->each->applySolitaireDefaults();
         
         if ($cartItems->isEmpty()) {
             return redirect()->route('cart')->with('error', 'Your cart is empty. Please add items before checkout.');
@@ -292,6 +296,8 @@ public function processCheckout(Request $request)
             })
             ->values();
 
+        $cartItems->each->applySolitaireDefaults();
+
         Log::info('Cart fetched', [
             'items_count' => $cartItems->count(),
         ]);
@@ -322,6 +328,22 @@ public function processCheckout(Request $request)
             return response()->json([
                 'success' => false,
                 'message' => 'Please select an Asian ring size for every eligible product.',
+            ], 422);
+        }
+
+        $cartItemMissingRingSize = $cartItems->first(function ($item) {
+            $isSolitaire = (($item->cart_type ?? 'normal') === 'solitaire')
+                || !empty($item->solitaire_product_id);
+
+            return $isSolitaire && !filled($item->solitaire_ring_size);
+        });
+
+        if ($cartItemMissingRingSize) {
+            DB::rollBack();
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Please select a ring size.',
             ], 422);
         }
 
@@ -476,6 +498,9 @@ public function processCheckout(Request $request)
                         'metal_code' => $item->metal_code,
                         'metal_name' => $item->metal_name,
                         'diamond_carat' => $item->diamond_carat,
+                        'diamond_color' => $item->diamond_color,
+                        'diamond_clarity' => $item->diamond_clarity,
+                        'solitaire_shape' => $item->solitaire_shape,
                         'solitaire_ring_size' => $item->solitaire_ring_size,
                         'inscription_text' => $item->inscription_text,
                         'selected_image' => $item->selected_image,
@@ -956,8 +981,6 @@ public function add(Request $request)
     if ($cartType === 'solitaire') {
 
         $productId = $request->input('solitaire_product_id') ?? $request->input('product_id');
-        $metalCode = $request->input('metal_code');
-        $diamondCarat = $request->input('diamond_carat');
         $ringSize = $request->input('solitaire_ring_size');
         $requestSelectedImage = $request->input('selected_image');
 
@@ -967,10 +990,17 @@ public function add(Request $request)
             $inscriptionText = null;
         }
 
-        if (!$productId || !$metalCode || !$diamondCarat || !$ringSize) {
+        if (!$productId) {
             return response()->json([
                 'success' => false,
-                'message' => 'Please select metal, carat, and ring size.'
+                'message' => 'Product not found.'
+            ], 404);
+        }
+
+        if (!$ringSize) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Please select a ring size.'
             ], 422);
         }
 
@@ -996,6 +1026,16 @@ public function add(Request $request)
 
         $metals = collect($product->metals ?? []);
         $variants = collect($product->variants ?? []);
+
+        $metalCode = trim((string) $request->input('metal_code', ''));
+        if ($metalCode === '') {
+            $metalCode = (string) ($product->default_metal_code ?: data_get($metals->first(), 'code', ''));
+        }
+
+        $diamondCarat = $request->input('diamond_carat');
+        if (!filled($diamondCarat)) {
+            $diamondCarat = $product->default_diamond_carat ?: data_get(collect($product->diamond_carats ?? [])->first(), 'value');
+        }
 
         $selectedMetal = $metals->first(function ($metal) use ($metalCode) {
             return (data_get($metal, 'code') === $metalCode)
@@ -1033,6 +1073,36 @@ public function add(Request $request)
             ], 422);
         }
 
+        $colorCodes = collect($product->diamondColorOptions())
+            ->pluck('code')
+            ->map(fn ($code) => strtoupper(trim((string) $code)))
+            ->filter()
+            ->values();
+        $clarityCodes = collect($product->diamondClarityOptions())
+            ->pluck('code')
+            ->map(fn ($code) => strtoupper(trim((string) $code)))
+            ->filter()
+            ->values();
+
+        $diamondColor = strtoupper(trim((string) $request->input('diamond_color', '')));
+        $diamondClarity = strtoupper(trim((string) $request->input('diamond_clarity', '')));
+
+        if ($diamondColor === '' || !$colorCodes->contains($diamondColor)) {
+            $diamondColor = (string) ($colorCodes->first() ?? '');
+        }
+
+        if ($diamondClarity === '' || !$clarityCodes->contains($diamondClarity)) {
+            $diamondClarity = (string) ($clarityCodes->first() ?? '');
+        }
+
+        $diamondColor = $diamondColor !== '' ? $diamondColor : null;
+        $diamondClarity = $diamondClarity !== '' ? $diamondClarity : null;
+
+        $shape = strtolower((string) ($product->shape ?: 'oval'));
+        if (!array_key_exists($shape, SolitaireProduct::shapeOptions())) {
+            $shape = 'oval';
+        }
+
         $price = (float) $presentedVariant['price'];
         $oldPrice = !empty($presentedVariant['old_price']) ? (float) $presentedVariant['old_price'] : null;
         $discount = !empty(data_get($selectedVariant, 'discount_percent')) ? (float) data_get($selectedVariant, 'discount_percent') : null;
@@ -1049,6 +1119,16 @@ public function add(Request $request)
             ->where('solitaire_product_id', $product->id)
             ->where('metal_code', $metalCode)
             ->where('diamond_carat', $diamondCaratFormatted)
+            ->when($diamondColor, function ($query) use ($diamondColor) {
+                return $query->where('diamond_color', $diamondColor);
+            }, function ($query) {
+                return $query->whereNull('diamond_color');
+            })
+            ->when($diamondClarity, function ($query) use ($diamondClarity) {
+                return $query->where('diamond_clarity', $diamondClarity);
+            }, function ($query) {
+                return $query->whereNull('diamond_clarity');
+            })
             ->where('solitaire_ring_size', $ringSize)
             ->where('inscription_text', $inscriptionText)
             ->when($userId, function ($query) use ($userId) {
@@ -1064,6 +1144,9 @@ public function add(Request $request)
             $cartItem->variant_price = $price;
             $cartItem->old_price = $oldPrice;
             $cartItem->discount_percent = $discount;
+            $cartItem->diamond_color = $diamondColor;
+            $cartItem->diamond_clarity = $diamondClarity;
+            $cartItem->solitaire_shape = $shape;
             $cartItem->selected_image = $selectedImage;
             $cartItem->save();
 
@@ -1087,6 +1170,9 @@ public function add(Request $request)
                 'metal_code' => $metalCode,
                 'metal_name' => data_get($selectedMetal, 'name') ?? data_get($selectedMetal, 'metal_name') ?? $metalCode,
                 'diamond_carat' => $diamondCaratFormatted,
+                'diamond_color' => $diamondColor,
+                'diamond_clarity' => $diamondClarity,
+                'solitaire_shape' => $shape,
                 'inscription_text' => $inscriptionText,
 
                 'selected_image' => $selectedImage,

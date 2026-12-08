@@ -1,4 +1,4 @@
-@extends('public.layouts.header_black_white_fixed')
+@extends('public.layouts.header_new')
 
 @section('content')
 <style>
@@ -33,14 +33,17 @@
 }
 /* remove any spacing around the section */
 .carousel-section {
+  position: relative;
+  z-index: 2;
   padding: 0 !important;
   margin: 0 !important;
+  background: #000;
 }
 
 /* Brand banner carousel */
 .hero-slide {
   width: 100%;
-  background: transparent;
+  background: #000;
 }
 .hero-slide picture {
   display: block;
@@ -51,8 +54,9 @@
   height: auto;
   object-fit: contain;
 }
-#carouselExampleRide { width: 100%; }
-#carouselExampleRide .carousel-item { line-height: 0; }
+#carouselExampleRide { width: 100%; background: #000; }
+#carouselExampleRide .carousel-inner { background: #000; }
+#carouselExampleRide .carousel-item { line-height: 0; background: #000; }
 
 /* Carousel nav — visible on all screens */
 #carouselExampleRide .carousel-control-prev,
@@ -156,7 +160,7 @@
 
 .mobileStackImgWrap{
   width: 100%;
-  height: 100%;
+  height: auto;
   overflow: hidden;
   background: #000;
 }
@@ -170,8 +174,8 @@
 }
 .mobileStackVideo{
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
   object-position: center center;
   display: block;
   margin: 0;
@@ -240,11 +244,14 @@
     color: #ffffff;
 }
 /*latest */
-/* Hero fills the viewport under the header so Discover More stays on screen */
+/* Same as the Gehnawa page: transparent header on a full video, nothing covering the video */
+.header-spacer {
+    height: 0 !important;
+}
 .custom-banner {
     position: relative;
     width: 100%;
-    height: calc(100dvh - var(--hj-header-h, 0px));
+    height: auto;
     margin: 0;
     padding: 0;
     overflow: hidden;
@@ -254,17 +261,17 @@
 .custom-banner-video {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
     max-width: none;
     margin: 0;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center center;
 }
 
 .home-hero-mobile {
     position: relative;
     width: 100%;
-    height: calc(100dvh - var(--hj-header-h, 0px));
+    height: auto;
     overflow: hidden;
     background: #000;
 }
@@ -275,16 +282,26 @@
 }
 
 .home-hero-runway {
-    height: var(--hero-scroll, 70vh);
+    height: 0;
     pointer-events: none;
 }
 
 .home-hero-scroll > .custom-banner,
 .home-hero-scroll > .home-hero-mobile {
-    position: sticky;
-    top: var(--hj-header-h, 0px);
+    position: relative;
+    top: auto;
     z-index: 1;
-    backface-visibility: hidden;
+}
+
+.luxury-header:not(.hero-passed) .header-static-tools .hj-lang-switch,
+.luxury-header:not(.hero-passed) .header-static-tools .hj-lang-switch button,
+.luxury-header:not(.hero-passed) .hj-gold-menu__btn {
+    color: #fff !important;
+}
+.luxury-header.hero-passed .header-static-tools .hj-lang-switch,
+.luxury-header.hero-passed .header-static-tools .hj-lang-switch button,
+.luxury-header.hero-passed .hj-gold-menu__btn {
+    color: #111 !important;
 }
 
 .home-hero-scroll .custom-banner-video,
@@ -309,10 +326,17 @@
     z-index: 3;
 }
 
-.home-hero-scroll ~ .homepage-background-video + .watch {
-    margin-top: calc(var(--hero-scroll, 70vh) * -1);
+.home-hero-scroll + .watch {
+    margin-top: 0;
     background-color: #f6f3ee;
 }
+/* Brand banners sit on a solid layer so the sticky Nagar hero cannot show through. */
+.home-hero-scroll ~ .homepage-background-video ~ section.carousel-section {
+    position: relative;
+    z-index: 4;
+    background: #000;
+}
+
 .custom-banner-btn-new
 {
     position: absolute;
@@ -874,7 +898,7 @@ section.watch .card:hover {
     font-weight: 300;
     margin: 0;
     padding: 80px 0;
-    color: white;
+    color: #111;
 }
 
 .watch-brands-section {
@@ -896,52 +920,6 @@ section.watch .card:hover {
     background: none !important;
     background-color: transparent !important;
     border: none !important;
-}
-
-/* Homepage-only moving background below the hero. */
-.homepage-background-video {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    width: 100%;
-    height: 100vh;
-    object-fit: cover;
-    object-position: center;
-    pointer-events: none;
-    filter: brightness(0.68);
-    background: #130f0c;
-}
-
-.homepage-background-video ~ section,
-.homepage-background-video ~ .hj-footer {
-    position: relative;
-    z-index: 1;
-}
-
-.homepage-background-video ~ section.onlineStore,
-.homepage-background-video ~ section.bespoke-showcase,
-.homepage-background-video ~ section.container,
-.homepage-background-video ~ section.brand-editorial,
-.homepage-background-video ~ section.home-brands {
-    /* background: rgba(246, 243, 238, 0.78) !important; */
-}
-
-.homepage-background-video ~ .bespoke-showcase .mobile-product-scroller {
-    background: rgba(255, 255, 255, 0.72);
-}
-
-.homepage-background-video ~ .hj-footer {
-    background: rgba(230, 222, 211, 0.82) !important;
-}
-
-/* .homepage-background-video ~ .hj-footer .hj-bottom {
-    background-color: rgba(60, 35, 13, 0.9) !important;
-} */
-
-@media (prefers-reduced-motion: reduce) {
-    .homepage-background-video {
-        display: none;
-    }
 }
 
 </style>
@@ -987,11 +965,11 @@ culminating in a true resemblance of experience pure art.</div>
 <div class="home-hero-scroll">
 <section class="custom-banner d-none d-md-block">
     <video class="custom-banner-video" autoplay muted loop playsinline>
-        <source src="{{ asset('assets/f_assets/image/watches/FMPK-banner.mp4') }}" type="video/mp4">
+        <source src="{{ asset('assets/f_assets/image/homepage video/desktop ayeza.mp4') }}" type="video/mp4">
         Your browser does not support the video tag.
     </video>
 </section>
-<a href="/collections/nagar" class="custom-banner-btn d-none d-md-inline-block">{{ __('site.discover_more') }}</a>
+<a href="/collections/gehnawa" class="custom-banner-btn d-none d-md-inline-block">{{ __('site.discover_more') }}</a>
 
 <!-- <section class="custom-banner d-none d-md-block position-relative">
      @php
@@ -1028,7 +1006,7 @@ towering peaks</div>
 <section class="home-hero-mobile d-block d-md-none">
   <div class="mobileStackImgWrap">
   <video class="mobileStackVideo" autoplay muted loop playsinline preload="metadata">
-    <source src="{{ asset('assets/f_assets/image/watches/FMPK-banner.mp4') }}" type="video/mp4">
+    <source src="{{ asset('assets/f_assets/image/homepage video/mobile ayeza.mp4') }}" type="video/mp4">
   </video>
   
   
@@ -1048,13 +1026,9 @@ towering peaks</div>
 
   </div>
 </section>
-<a href="/collections/franck-muller" class="custom-banner-btn-new d-inline-block d-md-none">{{ __('site.discover_more') }}</a>
+<a href="/collections/gehnawa" class="custom-banner-btn-new d-inline-block d-md-none">{{ __('site.discover_more') }}</a>
     <div class="home-hero-runway" aria-hidden="true"></div>
 </div>
-<video class="homepage-background-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
-    <source src="{{ asset('assets/f_assets/image/Background.webm') }}" type="video/mp4">
-</video>
-
     <!-- Watches / Featured Products Scroller (unified responsive) -->
     <section class="onlineStore watch" style="background-color:#f6f3ee;">
         <div class="watch-slider-viewport">
@@ -1096,10 +1070,10 @@ towering peaks</div>
 
     @php
     $brandBannerSlides = [
-        ['alt' => 'Bovet', 'desktop' => 'assets/f_assets/image/homepage_2_banner/Bovet-homepage-banner.avif', 'mobile' => 'assets/f_assets/image/homepage_2_banner/Bovet-mob-homepage.webp'],
+        ['alt' => 'Bovet', 'desktop' => 'assets/f_assets/image/homepage_2_banner/Bovet-homepage-banner.jpeg', 'mobile' => 'assets/f_assets/image/homepage_2_banner/Bovet-mob-homepage.jpeg'],
         ['alt' => 'Franck Muller', 'desktop' => 'assets/f_assets/image/homepage_2_banner/Home Page FM BAnner.jpg', 'mobile' => 'assets/f_assets/image/homepage_2_banner/FM-homepage-mob.webp'],
-        ['alt' => 'Maurice Lacroix', 'desktop' => 'assets/f_assets/image/watches/ML-banner-index.jpeg', 'mobile' => 'assets/f_assets/image/homepage_2_banner/ML-mobile-view.webp'],
-        ['alt' => 'Artya', 'desktop' => 'assets/f_assets/image/watches/homepageArtya.jpeg', 'mobile' => 'assets/f_assets/image/watches/homepage_artya_mobile.jpeg'],
+        ['alt' => 'Maurice Lacroix', 'desktop' => 'assets/f_assets/image/watches/ML-banner-index-home.jpg', 'mobile' => 'assets/f_assets/image/homepage_2_banner/ML-mobile-view.webp'],
+        ['alt' => 'Artya', 'desktop' => 'assets/f_assets/image/watches/homepageArtya.jpg', 'mobile' => 'assets/f_assets/image/watches/homepage_artya_mobile.jpg']
 
     ];
     @endphp
@@ -2157,6 +2131,7 @@ document.addEventListener('DOMContentLoaded', () => {
   width: 100%;
   margin: 0;
   padding: 0 12px;
+  background: #fff;
 }
 
 .brand-editorial__item{
@@ -2192,7 +2167,7 @@ document.addEventListener('DOMContentLoaded', () => {
   letter-spacing: 0.22em;
   line-height: 1.4;
   text-transform: uppercase;
-  color: white;
+  color: #111;
 }
 
 .brand-editorial__text{
@@ -2204,11 +2179,11 @@ document.addEventListener('DOMContentLoaded', () => {
   font-weight: 400;
   line-height: 1.65;
   text-align: center;
-  color: white;
+  color: #6d6d6d;
 }
 
 .brand-editorial__link{
-  color: white;
+  color: #111;
   font-family: "poppins", sans-serif;
   font-size: 15px;
   line-height: 1.4;
@@ -2224,7 +2199,7 @@ document.addEventListener('DOMContentLoaded', () => {
   justify-content: center;
   margin-top: 6px;
   padding: 12px 22px;
-  border: 1px solid white;
+  border: 1px solid #111;
   text-decoration: none;
 }
 

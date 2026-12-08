@@ -171,6 +171,21 @@
                     </div>
 
                     <div class="mb-1">
+                        <strong>Color:</strong>
+                        {{ $options['diamond_color'] ?? 'N/A' }}
+                    </div>
+
+                    <div class="mb-1">
+                        <strong>Clarity:</strong>
+                        {{ $options['diamond_clarity'] ?? 'N/A' }}
+                    </div>
+
+                    <div class="mb-1">
+                        <strong>Shape:</strong>
+                        {{ !empty($options['solitaire_shape']) ? ucfirst($options['solitaire_shape']) : 'N/A' }}
+                    </div>
+
+                    <div class="mb-1">
                         <strong>Ring Size:</strong>
                         {{ $options['solitaire_ring_size'] ?? 'N/A' }}
                     </div>

@@ -385,6 +385,21 @@ body{ margin:0; font-family:'OptimaNovaLTPro, sans-serif'; background:#fff; }
   letter-spacing: 1.5px !important;  /* keep same */
 }
 
+@media (min-width: 992px) and (max-width: 1180px){
+  .luxury-header.scrolled .scroll-logo{
+    left: 16px;
+  }
+  .luxury-header.scrolled .scroll-logo img{
+    height: 26px;
+    width: auto;
+  }
+  .luxury-header.scrolled .main-nav{
+    padding-left: 128px !important;
+    padding-right: 120px !important;
+    gap: 12px !important;
+  }
+}
+
 /* Optional: shadow only */
 /* .luxury-header.scrolled{
   box-shadow: 0 4px 14px rgba(0,0,0,0.06);

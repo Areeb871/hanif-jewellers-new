@@ -278,6 +278,7 @@ section{
     object-position: center;
     z-index: 0;
     display: block;
+    margin-top:42px;
 }
 .hero-slide picture,
 .sectionOneMobile picture {

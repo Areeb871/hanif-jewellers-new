@@ -24,6 +24,19 @@ body{
     color: #1f1f1f;
 }
 
+/* Fixed header with no spacer sits on top of the title and gallery. */
+@media (min-width: 992px) {
+    body:not(:has(.header-spacer)) .hj-product-detail-page {
+        padding-top: 104px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    body:not(:has(.header-spacer)) .hj-product-detail-page {
+        padding-top: 80px;
+    }
+}
+
 .hj-product-container {
     width: min(var(--hj-detail-max-width), calc(100% - var(--hj-detail-side-space)));
     margin: 0 auto;
@@ -472,7 +485,7 @@ body{
     max-width: 11rem;
     height: 38px;
     font-size: 10px;
-    font-weight: 400;
+    font-weight: 700;
     color: #222;
     padding: 0 12px;
     box-shadow: 0 5px 13px rgba(0, 0, 0, 0.08);
@@ -1034,6 +1047,94 @@ body{
     margin: 0;
 }
 
+.hj-cut-grades {
+    margin-top: 2px;
+}
+
+.hj-cut-grades p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.55;
+    color: #1D1D1B;
+}
+
+.hj-cut-grades p span {
+    color: #888;
+}
+
+.hj-spec-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hj-shape-options {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+.hj-shape-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 68px;
+    padding: 6px 8px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    background: #fff;
+    color: #1D1D1B;
+    text-decoration: none;
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+.hj-shape-choice img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.hj-shape-choice.active {
+    border-color: #1D1D1B;
+}
+
+.hj-shape-choice.is-disabled {
+    opacity: 0.4;
+}
+
+.hj-grade-options {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+}
+
+.hj-grade-choice {
+    min-width: 42px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #e5e5e5;
+    border-radius: 17px;
+    background: #fff;
+    color: #1D1D1B;
+    font-size: 12px;
+    line-height: 32px;
+    cursor: pointer;
+}
+
+.hj-grade-choice.active {
+    border-color: #1D1D1B;
+    background: #1D1D1B;
+    color: #fff;
+}
+
 .hj-help-btn {
     width: 17px;
     height: 17px;
@@ -1072,18 +1173,24 @@ body{
 .hj-certificate {
     display: flex;
     gap: 13px;
-    align-items: flex-start;
+    align-items: center;
     margin-top: 24px;
     border-bottom: 1px solid #eee;
     padding-bottom: 15px;
-    width: calc(50% - 18px);
+    width: 100%;
 }
 
 .hj-certificate-logo {
-    width: 26px;
-    height: 26px;
-    flex: 0 0 26px;
+    width: auto;
+    height: 32px;
+    max-width: 92px;
+    flex: 0 0 auto;
     object-fit: contain;
+}
+
+.hj-certificate-logo[alt="HRD"] {
+    height: 52px;
+    max-width: none;
 }
 
 .hj-certificate-logos {
@@ -1109,7 +1216,8 @@ body{
     }
 
     .hj-certificate {
-        width: calc(50% - 17px);
+        width: 100%;
+        flex-wrap: wrap;
     }
 
     .hj-spec-grid small,
@@ -1905,7 +2013,7 @@ body{
     }
 
     .hj-certificate {
-        width: calc(50% - 11px);
+        width: 100%;
     }
 
     .hj-gallery-item {
@@ -3144,6 +3252,10 @@ a.hj-lab-product-card {
     font-family: inherit;
 }
 
+.hj-ring-size-placeholder {
+    font-weight: 400;
+}
+
 .hj-ring-size-head {
     width: 100%;
     height: 48px;
@@ -3432,6 +3544,7 @@ a.hj-lab-product-card {
     .hj-option-card .hj-value-badge {
         pointer-events: none;
         user-select: none;
+        font-weight: 700;
     }
 
     .hj-option-card .hj-metal-row .hj-metal-btn-wrap .hj-side-btn,
@@ -3469,7 +3582,7 @@ a.hj-lab-product-card {
 
     .hj-option-card .hj-ring-size-box {
         display: grid;
-        grid-template-columns: var(--hj-opt-label-col) minmax(0, 1fr) var(--hj-opt-action-w);
+        grid-template-columns: minmax(0, 1fr) var(--hj-opt-action-w);
         grid-template-rows: var(--hj-opt-row-min-h) auto auto;
         align-items: center;
         margin: 0;
@@ -3483,9 +3596,7 @@ a.hj-lab-product-card {
     }
 
     .hj-option-card .hj-ring-size-box::before {
-        content: "RING SIZE *";
-        grid-column: 1;
-        grid-row: 1;
+        content: none;
     }
 
     .hj-option-card .hj-ring-size-head {
@@ -3498,7 +3609,7 @@ a.hj-lab-product-card {
     }
 
     .hj-option-card .hj-ring-size-toggle {
-        grid-column: 2;
+        grid-column: 1;
         grid-row: 1;
         width: 100%;
         height: clamp(1.875rem, 1.55rem + 0.85vw, 2.75rem);
@@ -3516,7 +3627,8 @@ a.hj-lab-product-card {
     }
 
     .hj-option-card #hjRingSizeSelected.hj-ring-size-placeholder {
-        opacity: 0.55;
+        opacity: 0.72;
+        font-weight: 400;
     }
 
     .hj-option-card .hj-ring-size-arrow {
@@ -3539,7 +3651,7 @@ a.hj-lab-product-card {
     }
 
     .hj-option-card .hj-ring-size-help {
-        grid-column: 3;
+        grid-column: 2;
         grid-row: 1;
         margin: 0;
         padding: 0 var(--hj-opt-btn-px);
@@ -3987,5 +4099,417 @@ a.hj-lab-product-card {
         max-height: 26px;
         aspect-ratio: 1;
         font-size: clamp(7px, 34cqi, 9px);
+    }
+}
+
+/* Option card: room between each choice row */
+.hj-option-card {
+    padding: 22px 22px 18px;
+}
+
+.hj-option-card .hj-row,
+.hj-option-card .hj-row.hj-metal-row,
+.hj-option-card .hj-row.hj-carat-row {
+    min-height: 0;
+    padding: 16px 0;
+    column-gap: 16px;
+}
+
+.hj-option-card .hj-row + .hj-row {
+    border-top: 1px solid #efefef;
+}
+
+.hj-option-card .hj-row:not(:last-child)::after,
+.hj-option-card .hj-ring-size-box::after {
+    display: none;
+}
+
+.hj-option-card .hj-metal-track-wrap,
+.hj-option-card .hj-middle {
+    padding-left: 6px;
+    padding-right: 10px;
+}
+
+.hj-option-card .hj-grade-options,
+.hj-option-card .hj-shape-options {
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    gap: 12px;
+    padding: 2px 0;
+}
+
+.hj-option-card .hj-grade-choice {
+    flex: 0 0 auto;
+    min-width: 44px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 18px;
+    font-size: 12px;
+    line-height: 34px;
+    letter-spacing: 0.2px;
+}
+
+.hj-option-card .hj-shape-choice {
+    flex: 0 0 auto;
+    min-width: 78px;
+    padding: 10px 8px 8px;
+    border-radius: 14px;
+    gap: 6px;
+}
+
+.hj-option-card .hj-shape-choice span {
+    white-space: nowrap;
+}
+
+.hj-option-card .hj-shape-choice img {
+    width: 36px;
+    height: 36px;
+}
+
+.hj-option-card .hj-shape-choice.active {
+    border-color: #1D1D1B;
+    box-shadow: 0 0 0 1px #1D1D1B;
+}
+
+.hj-option-card .hj-ring-size-box {
+    margin-top: 4px;
+    padding-top: 16px;
+    border-top: 1px solid #efefef;
+}
+
+@media (max-width: 767px) {
+    .hj-option-card {
+        padding: 8px 14px 14px;
+    }
+
+    .hj-option-card .hj-row,
+    .hj-option-card .hj-row.hj-metal-row,
+    .hj-option-card .hj-row.hj-carat-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "label badge"
+            "controls controls";
+        column-gap: 10px;
+        row-gap: 12px;
+        align-items: center;
+        padding: 14px 0;
+    }
+
+    .hj-option-card .hj-label {
+        grid-area: auto;
+        grid-column: 1;
+        grid-row: 1;
+        height: auto;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+    }
+
+    .hj-option-card .hj-metal-btn-wrap,
+    .hj-option-card .hj-carat-btn-wrap,
+    .hj-option-card .hj-row.hj-metal-row .hj-metal-btn-wrap,
+    .hj-option-card .hj-row.hj-carat-row .hj-carat-btn-wrap {
+        grid-area: auto;
+        grid-column: 2;
+        grid-row: 1;
+        width: auto;
+        max-width: none;
+        justify-self: end;
+    }
+
+    .hj-option-card .hj-metal-track-wrap,
+    .hj-option-card .hj-middle,
+    .hj-option-card .hj-row.hj-metal-row .hj-metal-track-wrap,
+    .hj-option-card .hj-row.hj-carat-row .hj-middle {
+        grid-area: auto;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    .hj-option-card .hj-value-badge,
+    .hj-option-card .hj-metal-row .hj-metal-btn-wrap .hj-value-badge,
+    .hj-option-card .hj-carat-row .hj-carat-btn-wrap .hj-value-badge {
+        width: auto;
+        max-width: 9.2rem;
+        height: 32px;
+        padding: 0 12px;
+        font-size: 10px;
+    }
+
+    .hj-option-card .hj-metal-options,
+    .hj-option-card .hj-grade-options,
+    .hj-option-card .hj-shape-options {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: stretch;
+        width: 100%;
+        max-width: 100%;
+        gap: 8px;
+        padding: 0;
+        margin: 0;
+    }
+
+    .hj-option-card .hj-grade-choice {
+        flex: 1 1 0;
+        min-width: 0;
+        height: 40px;
+        padding: 0 4px;
+        border-radius: 20px;
+        font-size: 12px;
+        line-height: 38px;
+    }
+
+    .hj-option-card .hj-shape-choice {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 10px 4px 8px;
+        border-radius: 14px;
+        gap: 6px;
+    }
+
+    .hj-option-card .hj-shape-choice img {
+        width: 34px;
+        height: 34px;
+    }
+
+    .hj-option-card .hj-shape-choice span {
+        font-size: 11px;
+        line-height: 1.1;
+    }
+
+    .hj-option-card .metal-chip {
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        min-height: 40px;
+        max-width: 40px;
+        max-height: 40px;
+        font-size: 9px;
+    }
+
+    .hj-option-card .hj-metal-options {
+        gap: 12px;
+    }
+
+    .hj-option-card .hj-ring-size-box {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin: 0;
+        padding: 14px 0 4px;
+    }
+
+    .hj-option-card .hj-ring-size-box::before {
+        display: flex;
+        justify-content: flex-start;
+        align-self: stretch;
+        width: 100%;
+        text-align: left;
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .hj-option-card .hj-ring-size-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+        width: 100%;
+        height: auto;
+        border: 0;
+        background: transparent;
+        overflow: visible;
+    }
+
+    .hj-option-card .hj-ring-size-toggle {
+        grid-column: 1;
+        grid-row: 1;
+        width: 100%;
+        height: 44px;
+        border: 1px solid #e6e6e6;
+        border-radius: 12px;
+        background: #fff;
+        padding: 0 12px;
+        justify-content: space-between;
+        box-shadow: none;
+    }
+
+    .hj-option-card .hj-ring-size-help {
+        grid-column: 2;
+        grid-row: 1;
+        width: auto;
+        max-width: none;
+        height: 44px;
+        margin: 0;
+        padding: 0 12px;
+        border: 1px solid #e6e6e6;
+        border-radius: 12px;
+        box-shadow: none;
+        justify-self: end;
+    }
+
+    .hj-option-card .hj-ring-size-dropdown {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
+
+/* Tablet through desktop: every choice stays on one line */
+@media (min-width: 768px) and (max-width: 991px) {
+    .hj-option-card .hj-metal-track-wrap,
+    .hj-option-card .hj-row.hj-carat-row .hj-middle {
+        width: 100%;
+        margin-inline: 0;
+        justify-self: stretch;
+    }
+
+    .hj-option-card .hj-grade-options,
+    .hj-option-card .hj-shape-options {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 14px;
+    }
+
+    .hj-option-card .hj-grade-choice {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 76px;
+        height: 40px;
+        padding: 0 8px;
+        border-radius: 20px;
+        text-align: center;
+    }
+
+    .hj-option-card .hj-shape-choice {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 112px;
+        padding: 10px 8px 8px;
+    }
+}
+
+@media (min-width: 992px) {
+    .hj-product-container {
+        grid-template-columns: minmax(0, 1fr) minmax(480px, 540px);
+        gap: 32px;
+    }
+
+    .hj-product-info {
+        width: 100%;
+        max-width: none;
+    }
+
+    .hj-option-card .hj-row,
+    .hj-option-card .hj-row.hj-metal-row,
+    .hj-option-card .hj-row.hj-carat-row {
+        grid-template-columns: max-content minmax(0, 1fr) 7.75rem;
+        column-gap: 14px;
+    }
+
+    .hj-option-card .hj-value-badge,
+    .hj-option-card .hj-metal-btn-wrap .hj-value-badge,
+    .hj-option-card .hj-carat-btn-wrap .hj-value-badge {
+        width: 7.75rem;
+        max-width: 7.75rem;
+        padding: 0 10px;
+    }
+
+    .hj-option-card .hj-grade-row .hj-metal-track-wrap,
+    .hj-option-card .hj-shape-row .hj-metal-track-wrap {
+        padding-left: 4px;
+        padding-right: 8px;
+    }
+
+    .hj-option-card .hj-grade-options,
+    .hj-option-card .hj-shape-options {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: stretch;
+        align-items: stretch;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .hj-option-card .hj-grade-choice {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 96px;
+        height: 38px;
+        padding: 0 6px;
+        border-radius: 19px;
+        text-align: center;
+    }
+
+    .hj-option-card .hj-shape-choice {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 120px;
+        padding: 10px 4px 8px;
+        border-radius: 14px;
+    }
+
+    .hj-option-card .hj-shape-choice img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .hj-option-card .hj-shape-choice span {
+        font-size: 11px;
+        line-height: 1.1;
+    }
+}
+
+/* 992–1180: keep the gallery and the details side by side without cropping either */
+@media (min-width: 992px) and (max-width: 1180px) {
+    .hj-product-container {
+        width: calc(100% - 32px);
+        grid-template-columns: minmax(0, 1fr) minmax(460px, 500px);
+        gap: 16px;
+    }
+
+    .hj-gallery-item {
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .hj-product-gallery .hj-gallery-item img,
+    .hj-360-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        background: #fff;
+    }
+}
+
+/* Below 992: the slider shows the whole photo. The frame does not cut it. */
+@media (max-width: 991px) {
+    .hj-product-gallery .hj-gallery-item {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: auto;
+    }
+
+    .hj-product-gallery .hj-gallery-item img,
+    .hj-product-gallery .hj-360-image {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+        object-position: center;
+        display: block;
     }
 }

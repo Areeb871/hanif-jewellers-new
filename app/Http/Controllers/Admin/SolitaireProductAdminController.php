@@ -39,6 +39,16 @@ class SolitaireProductAdminController extends Controller
             'metal_frame_counts.*' => 'nullable|integer|min:1',
             'metal_frame_extensions.*' => 'nullable|in:jpg,jpeg,png,webp',
             'shape' => 'nullable|in:oval,princess,round',
+            'diamond_colors' => 'nullable|array',
+            'diamond_colors.*.code' => 'nullable|string|max:30',
+            'diamond_colors.*.title' => 'nullable|string|max:120',
+            'diamond_colors.*.note' => 'nullable|string|max:120',
+            'diamond_colors.*.title_ar' => 'nullable|string|max:120',
+            'diamond_colors.*.note_ar' => 'nullable|string|max:120',
+            'diamond_clarities' => 'nullable|array',
+            'diamond_clarities.*.code' => 'nullable|string|max:30',
+            'diamond_clarities.*.note' => 'nullable|string|max:160',
+            'diamond_clarities.*.note_ar' => 'nullable|string|max:160',
         ]);
 
         $product = SolitaireProduct::create([
@@ -52,6 +62,8 @@ class SolitaireProductAdminController extends Controller
             'uae_short_description' => $request->uae_short_description,
             'currency' => $request->currency ?? 'PKR',
             'shape' => $request->shape,
+            'diamond_colors' => $this->cleanDiamondColors($request->input('diamond_colors', [])),
+            'diamond_clarities' => $this->cleanDiamondClarities($request->input('diamond_clarities', [])),
 
             'gallery_images' => $this->storeGalleryImages($request),
             'metals' => $this->cleanMetals($request->metals ?? []),
@@ -99,6 +111,16 @@ class SolitaireProductAdminController extends Controller
             'metal_frame_counts.*' => 'nullable|integer|min:1',
             'metal_frame_extensions.*' => 'nullable|in:jpg,jpeg,png,webp',
             'shape' => 'nullable|in:oval,princess,round',
+            'diamond_colors' => 'nullable|array',
+            'diamond_colors.*.code' => 'nullable|string|max:30',
+            'diamond_colors.*.title' => 'nullable|string|max:120',
+            'diamond_colors.*.note' => 'nullable|string|max:120',
+            'diamond_colors.*.title_ar' => 'nullable|string|max:120',
+            'diamond_colors.*.note_ar' => 'nullable|string|max:120',
+            'diamond_clarities' => 'nullable|array',
+            'diamond_clarities.*.code' => 'nullable|string|max:30',
+            'diamond_clarities.*.note' => 'nullable|string|max:160',
+            'diamond_clarities.*.note_ar' => 'nullable|string|max:160',
         ]);
 
         $oldGalleryImages = $product->gallery_images ?? [];
@@ -149,6 +171,8 @@ class SolitaireProductAdminController extends Controller
             'uae_short_description' => $request->uae_short_description,
             'currency' => $request->currency ?? 'PKR',
             'shape' => $request->shape,
+            'diamond_colors' => $this->cleanDiamondColors($request->input('diamond_colors', [])),
+            'diamond_clarities' => $this->cleanDiamondClarities($request->input('diamond_clarities', [])),
             'gallery_images' => $finalGalleryImages,
             'metals' => $this->cleanMetals($request->metals ?? []),
             'diamond_carats' => $this->cleanDiamondCarats($request->diamond_carats ?? []),
@@ -462,18 +486,74 @@ class SolitaireProductAdminController extends Controller
             ->toArray();
     }
 
+    private function cleanDiamondColors(array $colors): array
+    {
+        return collect($colors)
+            ->filter(function ($color) {
+                return filled($color['code'] ?? null);
+            })
+            ->map(function ($color) {
+                return [
+                    'code' => strtoupper(trim((string) $color['code'])),
+                    'title' => trim((string) ($color['title'] ?? '')),
+                    'note' => trim((string) ($color['note'] ?? '')),
+                    'title_ar' => trim((string) ($color['title_ar'] ?? '')),
+                    'note_ar' => trim((string) ($color['note_ar'] ?? '')),
+                ];
+            })
+            ->unique('code')
+            ->values()
+            ->all();
+    }
+
+    private function cleanDiamondClarities(array $clarities): array
+    {
+        return collect($clarities)
+            ->filter(function ($clarity) {
+                return filled($clarity['code'] ?? null);
+            })
+            ->map(function ($clarity) {
+                return [
+                    'code' => strtoupper(trim((string) $clarity['code'])),
+                    'note' => trim((string) ($clarity['note'] ?? '')),
+                    'note_ar' => trim((string) ($clarity['note_ar'] ?? '')),
+                ];
+            })
+            ->unique('code')
+            ->values()
+            ->all();
+    }
+
     private function cleanDiamondCarats(array $carats): array
     {
         return collect($carats)
-            ->filter(function ($carat) {
-                return !empty($carat['value']);
-            })
             ->map(function ($carat) {
+                if (!is_array($carat)) {
+                    $carat = ['value' => $carat];
+                }
+
+                $raw = trim((string) ($carat['value'] ?? ''));
+
+                if ($raw === '') {
+                    $raw = trim((string) ($carat['label'] ?? ''));
+                }
+
+                $numeric = str_replace(',', '.', $raw);
+
+                if ($raw === '' || !is_numeric($numeric) || (float) $numeric <= 0) {
+                    return null;
+                }
+
+                $value = number_format((float) $numeric, 2, '.', '');
+                $label = trim((string) ($carat['label'] ?? ''));
+
                 return [
-                    'label' => $carat['label'] ?? $carat['value'],
-                    'value' => number_format((float) $carat['value'], 2, '.', ''),
+                    'label' => $label !== '' ? $label : rtrim(rtrim($value, '0'), '.'),
+                    'value' => $value,
                 ];
             })
+            ->filter()
+            ->unique('value')
             ->values()
             ->toArray();
     }

@@ -4,7 +4,7 @@
 @php
     $uaeSolitaire = app()->getLocale() === 'ar';
     $uaeMarket = \App\Models\Products::currentMarket() === 'uae';
-    $hideSolitairePrice = $uaeMarket || $uaeSolitaire;
+    $hideSolitairePrice = true;
     $hj = function (string $key) use ($uaeSolitaire) {
         return $uaeSolitaire ? trans('site.'.$key, [], 'ar') : __('site.'.$key);
     };
@@ -16,6 +16,21 @@
 
         return strtr($text, ['0' => '٠', '1' => '١', '2' => '٢', '3' => '٣', '4' => '٤', '5' => '٥', '6' => '٦', '7' => '٧', '8' => '٨', '9' => '٩', '.' => '٫']);
     };
+
+    if (!isset($shapeChoices) || !is_array($shapeChoices)) {
+        $currentShape = strtolower((string) ($product->shape ?? 'oval'));
+        $shapeOptions = ['oval' => 'Oval', 'round' => 'Round', 'princess' => 'Princess'];
+        $shapeChoices = [];
+
+        foreach ($shapeOptions as $shapeValue => $shapeLabel) {
+            $shapeChoices[] = [
+                'value' => $shapeValue,
+                'label' => $shapeLabel,
+                'active' => $currentShape === $shapeValue,
+                'url' => $currentShape === $shapeValue ? url()->current() : null,
+            ];
+        }
+    }
 @endphp
 <link rel="stylesheet" href="{{ asset('assets/f_assets/css/details.css') }}?v={{ filemtime(public_path('assets/f_assets/css/details.css')) }}">
 <script src="{{ asset('assets/f_assets/js/filter.js') }}?v={{ filemtime(public_path('assets/f_assets/js/filter.js')) }}" defer></script>
@@ -351,38 +366,23 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     $certificateForCarat = function ($carat) use ($hj): array {
-        $value = (float) $carat;
+        $value = number_format((float) $carat, 2, '.', '');
+        $logos = [
+            ['src' => asset('assets/f_assets/image/solitaire_logo/logo_IGI.webp'), 'alt' => 'IGI'],
+            ['src' => asset('assets/f_assets/image/solitaire_logo/hrd_logo.png'), 'alt' => 'HRD'],
+            ['src' => asset('assets/f_assets/image/solitaire_logo/gia-logo.svg'), 'alt' => 'GIA'],
+        ];
 
-        if ($value >= 1.00) {
+        if (in_array($value, ['0.50', '0.70', '0.90', '1.00'], true)) {
             return [
-                'name' => $hj('sd_cert_hrd_gia'),
-                'logos' => [
-                    ['src' => asset('assets/f_assets/image/gem-cert.png'), 'alt' => 'GIA certificate logo'],
-                ],
-            ];
-        }
-
-        if ($value >= 0.70) {
-            return [
-                'name' => $hj('sd_cert_hrd'),
-                'logos' => [],
-            ];
-        }
-
-        if ($value >= 0.50) {
-            return [
-                'name' => $hj('sd_cert_gia'),
-                'logos' => [
-                    ['src' => asset('assets/f_assets/image/gem-cert.png'), 'alt' => 'GIA certificate logo'],
-                ],
+                'name' => $hj('sd_cert_all'),
+                'logos' => $logos,
             ];
         }
 
         return [
-            'name' => $hj('sd_cert_igi'),
-            'logos' => [
-                ['src' => asset('assets/f_assets/image/igi logo.png'), 'alt' => 'IGI certificate logo'],
-            ],
+            'name' => $hj('sd_cert_all'),
+            'logos' => [],
         ];
     };
 
@@ -656,6 +656,108 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
     </div>
 
+    @php
+        $colorChoices = collect($product->diamondColorOptions())->map(function ($color) use ($uaeSolitaire) {
+            return [
+                'code' => $color['code'],
+                'title' => ($uaeSolitaire && filled($color['title_ar'] ?? null)) ? $color['title_ar'] : ($color['title'] ?? ''),
+                'note' => ($uaeSolitaire && filled($color['note_ar'] ?? null)) ? $color['note_ar'] : ($color['note'] ?? ''),
+            ];
+        })->values();
+        $clarityChoices = collect($product->diamondClarityOptions())->map(function ($clarity) use ($uaeSolitaire) {
+            return [
+                'code' => $clarity['code'],
+                'note' => ($uaeSolitaire && filled($clarity['note_ar'] ?? null)) ? $clarity['note_ar'] : ($clarity['note'] ?? ''),
+            ];
+        })->values();
+        $selectedColor = $colorChoices->first();
+        $selectedClarity = $clarityChoices->first();
+    @endphp
+
+    @if($colorChoices->isNotEmpty())
+    <div class="hj-row hj-metal-row hj-grade-row">
+        <span class="hj-label">{{ $hj('sd_color') }}</span>
+        <div class="hj-metal-track-wrap">
+            <div class="hj-grade-options" id="colorOptions">
+                @foreach($colorChoices as $choice)
+                    <button
+                        type="button"
+                        class="hj-grade-choice {{ $loop->first ? 'active' : '' }}"
+                        data-color-code="{{ $choice['code'] }}"
+                        data-color-title="{{ $choice['title'] }}"
+                        data-color-note="{{ $choice['note'] }}"
+                        aria-pressed="{{ $loop->first ? 'true' : 'false' }}"
+                    >{{ $choice['code'] }}</button>
+                @endforeach
+            </div>
+        </div>
+        <div class="hj-metal-btn-wrap">
+            <span class="hj-value-badge" id="selectedColorBadge">{{ $selectedColor['code'] }}</span>
+        </div>
+    </div>
+    @endif
+
+    @if($clarityChoices->isNotEmpty())
+    <div class="hj-row hj-metal-row hj-grade-row">
+        <span class="hj-label">{{ $hj('sd_clarity') }}</span>
+        <div class="hj-metal-track-wrap">
+            <div class="hj-grade-options" id="clarityOptions">
+                @foreach($clarityChoices as $choice)
+                    <button
+                        type="button"
+                        class="hj-grade-choice {{ $loop->first ? 'active' : '' }}"
+                        data-clarity-code="{{ $choice['code'] }}"
+                        data-clarity-note="{{ $choice['note'] }}"
+                        aria-pressed="{{ $loop->first ? 'true' : 'false' }}"
+                    >{{ $choice['code'] }}</button>
+                @endforeach
+            </div>
+        </div>
+        <div class="hj-metal-btn-wrap">
+            <span class="hj-value-badge" id="selectedClarityBadge">{{ $selectedClarity['code'] }}</span>
+        </div>
+    </div>
+    @endif
+
+    {{-- SHAPE --}}
+    <div class="hj-row hj-metal-row hj-shape-row">
+        <span class="hj-label">{{ $hj('sd_shape') }}</span>
+
+        <div class="hj-metal-track-wrap">
+            <div class="hj-shape-options">
+                @foreach($shapeChoices as $choice)
+                    @php
+                        $shapeLabel = $hj('shape_'.$choice['value']);
+                        if ($shapeLabel === 'site.shape_'.$choice['value'] || $shapeLabel === 'shape_'.$choice['value']) {
+                            $shapeLabel = $choice['label'];
+                        }
+                    @endphp
+                    @if($choice['url'])
+                        <a
+                            href="{{ $choice['url'] }}"
+                            class="hj-shape-choice {{ $choice['active'] ? 'active' : '' }}"
+                            aria-current="{{ $choice['active'] ? 'page' : 'false' }}"
+                        >
+                            <img src="{{ asset('assets/f_assets/image/solitaire/'.$choice['value'].'.png') }}" alt="{{ $shapeLabel }}">
+                            <span>{{ $shapeLabel }}</span>
+                        </a>
+                    @else
+                        <span class="hj-shape-choice is-disabled">
+                            <img src="{{ asset('assets/f_assets/image/solitaire/'.$choice['value'].'.png') }}" alt="{{ $shapeLabel }}">
+                            <span>{{ $shapeLabel }}</span>
+                        </span>
+                    @endif
+                @endforeach
+            </div>
+        </div>
+
+        <div class="hj-metal-btn-wrap">
+            <span class="hj-value-badge">
+                {{ $hj('shape_'.($product->shape ?: 'oval')) }}
+            </span>
+        </div>
+    </div>
+
 
   {{-- RING SIZE --}}
 <div class="hj-ring-size-box" id="hjRingSizeBox">
@@ -669,7 +771,7 @@ document.addEventListener('DOMContentLoaded', function () {
             aria-haspopup="listbox"
             aria-controls="hjRingSizeDropdown"
         >
-            <span id="hjRingSizeSelected" class="hj-ring-size-placeholder">{{ $hj('sd_please_select') }}</span>
+            <span id="hjRingSizeSelected" class="hj-ring-size-placeholder">{{ $hj('select_asian_ring_size') }}</span>
             <span class="hj-ring-size-arrow" aria-hidden="true">
     <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
         <path 
@@ -725,6 +827,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <input type="hidden" name="metal_code" id="cartMetalInput" value="{{ $selectedMetalCode ?? '' }}">
     <input type="hidden" name="diamond_carat" id="cartCaratInput" value="{{ $selectedCarat ?? '' }}">
+    <input type="hidden" name="diamond_color" id="cartColorInput" value="{{ data_get($selectedColor, 'code', '') }}">
+    <input type="hidden" name="diamond_clarity" id="cartClarityInput" value="{{ data_get($selectedClarity, 'code', '') }}">
+    <input type="hidden" name="solitaire_shape" value="{{ $product->shape ?: 'oval' }}">
     <input type="hidden" name="solitaire_ring_size" id="cartRingSizeInput" value="">
     <input type="hidden" name="inscription_text" id="cartInscriptionInput" value="">
     <input type="hidden" name="selected_image" id="cartSelectedImageInput" value="">
@@ -839,8 +944,6 @@ document.addEventListener('DOMContentLoaded', function () {
    <strong id="selectedCaratSpec">
         {{ $hjNum(data_get($carats[$selectedCaratIndex] ?? [], 'label', $selectedCarat)) }} {{ $hj('sd_carat_word') }}
     </strong>
-
-                <span>{{ $hj('sd_standard') }}</span>
             </div>
 
             <div class="hj-spec-item">
@@ -849,8 +952,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     <button class="hj-help-btn" type="button">?</button>
                     <div class="hj-help-dropdown">{{ $hj('sd_help_color') }}</div>
                 </div>
-                <strong>H</strong>
-                <span>{{ $hj('sd_color_note') }}</span>
+                <strong id="specColorCode">{{ $selectedColor['code'] ?? '' }}</strong>
+                <span class="hj-spec-lines">
+                    <span id="specColorTitle">{{ $selectedColor['title'] ?? '' }}</span>
+                    <span id="specColorNote">{{ $selectedColor['note'] ?? '' }}</span>
+                </span>
             </div>
 
             <div class="hj-spec-item">
@@ -859,19 +965,53 @@ document.addEventListener('DOMContentLoaded', function () {
                     <button class="hj-help-btn" type="button">?</button>
                     <div class="hj-help-dropdown">{{ $hj('sd_help_clarity') }}</div>
                 </div>
-                <strong>VS1</strong>
-                <span>{{ $hj('sd_clarity_note') }}</span>
+                <strong id="specClarityCode">{{ $selectedClarity['code'] ?? '' }}</strong>
+                <span id="specClarityNote">{{ $selectedClarity['note'] ?? '' }}</span>
             </div>
+            <script>
+                (function () {
+                    function selectGrade(buttons, button, activeClass) {
+                        buttons.forEach(function (item) {
+                            item.classList.remove(activeClass);
+                            item.setAttribute('aria-pressed', 'false');
+                        });
+                        button.classList.add(activeClass);
+                        button.setAttribute('aria-pressed', 'true');
+                    }
 
-            <div class="hj-spec-item">
-                <div class="hj-spec-head">
-                    <small>{{ $hj('sd_cut') }}</small>
-                    <button class="hj-help-btn" type="button">?</button>
-                    <div class="hj-help-dropdown">{{ $hj('sd_help_cut') }}</div>
-                </div>
-                <strong>{{ $uaeSolitaire ? 'ممتاز' : 'EXCELLENT' }}</strong>
-                <span>{{ $hj('sd_cut_note') }}</span>
-            </div>
+                    var colorButtons = Array.prototype.slice.call(document.querySelectorAll('[data-color-code]'));
+                    colorButtons.forEach(function (button) {
+                        button.addEventListener('click', function () {
+                            selectGrade(colorButtons, button, 'active');
+                            var badge = document.getElementById('selectedColorBadge');
+                            if (badge) badge.textContent = button.dataset.colorCode;
+                            var cartColor = document.getElementById('cartColorInput');
+                            if (cartColor) cartColor.value = button.dataset.colorCode || '';
+                            var code = document.getElementById('specColorCode');
+                            var title = document.getElementById('specColorTitle');
+                            var note = document.getElementById('specColorNote');
+                            if (code) code.textContent = button.dataset.colorCode;
+                            if (title) title.textContent = button.dataset.colorTitle;
+                            if (note) note.textContent = button.dataset.colorNote;
+                        });
+                    });
+
+                    var clarityButtons = Array.prototype.slice.call(document.querySelectorAll('[data-clarity-code]'));
+                    clarityButtons.forEach(function (button) {
+                        button.addEventListener('click', function () {
+                            selectGrade(clarityButtons, button, 'active');
+                            var badge = document.getElementById('selectedClarityBadge');
+                            if (badge) badge.textContent = button.dataset.clarityCode;
+                            var cartClarity = document.getElementById('cartClarityInput');
+                            if (cartClarity) cartClarity.value = button.dataset.clarityCode || '';
+                            var code = document.getElementById('specClarityCode');
+                            var note = document.getElementById('specClarityNote');
+                            if (code) code.textContent = button.dataset.clarityCode;
+                            if (note) note.textContent = button.dataset.clarityNote;
+                        });
+                    });
+                })();
+            </script>
 
             <div class="hj-spec-item">
                 <div class="hj-spec-head">
@@ -880,17 +1020,41 @@ document.addEventListener('DOMContentLoaded', function () {
                     <div class="hj-help-dropdown">{{ $hj('sd_help_shape') }}</div>
                 </div>
                 <strong>{{ $uaeSolitaire ? trans('site.shape_'.strtolower((string) ($product->shape ?: 'oval')), [], 'ar') : strtoupper($product->shape ?: 'N/A') }}</strong>
-                <span>{{ $hj('sd_shape_note') }}</span>
+                @if(strtolower((string) ($product->shape ?: '')) === 'round')
+                    <span>{{ $hj('sd_shape_note') }}</span>
+                @endif
+            </div>
+
+            <div class="hj-spec-item">
+                <div class="hj-spec-head">
+                    <small>{{ $hj('sd_cut_grades') }}</small>
+                    <button class="hj-help-btn" type="button">?</button>
+                    <div class="hj-help-dropdown">{{ $hj('sd_help_cut') }}</div>
+                </div>
+                <div class="hj-cut-grades">
+                    <p><span>{{ $hj('sd_cut_proportion') }}</span> {{ $hj('sd_cut_excellent') }}</p>
+                    <p><span>{{ $hj('sd_cut_polish') }}</span> {{ $hj('sd_cut_excellent') }}</p>
+                    <p><span>{{ $hj('sd_cut_symmetry') }}</span> {{ $hj('sd_cut_excellent') }}</p>
+                </div>
+            </div>
+
+            <div class="hj-spec-item">
+                <div class="hj-spec-head">
+                    <small>{{ $hj('sd_fluorescence') }}</small>
+                    <button class="hj-help-btn" type="button">?</button>
+                    <div class="hj-help-dropdown">{{ $hj('sd_help_fluorescence') }}</div>
+                </div>
+                <strong>{{ $hj('sd_fluorescence_value') }}</strong>
             </div>
 
             <div class="hj-spec-item">
                 <div class="hj-spec-head">
                     <small>{{ $hj('sd_origin') }}</small>
                     <button class="hj-help-btn" type="button">?</button>
-                    <div class="hj-help-dropdown">{{ $product->displayTag() }}</div>
+                    <div class="hj-help-dropdown">{{ $hj('sd_natural_diamond') }}</div>
                 </div>
-                <strong>{{ $product->displayTag() }}</strong>
-                <span>{{ $hj('sd_origin_note') }}</span>
+                <strong>{{ $hj('sd_origin_note') }}</strong>
+                <span>{{ $hj('sd_natural_diamond') }}</span>
             </div>
 
         </div>
@@ -1003,26 +1167,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     <button class="hj-help-btn" type="button">?</button>
                     <div class="hj-help-dropdown">{{ $hj('sd_help_size') }}</div>
                 </div>
-                <strong>{{ $hj('sd_custom') }}</strong>
+                <strong id="selectedRingSizeSpec">{{ $hj('sd_please_select') }}</strong>
                 <span>{{ $hj('sd_made_fit') }}</span>
             </div>
 
         </div>
-
-        <div class="hj-certificate">
-            <div class="hj-certificate-logos js-certificate-logos">
-                @foreach($selectedCertificate['logos'] as $certificateLogo)
-                    <img class="hj-certificate-logo"
-                         src="{{ $certificateLogo['src'] }}"
-                         alt="{{ $certificateLogo['alt'] }}">
-                @endforeach
-            </div>
-            <div>
-                <small>{{ $hj('sd_certification') }}</small>
-                <strong class="js-certificate-name">{{ $selectedCertificate['name'] }}</strong>
-                <p>{{ $hj('sd_guaranteed') }}</p>
-            </div>
-</div>
 
 </div>
 
@@ -1550,6 +1699,7 @@ document.addEventListener('DOMContentLoaded', function () {
         'certHrd' => $hj('sd_cert_hrd'),
         'certGia' => $hj('sd_cert_gia'),
         'certBoth' => $hj('sd_cert_hrd_gia'),
+        'certAll' => $hj('sd_cert_all'),
         'colors' => [
             'WHITE' => $uaeSolitaire ? $hj('sd_white') : 'WHITE',
             'YELLOW' => $uaeSolitaire ? $hj('sd_yellow') : 'YELLOW',
@@ -1732,8 +1882,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const certificateNameEls = document.querySelectorAll('.js-certificate-name');
     const certificateLogoContainers = document.querySelectorAll('.js-certificate-logos');
     const certificateLogoUrls = {
-        igi: @json(asset('assets/f_assets/image/igi logo.png')),
-        gia: @json(asset('assets/f_assets/image/gem-cert.png')),
+        igi: @json(asset('assets/f_assets/image/solitaire_logo/logo_IGI.webp')),
+        hrd: @json(asset('assets/f_assets/image/solitaire_logo/hrd_logo.png')),
+        gia: @json(asset('assets/f_assets/image/solitaire_logo/gia-logo.svg')),
     };
 
     const oldPriceEl = document.getElementById('detailOldPrice');
@@ -1748,32 +1899,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function updateCertificate(carat) {
         const value = Number(carat && carat.value ? carat.value : carat);
-        let name = hjCopy.certIgi;
-        let logos = [
-            { src: certificateLogoUrls.igi, alt: 'IGI certificate logo' }
+        const key = isNaN(value) ? '' : value.toFixed(2);
+        const name = hjCopy.certAll;
+        const logos = ['0.50', '0.70', '0.90', '1.00'].indexOf(key) === -1 ? [] : [
+            { src: certificateLogoUrls.igi, alt: 'IGI' },
+            { src: certificateLogoUrls.hrd, alt: 'HRD' },
+            { src: certificateLogoUrls.gia, alt: 'GIA' }
         ];
 
-        if (value >= 1.00) {
-            name = hjCopy.certBoth;
-            logos = [
-                { src: certificateLogoUrls.gia, alt: 'GIA certificate logo' }
-            ];
-        } else if (value >= 0.70) {
-            name = hjCopy.certHrd;
-            logos = [];
-        } else if (value >= 0.50) {
-            name = hjCopy.certGia;
-            logos = [
-                { src: certificateLogoUrls.gia, alt: 'GIA certificate logo' }
-            ];
-        }
-
-        const summary = hjCopy.keepCase ? name : name.toLowerCase().replace(/\b\w/g, function (letter) {
-            return letter.toUpperCase();
-        });
-
         certificateSummaryEls.forEach(function (element) {
-            element.textContent = summary;
+            element.textContent = name;
         });
 
         certificateNameEls.forEach(function (element) {
@@ -2352,6 +2487,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 cartRingSizeInput.value = selectedSize;
             }
 
+            const ringSizeSpec = document.getElementById('selectedRingSizeSpec');
+            if (ringSizeSpec) {
+                ringSizeSpec.textContent = this.textContent.trim();
+            }
+
             sizeOptions.forEach(function (btn) {
                 btn.classList.remove('active');
                 btn.setAttribute('aria-selected', 'false');
@@ -2509,14 +2649,28 @@ document.addEventListener('DOMContentLoaded', function () {
             syncCurrentMainImage();
         }
 
-        if (!cartMetal || !cartMetal.value) {
-            showToast('error', hjCopy.selectMetal);
-            return;
+        const activeColor = document.querySelector('[data-color-code].active') || document.querySelector('[data-color-code]');
+        const activeClarity = document.querySelector('[data-clarity-code].active') || document.querySelector('[data-clarity-code]');
+        const activeMetal = document.querySelector('[data-metal-code].active') || document.querySelector('[data-metal-code]');
+        const cartColor = document.getElementById('cartColorInput');
+        const cartClarity = document.getElementById('cartClarityInput');
+
+        if (cartColor && !cartColor.value && activeColor) {
+            cartColor.value = activeColor.getAttribute('data-color-code') || '';
         }
 
-        if (!cartCarat || !cartCarat.value) {
-            showToast('error', hjCopy.selectCarat);
-            return;
+        if (cartClarity && !cartClarity.value && activeClarity) {
+            cartClarity.value = activeClarity.getAttribute('data-clarity-code') || '';
+        }
+
+        if (cartMetal && !cartMetal.value && activeMetal) {
+            cartMetal.value = activeMetal.getAttribute('data-metal-code') || '';
+        }
+
+        if (cartCarat && !cartCarat.value && data.carats && data.carats.length) {
+            const caratIndex = Number(data.selected_carat_index || 0);
+            const fallbackCarat = data.carats[caratIndex] || data.carats[0];
+            cartCarat.value = fallbackCarat && fallbackCarat.value ? fallbackCarat.value : '';
         }
 
         if (!cartRingSize || !cartRingSize.value) {

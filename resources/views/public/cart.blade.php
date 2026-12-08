@@ -554,6 +554,24 @@
                                             </div>
                                         @endif
 
+                                        @if(!empty($item->diamond_color))
+                                            <div class="item-size" style="font-size: 0.9rem; color: #666666; margin-top: 0.3rem;">
+                                                Color: {{ $item->diamond_color }}
+                                            </div>
+                                        @endif
+
+                                        @if(!empty($item->diamond_clarity))
+                                            <div class="item-size" style="font-size: 0.9rem; color: #666666; margin-top: 0.3rem;">
+                                                Clarity: {{ $item->diamond_clarity }}
+                                            </div>
+                                        @endif
+
+                                        @if(!empty($item->solitaire_shape) || !empty($cartProduct->shape))
+                                            <div class="item-size" style="font-size: 0.9rem; color: #666666; margin-top: 0.3rem;">
+                                                Shape: {{ ucfirst($item->solitaire_shape ?: ($cartProduct->shape ?: 'oval')) }}
+                                            </div>
+                                        @endif
+
                                         @if(!empty($item->solitaire_ring_size))
                                             <div class="item-size" style="font-size: 0.9rem; color: #666666; margin-top: 0.3rem; margin-bottom: 0.5rem;">
                                                 Ring Size: {{ $item->solitaire_ring_size }}

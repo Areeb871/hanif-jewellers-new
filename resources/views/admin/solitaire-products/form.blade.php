@@ -1,14 +1,77 @@
 @php
     $metals = old('metals', $product->metals ?? []);
 
-    $diamondCarats = old('diamond_carats', $product->diamond_carats ?? [
+    $defaultDiamondCarats = [
         ['label' => '0.5', 'value' => '0.50'],
-        ['label' => '0.6', 'value' => '0.60'],
         ['label' => '0.7', 'value' => '0.70'],
-        ['label' => '0.75', 'value' => '0.75'],
         ['label' => '0.9', 'value' => '0.90'],
         ['label' => '1', 'value' => '1.00'],
-    ]);
+    ];
+
+    $submittedCarats = old('diamond_carats');
+    $diamondCarats = is_array($submittedCarats)
+        ? $submittedCarats
+        : ($product->diamond_carats ?? []);
+
+    $diamondCarats = collect($diamondCarats)
+        ->map(function ($carat) {
+            if (!is_array($carat)) {
+                $carat = ['label' => $carat, 'value' => $carat];
+            }
+
+            $label = trim((string) ($carat['label'] ?? ''));
+            $value = trim((string) ($carat['value'] ?? ($carat['carat'] ?? '')));
+
+            if ($value === '') {
+                $value = $label;
+            }
+
+            if ($label === '' && $value === '') {
+                return null;
+            }
+
+            $numeric = str_replace(',', '.', $value);
+
+            if (is_numeric($numeric) && (float) $numeric > 0) {
+                $value = number_format((float) $numeric, 2, '.', '');
+            }
+
+            if ($label === '') {
+                $label = rtrim(rtrim($value, '0'), '.');
+            }
+
+            return ['label' => $label, 'value' => $value];
+        })
+        ->filter()
+        ->values()
+        ->all();
+
+    if ($diamondCarats === [] && is_array($product->variants ?? null)) {
+        $diamondCarats = collect($product->variants)
+            ->map(function ($variant) {
+                $value = trim((string) ($variant['diamond_carat'] ?? ''));
+                $numeric = str_replace(',', '.', $value);
+
+                if ($value === '' || !is_numeric($numeric) || (float) $numeric <= 0) {
+                    return null;
+                }
+
+                $value = number_format((float) $numeric, 2, '.', '');
+
+                return [
+                    'label' => rtrim(rtrim($value, '0'), '.'),
+                    'value' => $value,
+                ];
+            })
+            ->filter()
+            ->unique('value')
+            ->values()
+            ->all();
+    }
+
+    if ($diamondCarats === []) {
+        $diamondCarats = $defaultDiamondCarats;
+    }
 
     $variants = old('variants', $product->variants ?? []);
 
@@ -137,6 +200,7 @@
             Round
         </option>
     </select>
+    <small class="text-muted">On the product page, Oval, Round and Princess open the solitaire product saved with that shape. The shape of this product is the one selected by default.</small>
 </div>
 
         <label>
@@ -150,6 +214,85 @@
     </div>
 </div>
 
+
+@php
+    $colorRows = old('diamond_colors', $product->diamondColorOptions());
+    $clarityRows = old('diamond_clarities', $product->diamondClarityOptions());
+@endphp
+
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Diamond Colors</span>
+        <button type="button" class="btn btn-sm btn-primary" onclick="addColorRow()">Add Color</button>
+    </div>
+    <div class="card-body">
+        <p class="text-muted mb-3">Add your own colors. Edit a row to change it, or delete it. These are the choices on the product page.</p>
+        <div id="colorRows">
+            @foreach($colorRows as $index => $color)
+                <div class="color-row border p-3 mb-3">
+                    <div class="row align-items-end">
+                        <div class="col-md-2 mb-2">
+                            <label>Code</label>
+                            <input type="text" name="diamond_colors[{{ $index }}][code]" class="form-control" value="{{ $color['code'] ?? '' }}" placeholder="G">
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <label>Title</label>
+                            <input type="text" name="diamond_colors[{{ $index }}][title]" class="form-control" value="{{ $color['title'] ?? '' }}" placeholder="Rare White">
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <label>Note</label>
+                            <input type="text" name="diamond_colors[{{ $index }}][note]" class="form-control" value="{{ $color['note'] ?? '' }}" placeholder="Near Colourless">
+                        </div>
+                        <div class="col-md-2 mb-2">
+                            <button type="button" class="btn btn-danger w-100" onclick="removeRow(this, '.color-row')">Delete</button>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <label>Title (Arabic)</label>
+                            <input type="text" name="diamond_colors[{{ $index }}][title_ar]" class="form-control" dir="rtl" value="{{ $color['title_ar'] ?? '' }}">
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <label>Note (Arabic)</label>
+                            <input type="text" name="diamond_colors[{{ $index }}][note_ar]" class="form-control" dir="rtl" value="{{ $color['note_ar'] ?? '' }}">
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Diamond Clarities</span>
+        <button type="button" class="btn btn-sm btn-primary" onclick="addClarityRow()">Add Clarity</button>
+    </div>
+    <div class="card-body">
+        <p class="text-muted mb-3">Add your own clarities. Edit a row to change it, or delete it. These are the choices on the product page.</p>
+        <div id="clarityRows">
+            @foreach($clarityRows as $index => $clarity)
+                <div class="clarity-row border p-3 mb-3">
+                    <div class="row align-items-end">
+                        <div class="col-md-2 mb-2">
+                            <label>Code</label>
+                            <input type="text" name="diamond_clarities[{{ $index }}][code]" class="form-control" value="{{ $clarity['code'] ?? '' }}" placeholder="VS1">
+                        </div>
+                        <div class="col-md-8 mb-2">
+                            <label>Description</label>
+                            <input type="text" name="diamond_clarities[{{ $index }}][note]" class="form-control" value="{{ $clarity['note'] ?? '' }}" placeholder="Very Small Inclusions 1">
+                        </div>
+                        <div class="col-md-2 mb-2">
+                            <button type="button" class="btn btn-danger w-100" onclick="removeRow(this, '.clarity-row')">Delete</button>
+                        </div>
+                        <div class="col-md-10 mb-2">
+                            <label>Description (Arabic)</label>
+                            <input type="text" name="diamond_clarities[{{ $index }}][note_ar]" class="form-control" dir="rtl" value="{{ $clarity['note_ar'] ?? '' }}">
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</div>
 
 {{-- PRODUCT GALLERY IMAGES --}}
 <div class="card mb-4">
@@ -364,11 +507,17 @@
 
 {{-- DIAMOND CARATS --}}
 <div class="card mb-4">
-    <div class="card-header">
-        Diamond Carats
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Diamond Carats</span>
+        <button type="button" class="btn btn-sm btn-primary" onclick="addCaratRow()">
+            Add Carat
+        </button>
     </div>
 
     <div class="card-body">
+        <p class="text-muted mb-3">
+            These carats are required before the variant price matrix can be built. Use the value as the carat, for example 0.50.
+        </p>
         <div id="caratRows">
             @foreach($diamondCarats as $index => $carat)
                 <div class="row mb-2 align-items-end carat-row">
@@ -392,6 +541,12 @@
                             value="{{ $carat['value'] ?? '' }}" 
                             placeholder="0.50"
                         >
+                    </div>
+
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-danger w-100" onclick="removeRow(this, '.carat-row')">
+                            Remove
+                        </button>
                     </div>
                 </div>
             @endforeach
@@ -517,14 +672,7 @@
     */
 
     $formMetals = old('metals', $product->metals ?? []);
-    $formCarats = old('diamond_carats', $product->diamond_carats ?? [
-        ['label' => '0.5', 'value' => '0.50'],
-        ['label' => '0.6', 'value' => '0.60'],
-        ['label' => '0.7', 'value' => '0.70'],
-        ['label' => '0.75', 'value' => '0.75'],
-        ['label' => '0.9', 'value' => '0.90'],
-        ['label' => '1', 'value' => '1.00'],
-    ]);
+    $formCarats = $diamondCarats;
 
     $savedVariants = old('variants', $product->variants ?? []);
 
@@ -768,6 +916,7 @@
 let metalIndex = {{ count($metals) ?: 1 }};
 let variantIndex = {{ count($variants) ?: 0 }};
 let metalImageIndex = 1;
+let caratIndex = {{ count($diamondCarats) }};
 
 let existingGalleryImages = @json(array_values($galleryImages));
 let existingMetalImages = @json(array_values($metalImages));
@@ -780,13 +929,42 @@ function cleanMetalCode(code) {
         .replace(/[^a-z0-9_]/g, '');
 }
 function normalizeCarat(value) {
-    var number = Number(value);
+    var text = String(value == null ? '' : value).trim().replace(/,/g, '.');
+
+    if (!text) {
+        return '';
+    }
+
+    var number = Number(text);
 
     if (isNaN(number)) {
-        return String(value || '').trim();
+        return text;
+    }
+
+    if (number <= 0) {
+        return '';
     }
 
     return number.toFixed(2);
+}
+
+function addCaratRow() {
+    document.getElementById('caratRows').insertAdjacentHTML('beforeend', `
+        <div class="row mb-2 align-items-end carat-row">
+            <div class="col-md-3">
+                <label>Label</label>
+                <input type="text" name="diamond_carats[${caratIndex}][label]" class="form-control" placeholder="0.50">
+            </div>
+            <div class="col-md-3">
+                <label>Value</label>
+                <input type="text" name="diamond_carats[${caratIndex}][value]" class="form-control carat-value" placeholder="0.50">
+            </div>
+            <div class="col-md-2">
+                <button type="button" class="btn btn-danger w-100" onclick="removeRow(this, '.carat-row')">Remove</button>
+            </div>
+        </div>
+    `);
+    caratIndex++;
 }
 
 function escapeHtml(value) {
@@ -810,6 +988,67 @@ function imageUrl(path) {
     }
 
     return '/' + path;
+}
+
+let colorIndex = {{ count($colorRows) }};
+let clarityIndex = {{ count($clarityRows) }};
+
+function addColorRow() {
+    document.getElementById('colorRows').insertAdjacentHTML('beforeend', `
+        <div class="color-row border p-3 mb-3">
+            <div class="row align-items-end">
+                <div class="col-md-2 mb-2">
+                    <label>Code</label>
+                    <input type="text" name="diamond_colors[${colorIndex}][code]" class="form-control" placeholder="G">
+                </div>
+                <div class="col-md-4 mb-2">
+                    <label>Title</label>
+                    <input type="text" name="diamond_colors[${colorIndex}][title]" class="form-control" placeholder="Rare White">
+                </div>
+                <div class="col-md-4 mb-2">
+                    <label>Note</label>
+                    <input type="text" name="diamond_colors[${colorIndex}][note]" class="form-control" placeholder="Near Colourless">
+                </div>
+                <div class="col-md-2 mb-2">
+                    <button type="button" class="btn btn-danger w-100" onclick="removeRow(this, '.color-row')">Delete</button>
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label>Title (Arabic)</label>
+                    <input type="text" name="diamond_colors[${colorIndex}][title_ar]" class="form-control" dir="rtl">
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label>Note (Arabic)</label>
+                    <input type="text" name="diamond_colors[${colorIndex}][note_ar]" class="form-control" dir="rtl">
+                </div>
+            </div>
+        </div>
+    `);
+    colorIndex++;
+}
+
+function addClarityRow() {
+    document.getElementById('clarityRows').insertAdjacentHTML('beforeend', `
+        <div class="clarity-row border p-3 mb-3">
+            <div class="row align-items-end">
+                <div class="col-md-2 mb-2">
+                    <label>Code</label>
+                    <input type="text" name="diamond_clarities[${clarityIndex}][code]" class="form-control" placeholder="VS1">
+                </div>
+                <div class="col-md-8 mb-2">
+                    <label>Description</label>
+                    <input type="text" name="diamond_clarities[${clarityIndex}][note]" class="form-control" placeholder="Very Small Inclusions 1">
+                </div>
+                <div class="col-md-2 mb-2">
+                    <button type="button" class="btn btn-danger w-100" onclick="removeRow(this, '.clarity-row')">Delete</button>
+                </div>
+                <div class="col-md-10 mb-2">
+                    <label>Description (Arabic)</label>
+                    <input type="text" name="diamond_clarities[${clarityIndex}][note_ar]" class="form-control" dir="rtl">
+                </div>
+            </div>
+        </div>
+    `);
+    clarityIndex++;
 }
 
 function removeRow(button, selector) {
@@ -1445,13 +1684,33 @@ function buildVariants() {
         }
     });
 
-    document.querySelectorAll('.carat-value').forEach(function (input) {
-        var value = normalizeCarat(input.value);
+    document.querySelectorAll('.carat-row').forEach(function (row) {
+        var valueInput = row.querySelector('.carat-value');
+        var labelInput = row.querySelector('[name*="[label]"]');
+        var value = normalizeCarat(valueInput ? valueInput.value : '');
+
+        if (!value) {
+            value = normalizeCarat(labelInput ? labelInput.value : '');
+        }
+
+        if (value && valueInput && !normalizeCarat(valueInput.value)) {
+            valueInput.value = value;
+        }
 
         if (value && !caratsArray.includes(value)) {
             caratsArray.push(value);
         }
     });
+
+    if (!caratsArray.length) {
+        document.querySelectorAll('.variant-carat').forEach(function (input) {
+            var value = normalizeCarat(input.value);
+
+            if (value && !caratsArray.includes(value)) {
+                caratsArray.push(value);
+            }
+        });
+    }
 
     if (!metalsArray.length) {
         alert('Please add metals first.');

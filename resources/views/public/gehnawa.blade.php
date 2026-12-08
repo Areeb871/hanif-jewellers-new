@@ -3,25 +3,29 @@
 @section('content')
 @php
     $campaignSlides = [
-        ['desktop' => 'assets/f_assets/image/Gehwana/desktop2.png', 'mobile' => 'assets/f_assets/image/Gehwana/mob2.png', 'show_copy' => true],
-        ['desktop' => 'assets/f_assets/image/Gehwana/desktop3.png', 'mobile' => 'assets/f_assets/image/Gehwana/mob3.png', 'show_copy' => false],
+        ['desktop' => 'assets/f_assets/image/Gehwana/desktop2.jpg', 'mobile' => 'assets/f_assets/image/Gehwana/mob2.jpg', 'show_copy' => true],
+        ['desktop' => 'assets/f_assets/image/Gehwana/desktop3.jpg', 'mobile' => 'assets/f_assets/image/Gehwana/mob3.jpg', 'show_copy' => false],
+        ['desktop' => 'assets/f_assets/image/Gehwana/desktop4.jpg', 'mobile' => 'assets/f_assets/image/Gehwana/mob4.jpg', 'show_copy' => false],
     ];
 
     $gehnawaCopy = __('site.gehnawa_copy');
     $appointmentUrl = $appointmentWhatsappUrl;
 
     $lookGroups = [
-        ['id' => 'gehnawaCarousel-6', 'column' => 'col-md-6', 'directory' => 'Look 6', 'pattern' => 'Gehwana %d.jpg', 'alt' => 'Gehnawa look 6'],
-        ['id' => 'gehnawaCarousel-3', 'column' => 'col-md-6', 'directory' => 'Look 3', 'pattern' => 'Gehwana %d.jpg', 'alt' => 'Gehnawa look 3'],
-        ['id' => 'gehnawaCarousel-5', 'column' => 'col-md-4', 'directory' => 'Look 5', 'pattern' => '%d.jpg', 'alt' => 'Gehnawa look 5'],
+        ['id' => 'gehnawaCarousel-1', 'directory' => 'Look 1', 'files' => ['Gehwana 1.jpg', 'Gehwana 2.jpg', 'Gehwana 3.jpg', 'Gehwana 4.jpg'], 'alt' => 'Gehnawa look 1'],
+        ['id' => 'gehnawaCarousel-2', 'directory' => 'Look 2', 'files' => ['Gehnawa-Look-2-1.png', 'Gehnawa-Look-2-2.png', 'Gehnawa-Look-2-3.png', 'Gehnawa-Look-2-4.png'], 'alt' => 'Gehnawa look 2'],
+        ['id' => 'gehnawaCarousel-3', 'directory' => 'Look 3', 'files' => ['Gehwana 1.jpg', 'Gehwana 2.jpg', 'Gehwana 3.jpg', 'Gehwana 4.jpg'], 'alt' => 'Gehnawa look 3'],
+        ['id' => 'gehnawaCarousel-4', 'directory' => 'Look 4', 'files' => ['Gehwana 1.jpg', 'Gehwana 2.jpg', 'Gehwana 3.jpg', 'Gehwana 4.jpg'], 'alt' => 'Gehnawa look 4'],
+        ['id' => 'gehnawaCarousel-5', 'directory' => 'Look 5', 'files' => ['1.jpg', '2.jpg', '3.jpg', '4.jpg'], 'alt' => 'Gehnawa look 5'],
+        ['id' => 'gehnawaCarousel-6', 'directory' => 'Look 6', 'files' => ['Gehwana 1.jpg', 'Gehwana 2.jpg', 'Gehwana 3.jpg', 'Gehwana 4.jpg'], 'alt' => 'Gehnawa look 6'],
     ];
 
     foreach ($lookGroups as &$group) {
         $group['images'] = [];
-        for ($imageIndex = 1; $imageIndex <= 4; $imageIndex++) {
+        foreach ($group['files'] as $imageIndex => $fileName) {
             $group['images'][] = [
-                'src' => asset('assets/f_assets/image/Gehwana/' . $group['directory'] . '/' . sprintf($group['pattern'], $imageIndex)),
-                'alt' => $group['alt'] . ' image ' . $imageIndex,
+                'src' => asset('assets/f_assets/image/Gehwana/' . $group['directory'] . '/' . $fileName),
+                'alt' => $group['alt'] . ' image ' . ($imageIndex + 1),
             ];
         }
     }
@@ -46,29 +50,43 @@
 .gehnawa-campaign__mobile-panel .gehnawa-campaign__copy{max-width:34em;margin:12px auto 20px;font-size:13px;text-align:center}
 .gehnawa-campaign__mobile-panel .gehnawa-campaign__button{background:#111;color:#fff}
 .gehnawa-campaign__mobile-panel .gehnawa-campaign__button:hover,.gehnawa-campaign__mobile-panel .gehnawa-campaign__button:focus{background:#2b2b2b;color:#fff}
-.gehnawa-looks{position:relative;background:#fff;overflow:hidden}
-.gehnawa-looks__slider{position:relative;width:100%;max-width:1320px;margin:0 auto;padding:0;overflow:hidden!important;touch-action:pan-y}
+.gehnawa-looks{position:relative;background:#fff;overflow:hidden;padding-top:36px}
+.gehnawa-looks__slider{position:relative;width:100%;max-width:none;margin:0;padding:0;overflow:hidden!important;touch-action:pan-y}
 .gehnawa-looks__slider .swiper-slide{height:auto;min-width:0}
 .gehnawa-looks__box{height:100%}
 .gehnawa-looks__box .carousel,.gehnawa-looks__box .carousel-inner,.gehnawa-looks__box .carousel-item{height:100%}
 .gehnawa-looks__box .carousel-item img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.gehnawa-looks__slider > .swiper-pagination{display:none}
+.gehnawa-looks__slider .swiper-button-next,
+.gehnawa-looks__slider .swiper-button-prev{width:44px;height:44px;background:#fff;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.12);top:50%;transform:translateY(-50%);z-index:5}
+.gehnawa-looks__slider .swiper-button-next::after,
+.gehnawa-looks__slider .swiper-button-prev::after{font-size:16px;font-weight:700;color:#000}
+.gehnawa-looks__slider .swiper-button-prev{left:10px}
+.gehnawa-looks__slider .swiper-button-next{right:10px}
+.gehnawa-looks__slider .swiper-button-next:hover,
+.gehnawa-looks__slider .swiper-button-prev:hover{background:#f8f8f8}
 .gehnawa-ending-appointment{display:flex;align-items:center;justify-content:center;padding:48px 20px;background:#fff}
 @media(max-width:575px){
-    .gehnawa-looks__slider{padding:0 8px}
+    .gehnawa-looks__slider{padding:0 0 28px}
+    .gehnawa-looks__slider .swiper-button-next,
+    .gehnawa-looks__slider .swiper-button-prev{display:none}
+    .gehnawa-looks__slider > .swiper-pagination{display:flex;align-items:center;justify-content:center;gap:7px;bottom:10px}
+    .gehnawa-looks__slider > .swiper-pagination .swiper-pagination-bullet{width:6px;height:6px;margin:0!important;background:#9a9a9a;opacity:.5}
+    .gehnawa-looks__slider > .swiper-pagination .swiper-pagination-bullet-active{width:24px;border-radius:999px;background:#111;opacity:1}
 }
 </style>
 
 {{-- The main desktop hero is one looping video, not a slider. --}}
 <section class="gehnawa-full-bleed gehnawa-banner d-none d-md-block" aria-label="Gehnawa desktop banner">
     <video autoplay loop muted playsinline preload="metadata">
-        <source src="{{ asset('assets/f_assets/image/Gehwana/gehnawa.mp4') }}" type="video/mp4">
+        <source src="{{ asset('assets/f_assets/image/homepage video/desktop ayeza.mp4') }}" type="video/mp4">
         Your browser does not support the video tag.
     </video>
 </section>
 
 <section class="gehnawa-full-bleed gehnawa-mobile-banner d-md-none" aria-label="Gehnawa mobile banner">
     <video autoplay loop muted playsinline preload="metadata">
-        <source src="{{ asset('assets/f_assets/image/Gehwana/Gehnawa Banner Mob View.mp4') }}" type="video/mp4">
+        <source src="{{ asset('assets/f_assets/image/homepage video/mobile ayeza.mp4') }}" type="video/mp4">
         Your browser does not support the video tag.
     </video>
 </section>
@@ -99,9 +117,8 @@
     @endforeach
 </section>
 
-{{-- One outer slider with six look boxes; every box keeps its four-image carousel. --}}
+{{-- All six looks, in the same row layout as the Nagar slider, advancing on its own. --}}
 <section class="gehnawa-looks">
-    <div class="container-fluid px-3 px-md-4 pt-3 pb-0">
         <div id="gehnawaLookGroups" class="swiper gehnawa-looks__slider" aria-label="Gehnawa collection looks">
             <div class="swiper-wrapper">
                 @foreach($lookGroups as $group)
@@ -116,8 +133,10 @@
                 @endforeach
             </div>
 
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-pagination"></div>
         </div>
-    </div>
 </section>
 
 <section class="gehnawa-ending-appointment" aria-label="{{ __('site.book_appointment') }}">
@@ -137,17 +156,33 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     const looksElement = document.getElementById('gehnawaLookGroups');
-    if (looksElement) {
+    if (looksElement && typeof Swiper !== 'undefined') {
         new Swiper(looksElement, {
             loop: false,
+            rewind: true,
+            speed: 700,
             grabCursor: true,
             watchOverflow: true,
             observer: true,
             observeParents: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
             breakpoints: {
-                0: { slidesPerView: 1, spaceBetween: 8 },
-                576: { slidesPerView: 2, spaceBetween: 10 },
-                768: { slidesPerView: 3, spaceBetween: 12 },
+                0: { slidesPerView: 1, spaceBetween: 8, slidesPerGroup: 1 },
+                576: { slidesPerView: 2, spaceBetween: 10, slidesPerGroup: 1 },
+                768: { slidesPerView: 3, spaceBetween: 12, slidesPerGroup: 1 },
+                1200: { slidesPerView: 4, spaceBetween: 12, slidesPerGroup: 1 },
+            },
+            navigation: {
+                nextEl: looksElement.querySelector('.swiper-button-next'),
+                prevEl: looksElement.querySelector('.swiper-button-prev'),
+            },
+            pagination: {
+                el: looksElement.querySelector('.swiper-pagination'),
+                clickable: true,
             },
         });
     }

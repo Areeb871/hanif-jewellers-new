@@ -280,6 +280,8 @@
             })
             ->get();
 
+        $cartItems->each->applySolitaireDefaults();
+
         $calcNormalProductPrice = function ($product, bool $forStore = false) {
             if (!$product) {
                 return 0;
@@ -505,6 +507,24 @@
                                 @if($item->diamond_carat)
                                     <div class="item-size mb-1" style="font-size: 0.85rem; color: #666666;">
                                         Carat: {{ $item->diamond_carat }}
+                                    </div>
+                                @endif
+
+                                @if($item->diamond_color)
+                                    <div class="item-size mb-1" style="font-size: 0.85rem; color: #666666;">
+                                        Color: {{ $item->diamond_color }}
+                                    </div>
+                                @endif
+
+                                @if($item->diamond_clarity)
+                                    <div class="item-size mb-1" style="font-size: 0.85rem; color: #666666;">
+                                        Clarity: {{ $item->diamond_clarity }}
+                                    </div>
+                                @endif
+
+                                @if($item->solitaire_shape || ($product->shape ?? null))
+                                    <div class="item-size mb-1" style="font-size: 0.85rem; color: #666666;">
+                                        Shape: {{ ucfirst($item->solitaire_shape ?: ($product->shape ?: 'oval')) }}
                                     </div>
                                 @endif
 

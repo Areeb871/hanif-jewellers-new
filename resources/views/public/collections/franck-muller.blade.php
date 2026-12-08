@@ -39,24 +39,57 @@
     height: auto;
     display: block;
 }
-/* Center text on banner */
-.watchland-title{
+
+.watchland-banner img.watchland-banner-logo{
+    width: 240px;
+    min-width: 240px;
+    max-width: 240px;
+    height: auto;
+    aspect-ratio: 3.4 / 1;
+    object-fit: fill;
+    object-view-box: inset(36% 11% 36% 11%);
+    display: block;
+    filter: brightness(0) invert(1);
+}
+/* Logo above WATCHLAND, the pair centered on the banner */
+.watchland-overlay{
     position: absolute;
-    top: 50%;
+    top: 42%;
     left: 50%;
     transform: translate(-50%, -50%);
-    
-    font-size: 52px;
-    letter-spacing: 8px;
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    width: max-content;
+    max-width: 92%;
+    pointer-events: none;
+}
+
+.watchland-title{
+    position: static;
+    transform: none;
+    width: max-content;
+    font-size: 38px;
+    letter-spacing: 5px;
     color: #fff;
     font-weight: 500;
     text-transform: uppercase;
     text-align: center;
     font-family: 'Montserrat', sans-serif;
+    line-height: 1;
 }
 
 /* Tablet */
 @media(max-width:992px){
+    .watchland-overlay{
+        top: 42%;
+        gap: 12px;
+    }
+    .watchland-banner img.watchland-banner-logo{
+        width: 190px;
+        min-width: 190px;
+        max-width: 190px;
+    }
     .watchland-title{
         font-size:36px;
         letter-spacing:5px;
@@ -65,8 +98,17 @@
 
 /* Mobile */
 @media(max-width:576px){
+    .watchland-overlay{
+        top: 44%;
+        gap: 8px;
+    }
+    .watchland-banner img.watchland-banner-logo{
+        width: 160px;
+        min-width: 160px;
+        max-width: 160px;
+    }
     .watchland-title{
-        font-size:24px;
+        font-size:22px;
         letter-spacing:3px;
     }
 }
@@ -195,8 +237,8 @@
         max-width: 180px;
     }
      .watchland-title{
-        font-size: 40px;
-        letter-spacing: 6px;
+        font-size: 34px;
+        letter-spacing: 5px;
     }
 }
 
@@ -226,8 +268,8 @@
         padding: 0 15px 30px;
     }
       .watchland-title{
-        font-size: 28px;
-        letter-spacing: 4px;
+        font-size: 24px;
+        letter-spacing: 3px;
     }
       .chronoswiss-intro-image-wrap{
         height:160px;
@@ -290,12 +332,17 @@
 </style>
 
 <section class="watchland-section">
-<div class="watchland-banner"style="letter-spacing: 8px;font-weight: 300;"> 
-    <img src="{{ asset('assets/f_assets/image/watches/Watchland.webp') }}" alt="Divine Treasure" loading="lazy" />
-        <div class="watchland-title">
-        WATCHLAND
+<div class="watchland-banner" style="letter-spacing: 8px;font-weight: 300;">
+    <img src="{{ asset('assets/f_assets/image/watches/Watchland.webp') }}" alt="Watchland" loading="lazy" />
+    <div class="watchland-overlay">
+        <img
+            src="{{ asset('assets/f_assets/image/watch logo/fm.png') }}"
+            alt="Franck Muller"
+            class="watchland-banner-logo"
+        >
+        <div class="watchland-title">WATCHLAND</div>
     </div>
- </div>
+</div>
  
 
 

@@ -43,7 +43,7 @@
     ];
     $reviewLinks = array_values(array_filter(
         $allReviewLinks,
-        static fn ($link) => ($link['market'] ?? 'pk') === $market
+        static fn ($link) => ($link['market'] ?? 'pk') === $market || ($link['slug'] ?? '') === 'dubai'
     ));
 @endphp
 

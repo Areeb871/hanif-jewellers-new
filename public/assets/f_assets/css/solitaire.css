@@ -2168,21 +2168,25 @@ header,
 
     .hj-mobile-metal-list {
         display: grid;
-        grid-template-columns: repeat(3, 68px);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 10px;
         align-items: start;
     }
 
     .hj-mobile-metal-list button {
-        width: 68px;
-        height: 73px;
+        width: 100%;
+        min-height: 88px;
+        height: auto;
         border: 1px solid transparent;
         background: transparent;
         border-radius: 4px;
-        padding: 7px 4px 6px;
+        padding: 7px 4px 8px;
         text-align: center;
         cursor: pointer;
         font-family: "Barlow", sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 
     .hj-mobile-metal-list button.active {
@@ -2218,10 +2222,10 @@ header,
 
     .hj-mobile-metal-list small {
         display: block;
-        font-size: 12px;
+        font-size: 11px;
         color: #111;
-        line-height: 1;
-        white-space: nowrap;
+        line-height: 1.25;
+        white-space: normal;
     }
 
     /* PRICE SAME DESIGN */
@@ -2433,7 +2437,7 @@ header,
 
 @media (max-width: 390px) {
     .hj-mobile-metal-list {
-        grid-template-columns: repeat(3, 64px);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
     }
 

@@ -2381,7 +2381,8 @@ public function Online_Shopping_Store(Request $request)
         }
 
         $market = \App\Models\Products::currentMarket();
-        if (($locations[$slug]['market'] ?? 'pk') !== $market) {
+        $locationMarket = $locations[$slug]['market'] ?? 'pk';
+        if ($locationMarket !== $market && $slug !== 'dubai') {
             abort(404);
         }
 
@@ -2886,7 +2887,17 @@ public function solitaire(Request $request)
         $hasVariantFilter = false;
 
         if ($selectedMetal) {
-            $hasVariantFilter = true;
+            $offersMetal = collect($product->metals ?? [])
+                ->contains(function ($metal) use ($selectedMetal) {
+                    return ($metal['code'] ?? '') === $selectedMetal;
+                })
+                || $variants->contains(function ($variant) use ($selectedMetal) {
+                    return ($variant['metal_code'] ?? '') === $selectedMetal;
+                });
+
+            if (!$offersMetal) {
+                return false;
+            }
 
             $variants = $variants->filter(function ($variant) use ($selectedMetal) {
                 return ($variant['metal_code'] ?? '') === $selectedMetal;
@@ -3106,6 +3117,28 @@ public function solitaire_details($slug, Request $request)
         ->latest()
         ->get();
 
+    $currentShape = strtolower((string) ($product->shape ?: 'oval'));
+    $shapeProducts = SolitaireProduct::where('status', 1)
+        ->whereIn('shape', array_keys(SolitaireProduct::shapeOptions()))
+        ->orderBy('id')
+        ->get()
+        ->groupBy(function ($item) {
+            return strtolower((string) $item->shape);
+        });
+
+    $shapeChoices = [];
+    foreach (SolitaireProduct::shapeOptions() as $shapeValue => $shapeLabel) {
+        $candidates = $shapeProducts->get($shapeValue, collect());
+        $target = $currentShape === $shapeValue ? $product : $candidates->first();
+
+        $shapeChoices[] = [
+            'value' => $shapeValue,
+            'label' => $shapeLabel,
+            'active' => $currentShape === $shapeValue,
+            'url' => $target ? route('solitaire.details', $target->slug) : null,
+        ];
+    }
+
     return view('public.solitaire_product_details', compact(
         'product',
         'metals',
@@ -3123,7 +3156,8 @@ public function solitaire_details($slug, Request $request)
         'currency',
         'formatMoney',
         'relatedProducts',
-        'reviews'
+        'reviews',
+        'shapeChoices'
     ));
 }
 

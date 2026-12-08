@@ -20,10 +20,6 @@
         padding: 6px 0;
         background: #fff !important;
     }
-
-    header.mobile-header-main:hover {
-        background: #fff !important;
-    }
     
     .mobile-logo {
         max-width: 150px;
@@ -375,6 +371,7 @@
     }
 
     header.mobile-header-main > .mobile-header-main .row {
+        position: relative;
         display: grid;
         grid-template-columns: auto minmax(0, 1fr) auto;
         align-items: center;
@@ -400,6 +397,15 @@
 
     header.mobile-header-main > .mobile-header-main .row > [class*="col-"]:nth-child(2) {
         justify-self: center;
+    }
+
+    header.mobile-header-main > .mobile-header-main .row > [class*="col-"]:nth-child(2) > a {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        line-height: 0;
     }
 
     header.mobile-header-main > .mobile-header-main .row > [class*="col-"]:last-child {
@@ -437,6 +443,21 @@
         align-items: center;
         padding: 0 4px 6px;
         white-space: nowrap;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    header.mobile-header-main > .mobile-header-main .row {
+        position: relative;
+    }
+
+    header.mobile-header-main > .mobile-header-main .row > [class*="col-"]:nth-child(2) > a {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        line-height: 0;
     }
 }
 .mobile-nav-icon {

@@ -30,6 +30,10 @@ class SolitaireProduct extends Model
         'default_diamond_carat',
         'status',
         'shape',
+        'diamond_color',
+        'diamond_clarity',
+        'diamond_colors',
+        'diamond_clarities',
     ];
 
     protected $casts = [
@@ -38,6 +42,8 @@ class SolitaireProduct extends Model
         'diamond_carats' => 'array',
         'metal_images' => 'array',
         'variants' => 'array',
+        'diamond_colors' => 'array',
+        'diamond_clarities' => 'array',
         'status' => 'boolean',
     ];
 
@@ -81,6 +87,132 @@ class SolitaireProduct extends Model
     public function displayCurrency(): string
     {
         return $this->isUaeStorefront() ? 'AED' : (string) ($this->currency ?: 'PKR');
+    }
+
+    public static function diamondColors(): array
+    {
+        return [
+            'G' => ['title' => 'Rare White', 'note' => 'Near Colourless'],
+            'H' => ['title' => 'White', 'note' => 'Near Colourless'],
+            'I' => ['title' => 'Slightly Tinted White+', 'note' => 'Near Colourless'],
+            'J' => ['title' => 'Slightly Tinted White', 'note' => 'Near Colourless'],
+        ];
+    }
+
+    public static function diamondClarities(): array
+    {
+        return [
+            'VVS1' => 'Very Very Small Inclusions 1',
+            'VVS2' => 'Very Very Small Inclusions 2',
+            'VS1' => 'Very Small Inclusions 1',
+            'VS2' => 'Very Small Inclusions 2',
+        ];
+    }
+
+    public function diamondColorOptions(): array
+    {
+        $rows = $this->gradeRows($this->diamond_colors, self::diamondColors(), true);
+
+        if ($rows !== []) {
+            return $rows;
+        }
+
+        if (!filled($this->diamond_color)) {
+            return [];
+        }
+
+        $code = strtoupper((string) $this->diamond_color);
+        $known = self::diamondColors()[$code] ?? ['title' => '', 'note' => ''];
+
+        return [[
+            'code' => $code,
+            'title' => $known['title'],
+            'note' => $known['note'],
+            'title_ar' => '',
+            'note_ar' => '',
+        ]];
+    }
+
+    public function diamondClarityOptions(): array
+    {
+        $rows = $this->gradeRows($this->diamond_clarities, self::diamondClarities(), false);
+
+        if ($rows !== []) {
+            return $rows;
+        }
+
+        if (!filled($this->diamond_clarity)) {
+            return [];
+        }
+
+        $code = strtoupper((string) $this->diamond_clarity);
+
+        return [[
+            'code' => $code,
+            'note' => self::diamondClarities()[$code] ?? '',
+            'note_ar' => '',
+        ]];
+    }
+
+    private function gradeRows($saved, array $catalog, bool $isColor): array
+    {
+        if (!is_array($saved) || $saved === []) {
+            return [];
+        }
+
+        return collect($saved)
+            ->map(function ($row) use ($catalog, $isColor) {
+                if (is_string($row)) {
+                    $code = strtoupper(trim($row));
+                    $known = $catalog[$code] ?? null;
+
+                    return $isColor
+                        ? [
+                            'code' => $code,
+                            'title' => is_array($known) ? ($known['title'] ?? '') : '',
+                            'note' => is_array($known) ? ($known['note'] ?? '') : '',
+                            'title_ar' => '',
+                            'note_ar' => '',
+                        ]
+                        : [
+                            'code' => $code,
+                            'note' => is_string($known) ? $known : '',
+                            'note_ar' => '',
+                        ];
+                }
+
+                if (!is_array($row) || !filled($row['code'] ?? null)) {
+                    return null;
+                }
+
+                $code = strtoupper(trim((string) $row['code']));
+
+                return $isColor
+                    ? [
+                        'code' => $code,
+                        'title' => (string) ($row['title'] ?? ''),
+                        'note' => (string) ($row['note'] ?? ''),
+                        'title_ar' => (string) ($row['title_ar'] ?? ''),
+                        'note_ar' => (string) ($row['note_ar'] ?? ''),
+                    ]
+                    : [
+                        'code' => $code,
+                        'note' => (string) ($row['note'] ?? ''),
+                        'note_ar' => (string) ($row['note_ar'] ?? ''),
+                    ];
+            })
+            ->filter()
+            ->values()
+            ->all();
+    }
+
+    public static function shapeOptions(): array
+    {
+        return [
+            'oval' => 'Oval',
+            'round' => 'Round',
+            'princess' => 'Princess',
+        ];
     }
 
     public function displayShape(): string

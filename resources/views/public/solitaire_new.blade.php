@@ -2,7 +2,7 @@
 
 @section('content')
 @php
-    $hideSolitairePrice = \App\Models\Products::currentMarket() === 'uae';
+    $hideSolitairePrice = true;
 @endphp
    <link rel="stylesheet" href="{{ asset('assets/f_assets/css/solitaire.css') }}">
    <script>window.HJ_CURRENCY_LABEL = @json(__('site.currency_pkr'));</script>
@@ -42,7 +42,13 @@
         'price_high_low' => __('site.sort_price_high'),
     ];
 
-    $activeSortLabel = $sortLabels[$selectedSort ?? 'featured'] ?? __('site.sort_best_selling');
+    $activeSort = $selectedSort ?? 'featured';
+
+    if ($hideSolitairePrice && in_array($activeSort, ['price_low_high', 'price_high_low'], true)) {
+        $activeSort = 'featured';
+    }
+
+    $activeSortLabel = $sortLabels[$activeSort] ?? __('site.sort_best_selling');
 
     $desktopMinPrice = $selectedMinPrice !== null && $selectedMinPrice !== '' ? $selectedMinPrice : 0;
     $desktopMaxPrice = $selectedMaxPrice !== null && $selectedMaxPrice !== '' ? $selectedMaxPrice : $maxFilterPrice;
@@ -53,7 +59,7 @@
 
 <!-- FILTER SECTION -->
 <div class="hj-filter-section">
-    <input type="hidden" id="hjSortValue" value="{{ $selectedSort ?? 'featured' }}">
+    <input type="hidden" id="hjSortValue" value="{{ $activeSort }}">
 
     <!-- DESKTOP FILTER BAR -->
     <div class="hj-filter-top hj-desktop-filter-top">
@@ -92,8 +98,10 @@
             <div class="hj-sort-dropdown" id="hjDesktopSortDropdown">
                 <button type="button" data-sort-value="featured" data-sort-label="{{ __('site.sort_best_selling') }}">{{ __('site.best_selling') }}</button>
                 <button type="button" data-sort-value="newest" data-sort-label="{{ __('site.sort_newest') }}">{{ __('site.newest_first') }}</button>
+                @unless($hideSolitairePrice)
                 <button type="button" data-sort-value="price_low_high" data-sort-label="{{ __('site.sort_price_low') }}">{{ __('site.price_low_to_high') }}</button>
                 <button type="button" data-sort-value="price_high_low" data-sort-label="{{ __('site.sort_price_high') }}">{{ __('site.price_high_to_low') }}</button>
+                @endunless
             </div>
         </div>
 
@@ -140,58 +148,58 @@
    <div class="hj-material-panel" id="materialPanel">
     <div class="hj-material-list">
 
-        <!-- <button 
-            class="hj-material-item {{ request('metal') === '14k_white' ? 'active' : '' }}" 
+        <button
+            class="hj-material-item {{ request('metal') === '14k_white' ? 'active' : '' }}"
             type="button"
             data-filter-metal="14k_white"
         >
             <span class="hj-material-circle silver">14K</span>
-            <span>14K Gold</span>
+            <span>{{ __('site.gold_14k_white') }}</span>
         </button>
 
-        <button 
-            class="hj-material-item {{ request('metal') === '14k_rose' ? 'active' : '' }}" 
+        <button
+            class="hj-material-item {{ request('metal') === '14k_rose' ? 'active' : '' }}"
             type="button"
             data-filter-metal="14k_rose"
         >
             <span class="hj-material-circle rose">14K</span>
-            <span>14K Gold</span>
+            <span>{{ __('site.gold_14k_rose') }}</span>
         </button>
 
-        <button 
-            class="hj-material-item {{ request('metal') === '14k_yellow' ? 'active' : '' }}" 
+        <button
+            class="hj-material-item {{ request('metal') === '14k_yellow' ? 'active' : '' }}"
             type="button"
             data-filter-metal="14k_yellow"
         >
             <span class="hj-material-circle gold">14K</span>
-            <span>14K Gold</span>
-        </button> -->
+            <span>{{ __('site.gold_14k_yellow') }}</span>
+        </button>
 
-        <button 
-            class="hj-material-item {{ request('metal') === '18k_white' ? 'active' : '' }}" 
+        <button
+            class="hj-material-item {{ request('metal') === '18k_white' ? 'active' : '' }}"
             type="button"
             data-filter-metal="18k_white"
         >
             <span class="hj-material-circle silver">18K</span>
-            <span>{{ __('site.gold_18k') }}</span>
+            <span>{{ __('site.gold_18k_white') }}</span>
         </button>
 
-        <button 
-            class="hj-material-item {{ request('metal') === '18k_rose' ? 'active' : '' }}" 
+        <button
+            class="hj-material-item {{ request('metal') === '18k_rose' ? 'active' : '' }}"
             type="button"
             data-filter-metal="18k_rose"
         >
             <span class="hj-material-circle rose">18K</span>
-            <span>{{ __('site.gold_18k') }}</span>
+            <span>{{ __('site.gold_18k_rose') }}</span>
         </button>
 
-        <button 
-            class="hj-material-item {{ request('metal') === '18k_yellow' ? 'active' : '' }}" 
+        <button
+            class="hj-material-item {{ request('metal') === '18k_yellow' ? 'active' : '' }}"
             type="button"
             data-filter-metal="18k_yellow"
         >
             <span class="hj-material-circle gold">18K</span>
-            <span>{{ __('site.gold_18k') }}</span>
+            <span>{{ __('site.gold_18k_yellow') }}</span>
         </button>
 
         <!-- <button 
@@ -306,8 +314,10 @@
             <div class="hj-modal-sort-dropdown" id="hjModalSortDropdown">
                 <button type="button" data-sort-value="featured" data-sort-label="{{ __('site.sort_best_selling') }}">{{ __('site.best_selling') }}</button>
                 <button type="button" data-sort-value="newest" data-sort-label="{{ __('site.sort_newest') }}">{{ __('site.newest_first') }}</button>
+                @unless($hideSolitairePrice)
                 <button type="button" data-sort-value="price_low_high" data-sort-label="{{ __('site.sort_price_low') }}">{{ __('site.price_low_to_high') }}</button>
                 <button type="button" data-sort-value="price_high_low" data-sort-label="{{ __('site.sort_price_high') }}">{{ __('site.price_high_to_low') }}</button>
+                @endunless
             </div>
         </div>
 
@@ -321,58 +331,58 @@
     <div class="hj-mobile-filter-content">
         <div class="hj-mobile-metal-list">
 
-            <!-- <button 
-                type="button" 
+            <button
+                type="button"
                 class="{{ request('metal') === '14k_white' ? 'active' : '' }}"
                 data-value="14k_white"
             >
                 <span class="hj-mobile-metal-circle silver">14K</span>
-                <small>14K Gold</small>
+                <small>{{ __('site.gold_14k_white') }}</small>
             </button>
 
-            <button 
-                type="button" 
+            <button
+                type="button"
                 class="{{ request('metal') === '14k_rose' ? 'active' : '' }}"
                 data-value="14k_rose"
             >
                 <span class="hj-mobile-metal-circle rose">14K</span>
-                <small>14K Gold</small>
+                <small>{{ __('site.gold_14k_rose') }}</small>
             </button>
 
-            <button 
-                type="button" 
+            <button
+                type="button"
                 class="{{ request('metal') === '14k_yellow' ? 'active' : '' }}"
                 data-value="14k_yellow"
             >
                 <span class="hj-mobile-metal-circle gold">14K</span>
-                <small>14K Gold</small>
-            </button> -->
+                <small>{{ __('site.gold_14k_yellow') }}</small>
+            </button>
 
-            <button 
-                type="button" 
+            <button
+                type="button"
                 class="{{ request('metal') === '18k_white' ? 'active' : '' }}"
                 data-value="18k_white"
             >
                 <span class="hj-mobile-metal-circle silver">18K</span>
-                <small>{{ __('site.gold_18k') }}</small>
+                <small>{{ __('site.gold_18k_white') }}</small>
             </button>
 
-            <button 
-                type="button" 
+            <button
+                type="button"
                 class="{{ request('metal') === '18k_rose' ? 'active' : '' }}"
                 data-value="18k_rose"
             >
                 <span class="hj-mobile-metal-circle rose">18K</span>
-                <small>{{ __('site.gold_18k') }}</small>
+                <small>{{ __('site.gold_18k_rose') }}</small>
             </button>
 
-            <button 
-                type="button" 
+            <button
+                type="button"
                 class="{{ request('metal') === '18k_yellow' ? 'active' : '' }}"
                 data-value="18k_yellow"
             >
                 <span class="hj-mobile-metal-circle gold">18K</span>
-                <small>{{ __('site.gold_18k') }}</small>
+                <small>{{ __('site.gold_18k_yellow') }}</small>
             </button>
 
             <!-- <button 
@@ -511,8 +521,16 @@
                 Metal comes from filter.
                 If no filter, use product default metal.
             */
-            $selectedMetalCode = request('metal')
-                ?: ($product->default_metal_code ?: data_get($metals->first(), 'code'));
+            $selectedMetalCode = request('metal');
+            $offeredMetalCodes = $metals->pluck('code')->filter();
+
+            if (!$selectedMetalCode || !$offeredMetalCodes->contains($selectedMetalCode)) {
+                $selectedMetalCode = $product->default_metal_code;
+            }
+
+            if (!$selectedMetalCode || !$offeredMetalCodes->contains($selectedMetalCode)) {
+                $selectedMetalCode = $offeredMetalCodes->first();
+            }
 
             /*
                 Carat stays product default.
@@ -704,9 +722,9 @@
         </article>
 
     @empty
-        <!-- <div class="alert alert-warning w-100">
-            No solitaire products found.
-        </div> -->
+        <div class="alert alert-warning w-100">
+            {{ __('site.sd_no_products') }}
+        </div>
     @endforelse
 
 </section>
@@ -977,15 +995,15 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             if (newPriceEl) {
-                newPriceEl.textContent = variant && variant.price
+                newPriceEl.textContent = @json($hideSolitairePrice) ? '' : (variant && variant.price
                     ? formatMoney(variant.price, data.currency || 'PKR')
-                    : (data.unavailable_label || 'Unavailable');
+                    : (data.unavailable_label || 'Unavailable'));
             }
 
             if (discountEl) {
-                discountEl.textContent = variant && variant.discount_percent
+                discountEl.textContent = @json($hideSolitairePrice) ? '' : (variant && variant.discount_percent
                     ? variant.discount_percent + (data.off_label || '% off')
-                    : '';
+                    : '');
             }
         }
 

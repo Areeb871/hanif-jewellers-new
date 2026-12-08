@@ -56,6 +56,12 @@
                                     <br><small class="text-muted">
                                         @foreach($order->items->take(2) as $item)
                                             {{ $item->product_name }} ({{ $item->quantity }})
+                                            @php
+                                                $itemOptions = is_array($item->item_options) ? $item->item_options : [];
+                                            @endphp
+                                            @if(!empty($itemOptions['diamond_color']) || !empty($itemOptions['diamond_clarity']))
+                                                — {{ $itemOptions['diamond_color'] ?? '' }} {{ $itemOptions['diamond_clarity'] ?? '' }}
+                                            @endif
                                             @if(!$loop->last), @endif
                                         @endforeach
                                         @if($order->items->count() > 2)

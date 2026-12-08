@@ -24,6 +24,7 @@
     height: auto;
     display: block;
     object-fit: contain;
+    margin-top:85px;
 }
 
 

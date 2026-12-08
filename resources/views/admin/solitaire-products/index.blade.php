@@ -327,6 +327,9 @@
                         <th>Currency</th>
                         <th>Default Metal</th>
                         <th>Default Carat</th>
+                        <th>Shape</th>
+                        <th>Color</th>
+                        <th>Clarity</th>
                         <th>Status</th>
                         <th width="180">Action</th>
                     </tr>
@@ -388,6 +391,10 @@
                             <td>
                                 {{ $product->default_diamond_carat ?? '-' }}
                             </td>
+
+                            <td>{{ $product->shape ? ucfirst($product->shape) : '-' }}</td>
+                            <td>{{ collect($product->diamondColorOptions())->pluck('code')->filter()->implode(', ') ?: '-' }}</td>
+                            <td>{{ collect($product->diamondClarityOptions())->pluck('code')->filter()->implode(', ') ?: '-' }}</td>
 
                             <td>
                                 @if($product->status)
