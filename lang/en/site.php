@@ -317,7 +317,7 @@ return [
     'sd_total_carat' => 'TOTAL CARAT',
     'sd_carat_word' => 'CARAT',
     'sd_please_select' => 'Please select',
-    'sd_need_help' => 'Need help?',
+    'sd_need_help' => 'Ring size Chart',
     'sd_select_size' => 'Please select a ring size.',
     'sd_buy_now' => 'Buy Now',
     'sd_talk_expert' => 'Talk to Expert',

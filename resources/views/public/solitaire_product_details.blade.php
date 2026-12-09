@@ -788,7 +788,7 @@ document.addEventListener('DOMContentLoaded', function () {
             href="{{ asset('assets/f_assets/pdf/ring-size-guide.pdf') }}"
             target="_blank"
             rel="noopener"
-            aria-label="Open ring size guide PDF"
+            aria-label="Open ring size chart"
         >
             {{ $hj('sd_need_help') }}
         </a>
@@ -1062,9 +1062,18 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="hj-certificate">
             <div class="hj-certificate-logos js-certificate-logos">
                 @foreach($selectedCertificate['logos'] as $certificateLogo)
-                    <img class="hj-certificate-logo"
-                         src="{{ $certificateLogo['src'] }}"
-                         alt="{{ $certificateLogo['alt'] }}">
+                    @if(($certificateLogo['alt'] ?? '') === 'HRD')
+                        <span class="hj-certificate-mark">
+                            <img class="hj-certificate-logo"
+                                 src="{{ $certificateLogo['src'] }}"
+                                 alt="{{ $certificateLogo['alt'] }}">
+                            <span class="hj-certificate-word">HRD</span>
+                        </span>
+                    @else
+                        <img class="hj-certificate-logo"
+                             src="{{ $certificateLogo['src'] }}"
+                             alt="{{ $certificateLogo['alt'] }}">
+                    @endif
                 @endforeach
             </div>
             <div>
@@ -1923,6 +1932,19 @@ document.addEventListener('DOMContentLoaded', function () {
                 image.className = 'hj-certificate-logo';
                 image.src = logo.src;
                 image.alt = logo.alt;
+
+                if (logo.alt === 'HRD') {
+                    const mark = document.createElement('span');
+                    const word = document.createElement('span');
+                    mark.className = 'hj-certificate-mark';
+                    word.className = 'hj-certificate-word';
+                    word.textContent = 'HRD';
+                    mark.appendChild(image);
+                    mark.appendChild(word);
+                    container.appendChild(mark);
+                    return;
+                }
+
                 container.appendChild(image);
             });
         });

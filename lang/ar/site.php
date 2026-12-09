@@ -314,7 +314,7 @@ return [
     'sd_total_carat' => 'إجمالي القيراط',
     'sd_carat_word' => 'قيراط',
     'sd_please_select' => 'اختاري المقاس',
-    'sd_need_help' => 'تحتاجين مساعدة؟',
+    'sd_need_help' => 'جدول مقاس الخاتم',
     'sd_select_size' => 'لو سمحتي اختاري مقاس الخاتم.',
     'sd_buy_now' => 'اشتري الحين',
     'sd_talk_expert' => 'تكلمي مع الخبيرة',

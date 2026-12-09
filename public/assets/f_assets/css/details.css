@@ -1189,8 +1189,24 @@ body{
 }
 
 .hj-certificate-logo[alt="HRD"] {
-    height: 52px;
+    height: 50px;
     max-width: none;
+}
+
+.hj-certificate-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
+.hj-certificate-word {
+    color: #1d1d1b;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
 }
 
 .hj-certificate-logos {
@@ -3650,10 +3666,18 @@ a.hj-lab-product-card {
         box-shadow: 0 0 0 1px #f04438, 0 4px 10px rgba(240, 68, 56, 0.12);
     }
 
+    .hj-option-card .hj-ring-size-box {
+        grid-template-columns: minmax(0, 1fr) max-content;
+    }
+
     .hj-option-card .hj-ring-size-help {
         grid-column: 2;
         grid-row: 1;
+        width: max-content;
+        max-width: none;
         margin: 0;
+        overflow: visible;
+        text-overflow: clip;
         padding: 0 var(--hj-opt-btn-px);
         justify-self: end;
     }
