@@ -1,4 +1,4 @@
-@extends('public.layouts.header_black_white_fixed')
+@extends('public.layouts.header_new')
 
 @section('content')
 <style>
@@ -224,9 +224,11 @@
 
 .mobileStackImgWrap{
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  height: auto;
+  overflow: visible;
   background: #000;
+  line-height: 0;
+  font-size: 0;
 }
 
 .mobileStackImg{
@@ -238,8 +240,9 @@
 }
 .mobileStackVideo{
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 720 / 1278;
+  object-fit: contain;
   object-position: center center;
   display: block;
   margin: 0;
@@ -308,32 +311,33 @@
     color: #ffffff;
 }
 /*latest */
-/* Hero fills the viewport under the header so Discover More stays on screen */
+/* Hero keeps the full video frame. Height follows the file so nothing is cropped. */
 .custom-banner {
     position: relative;
     width: 100%;
-    height: calc(100dvh - var(--hj-header-h, 0px));
+    height: auto;
     margin: 0;
     padding: 0;
-    overflow: hidden;
+    overflow: visible;
     background: #000;
 }
 
 .custom-banner-video {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 1920 / 1080;
     max-width: none;
     margin: 0;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center center;
 }
 
 .home-hero-mobile {
     position: relative;
     width: 100%;
-    height: calc(100dvh - var(--hj-header-h, 0px));
-    overflow: hidden;
+    height: auto;
+    overflow: visible;
     background: #000;
 }
 
@@ -1656,9 +1660,10 @@ culminating in a true resemblance of experience pure art.</div>
 
 <div class="home-hero-scroll">
 <section class="custom-banner d-none d-md-block">
-    <video class="custom-banner-video" autoplay muted loop playsinline preload="none" data-poster="{{ asset('assets/f_assets/image/dxb-opt/miras-poster.jpg') }}" data-src="{{ asset('assets/f_assets/image/ayeza/ayeza_all.mp4') }}" data-type="video/mp4" width="1600" height="900"></video>
+    <video class="custom-banner-video" autoplay muted loop playsinline preload="none" data-poster="{{ asset('assets/f_assets/image/dxb-opt/miras-poster.jpg') }}" 
+    data-src="{{ asset('assets/f_assets/image/homepage video/desktop ayeza.mp4') }}" data-type="video/mp4" width="1600" height="900"></video>
 </section>
-<a href="/collections/miras" class="custom-banner-btn d-none d-md-inline-block">{{ __('site.discover_more') }}</a>
+<a href="/collections/gehnawa" class="custom-banner-btn d-none d-md-inline-block">{{ __('site.discover_more') }}</a>
 
 <!-- <section class="custom-banner d-none d-md-block position-relative">
      @php
@@ -1694,7 +1699,7 @@ towering peaks</div>
 </section> -->
 <section class="home-hero-mobile d-block d-md-none">
   <div class="mobileStackImgWrap">
-  <video class="mobileStackVideo" autoplay muted loop playsinline preload="none" data-poster="{{ asset('assets/f_assets/image/dxb-opt/miras-poster-mobile.jpg') }}" data-src="{{ asset('assets/f_assets/image/dxb-opt/miras-mobile.mp4') }}" data-type="video/mp4" width="720" height="1280"></video>
+  <video class="mobileStackVideo" autoplay muted loop playsinline preload="none" data-poster="{{ asset('assets/f_assets/image/dxb-opt/miras-poster-mobile.jpg') }}" data-src="{{ asset('assets/f_assets/image/Gehwana/Ayeza x Gehnawa Mobile View Banner.mp4') }}" data-type="video/mp4" width="720" height="1280"></video>
   
   
   
@@ -1713,7 +1718,7 @@ towering peaks</div>
 
   </div>
 </section>
-<a href="/collections/franck-muller" class="custom-banner-btn-new d-inline-block d-md-none">{{ __('site.discover_more') }}</a>
+<a href="/collections/gehnawa" class="custom-banner-btn-new d-inline-block d-md-none">{{ __('site.discover_more') }}</a>
     <div class="home-hero-runway" aria-hidden="true"></div>
 </div>
 <script>
