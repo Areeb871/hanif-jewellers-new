@@ -1,4 +1,5 @@
 @extends('public.layouts.header_new')
+@section('title', 'Contact Us')
 
 @section('content')
        <section>

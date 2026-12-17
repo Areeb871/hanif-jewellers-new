@@ -1,4 +1,5 @@
 @extends('public.layouts.header_new')
+@section('title', 'Gehnawa')
 
 @section('content')
 @php

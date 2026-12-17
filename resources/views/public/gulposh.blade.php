@@ -1,4 +1,5 @@
 @extends('public.layouts.header_new')
+@section('title', 'Gulposh')
 
 @section('content')
     <!-- {{ __('site.col_gulposh') }} VIDEO BANNER -->

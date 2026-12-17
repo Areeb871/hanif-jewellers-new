@@ -4,89 +4,81 @@
 <head>
 <link rel="canonical" href="{{ request()->url() }}">
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17511895971"></script>
+{{-- Google Ads tag deferred until after first paint --}}
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-17511895971');
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-17511895971';
+      s.onload = function () { gtag('js', new Date()); gtag('config', 'AW-17511895971'); };
+      document.head.appendChild(s);
+    }, 1800);
+  });
 </script>
 
 
 
-<!-- Meta Pixel Code -->
+{{-- Third-party pixels deferred until after first paint (helps FCP/LCP/TBT) --}}
 <script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '782153561546821');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=782153561546821&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-    <!-- Meta facebook Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2755203871495186');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2755203871495186&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-    <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-KSC9KD3H');</script>
-<!-- End Google Tag Manager -->
- <!-- TikTok Pixel Code Start -->
-<script>
-!function (w, d, t) {
-  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
-var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
-;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    /* Meta Pixel */
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '782153561546821');
+    fbq('init', '2755203871495186');
+    fbq('track', 'PageView');
 
+    /* GTM */
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-KSC9KD3H');
 
-  ttq.load('D54KV3JC77UAQNS9HN4G');
-  ttq.page();
-}(window, document, 'ttq');
+    /* TikTok */
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript";n.async=!0;n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+      ttq.load('D54KV3JC77UAQNS9HN4G');
+      ttq.page();
+    }(window, document, 'ttq');
+  }, 1800);
+});
 </script>
-<!-- TikTok Pixel Code End -->
+<noscript>
+  <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=782153561546821&ev=PageView&noscript=1" alt="">
+  <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2755203871495186&ev=PageView&noscript=1" alt="">
+</noscript>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hanif Jewellers</title>
+    <title>@yield('title', 'Hanif Jewellers® OFFICIAL WEBSITE - Heritage Par Excellence Since 1978')@hasSection('title') | Hanif Jewellers® OFFICIAL WEBSITE - Heritage Par Excellence Since 1978 @endif</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="shortcut icon" href="{{ asset('assets/f_assets/image/favicon_hanif_32x32.jpg') }}" type="image/x-icon">
     @include('public.partials.locale-assets')
+    <link rel="stylesheet" href="{{ asset('assets/f_assets/css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    {{-- Low-priority CSS: media=print avoids fighting the mobile LCP image --}}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@14..32,400;500&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="{{ asset('assets/f_assets/css/style.css') }}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        crossorigin="anonymous" referrerpolicy="no-referrer"
+        media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@14..32,400;500&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+            integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+            crossorigin="anonymous" referrerpolicy="no-referrer">
+    </noscript>
+    @stack('head')
     <style>
 :root{
   --bg:transparent;
@@ -109,7 +101,7 @@ body{ margin:0; font-family:'OptimaNovaLTPro, sans-serif'; background:#fff; }
   right: 0;
   z-index: 9999;
   background: transparent !important;
-  will-change: transform;
+  /* no will-change:transform — it traps position:fixed mega menus */
 }
 
 /* Spacer keeps page from jumping */
@@ -535,277 +527,195 @@ body{ margin:0; font-family:'OptimaNovaLTPro, sans-serif'; background:#fff; }
     overflow: visible !important;
   }
 
-  header .hj-mega .dropdown-menu.mega-menu{
+  header .hj-mega .dropdown-menu.mega-menu,
+  body > .dropdown-menu.mega-menu.hj-jewellery-mega-panel{
     position: fixed !important;
     top: var(--megaTop, 72px) !important;
     left: 0 !important;
     right: 0 !important;
+    bottom: auto !important;
     width: 100vw !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
     margin-top: 0 !important;
+    padding: 0 !important;
     transform: none !important;
+    translate: none !important;
     inset: var(--megaTop, 72px) 0 auto 0 !important;
-    z-index: 9998 !important;
+    z-index: 10050 !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+    overflow: visible !important;
   }
+}
+
+/* Never open the jewellery mega upward */
+.dropdown-menu.mega-menu.hj-jewellery-mega-panel.show,
+body > .dropdown-menu.mega-menu.hj-jewellery-mega-panel.show{
+  top: var(--megaTop, var(--hj-index-h, 72px)) !important;
+  bottom: auto !important;
+  transform: none !important;
+  translate: none !important;
 }
 
 /* =========================
-   MEGA MENU TEXT-ONLY (2 COLUMNS)
-   Like screenshot
-   No structure change
+   JEWELLERY MEGA MENU
 ========================= */
-
-/* Hide all logos/images ONLY inside the mega menu */
-/* Hide all images in mega menu EXCEPT the promo card image */
-header .dropdown-menu.mega-menu img:not(.hanif-mega-card-img){
-  display: none !important;
+@font-face {
+  font-family: "Chiffon Trial";
+  src: url("{{ asset('assets/f_assets/css/fonts/chiffon-trial-regular.ttf') }}") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
-
-
-/* Turn the swiper wrapper into a 2-column vertical list */
-header .dropdown-menu.mega-menu .swiper-wrapper{
-  display: grid !important;
-  grid-template-columns: 1fr 1fr;   /* 2 columns */
-  column-gap: 90px;                /* space between columns */
-  row-gap: 18px;                   /* space between rows */
-
-  width: 100% !important;
-  transform: none !important;      /* stop swiper translate */
+/* ✅ IMPORTANT: dropdown should not clip gallery images */
+.dropdown-menu.mega-menu{
+  overflow: visible !important;
+  background: #fff !important;
 }
 
-/* Each slide behaves like a simple list item */
-header .dropdown-menu.mega-menu .swiper-slide{
-  width: auto !important;
-  height: auto !important;
-  padding: 0 !important;
-  margin: 0 !important;
+/* ===============================
+   JEWELLERY MEGA — HIGH JEWELLERY
+   Left text nav + 3 image gallery
+================================= */
+.hj-jewellery-mega{
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: clamp(48px, 5vw, 72px);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0;
+  padding: 32px clamp(28px, 4vw, 56px) 40px;
+  box-sizing: border-box;
 }
 
-/* Remove any link flex styling from old slider */
-header .dropdown-menu.mega-menu .swiper-slide > a{
-  display: block !important;
-  height: auto !important;
+.hj-jewellery-mega__nav{
+  flex: 0 0 auto;
+  min-width: 170px;
+  padding-top: 2px;
 }
 
-/* Typography like luxury menu */
-header .dropdown-menu.mega-menu .swiper-slide .fw-bold{
-  font-weight: 500 !important;
-  letter-spacing: .10em;
-  font-size: 12px;
+.hj-jewellery-mega__title{
+  font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  text-align: left !important;
-  color: #111 !important;
+  color: #111;
+  margin: 0 0 20px;
 }
 
-/* Hover underline */
-header .dropdown-menu.mega-menu .swiper-slide a:hover .fw-bold{
-  text-decoration: underline;
-  text-underline-offset: 6px;
+.hj-jewellery-mega__links{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-/* Hide arrows completely */
-header .dropdown-menu.mega-menu .swiper-button-next,
-header .dropdown-menu.mega-menu .swiper-button-prev{
-  display: none !important;
+.hj-jewellery-mega__link{
+  font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #222;
+  text-decoration: none;
+  line-height: 1.35;
 }
 
-/* Remove underline wrapper line if you want clean like screenshot */
-header .dropdown-menu.mega-menu .carousel-underline-wrapper::after{
-  display: none !important;
+.hj-jewellery-mega__link:hover{
+  opacity: 0.65;
 }
 
-/* On smaller desktop, reduce gap */
-@media (max-width: 1200px){
-  header .dropdown-menu.mega-menu .swiper-wrapper{
-    column-gap: 50px;
+.hj-jewellery-mega__gallery{
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 22px;
+  width: auto;
+  max-width: none;
+}
+
+.hj-jewellery-mega__card{
+  display: block;
+  flex: 0 0 auto;
+  width: 210px;
+  text-decoration: none;
+  color: #111;
+}
+
+.hj-jewellery-mega__img-wrap{
+  display: block;
+  width: 210px;
+  height: 280px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #f3f1ed;
+}
+
+.hj-jewellery-mega__img,
+.dropdown-menu.mega-menu .hj-jewellery-mega__img.hanif-mega-card-img{
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 18% !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transition: transform 0.45s ease;
+}
+
+.hj-jewellery-mega__card:hover .hj-jewellery-mega__img{
+  transform: scale(1.03);
+}
+
+.hj-jewellery-mega__caption{
+  display: block;
+  margin-top: 14px;
+  font-family: "Chiffon Trial", Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #111;
+  text-align: center;
+}
+
+@media (max-width: 1199.98px){
+  .hj-jewellery-mega__card{
+    width: 180px;
+  }
+  .hj-jewellery-mega__img-wrap{
+    width: 180px;
+    height: 240px;
   }
 }
 
-/* ✅ IMPORTANT: dropdown should not clip the right image */
-.dropdown-menu.mega-menu{
-  overflow: visible !important;
-}
+@media (max-width: 991.98px){
+  .hj-jewellery-mega{
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    padding: 24px 20px 28px;
+    gap: 28px;
+  }
 
-/* Keep mega menu compact */
-.mega-menu .mega-tab-content{
-  padding: 10px 0 !important;
-}
+  .hj-jewellery-mega__gallery{
+    flex-wrap: wrap;
+  }
 
-/* Headings */
-.mega-menu .mega-heading{
-  font-family: WilliamsCaslonText, "Times New Roman", Times, serif;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  font-size: 12px;
-  color: #222;
-  display: inline-block;
-  position: relative;
-  padding-bottom: 12px;
-  margin-bottom: 16px;
-}
-
-.mega-menu .mega-heading::after{
-  content:"";
-  position:absolute;
-  left:0;
-  bottom:0;
-  width: 110px;
-  height: 1px;
-  background: #c7a76a;
-  opacity: .9;
-}
-
-/* ✅ FIXED mega-links (your old padding/min-height was breaking layout) */
-.mega-menu .mega-links{
-  margin-top: 0 !important;
-  display:flex;
-  flex-direction:column;
-  gap: 14px;
-  padding: 0 !important;
-  min-height: auto !important;
-  margin-bottom: 0 !important;
-  border: 0 !important;
-  color: inherit !important;
-  line-height: inherit !important;
-}
-
-.mega-menu .mega-link{
-  font-family: WilliamsCaslonText, "Times New Roman", Times, serif;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  font-size: 14px;
-  color: #222;
-  text-decoration: none;
-  display:block;
-  padding: 6px 0;
-}
-
-.mega-menu .mega-link:hover{
-  opacity: .75;
-}
-
-/* layout spacing */
-.mega-inner-wrap{
-  padding-right: 10px;
-}
-
-/* right card */
-.mega-promo-card{
-  text-align: center;
-  width: 100%;
-}
-
-.mega-promo-img-wrap{
-  width: 100%;
-  border: 1px solid #e6e1d8;
-  background: #fff;
-  padding: 10px;
-  display: block;
-  max-width: 420px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* ✅ FORCE visible height */
-.mega-promo-img{
-  width: 100% !important;
-  height: 260px !important;
-  object-fit: cover !important;
-  display: block !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-
-/* button */
-.mega-promo-btn{
-  display: inline-block;
-  margin-top: 16px;
-  padding: 14px 26px;
-  border: 1px solid #b79b62;
-  color: #8b6f3a;
-  text-decoration: none;
-  letter-spacing: 1px;
-  font-size: 12px;
-  text-transform: uppercase;
-  min-width: 280px;
-}
-
-.mega-promo-btn:hover{
-  background: #b79b62;
-  color: #fff;
-}
-/* ===============================
-   HANIF MEGA MENU RIGHT CARD
-   Completely isolated styles
-================================= */
-
-.dropdown-menu.mega-menu{
-  overflow: visible !important;
-}
-
-/* main card container */
-.hanif-mega-card{
-  text-align: center;
-  width: 100%;
-}
-
-/* image wrapper */
-.hanif-mega-card-img-wrap{
-  display: block;
-  width: 100%;
-  max-width: 420px;
-  margin: 0 auto;
-  padding: 10px;
-  border: 1px solid #e6e1d8;
-  background: #ffffff;
-}
-
-/* actual image */
-.hanif-mega-card-img{
-  display: block !important;
-  width: 100% !important;
-  height: 260px !important;
-  object-fit: cover !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-
-/* button */
-.hanif-mega-card-btn{
-  display: inline-block;
-  margin-top: 18px;
-  padding: 14px 28px;
-  border: 1px solid #b79b62;
-  color: #8b6f3a;
-  font-size: 12px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  text-decoration: none;
-  min-width: 280px;
-  transition: all 0.3s ease;
-}
-
-.hanif-mega-card-btn:hover{
-  background: #b79b62;
-  color: #ffffff;
-}
-.hanif-mega-title {
-    font-size: 14px;
-    letter-spacing: 2px;
-    font-weight: 500;
-    color: #111;
-    text-transform: uppercase;
-  font-family: WilliamsCaslonText, "Times New Roman", Times, serif;
-}
-.break-line {
-    display: inline;
-}
-
-/* Break only between 992px and 1400px */
-@media (min-width: 992px) and (max-width: 1500px) {
-    .break-line {
-        display: block;
-    }
+  .hj-jewellery-mega__card{
+    width: 150px;
+  }
+  .hj-jewellery-mega__img-wrap{
+    width: 150px;
+    height: 200px;
+  }
 }
  
 
@@ -813,7 +723,7 @@ header .dropdown-menu.mega-menu .carousel-underline-wrapper::after{
 </head>
 
 <body data-currency="pkr">
-    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js" defer></script>
 
     <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KSC9KD3H"
@@ -850,8 +760,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           background: transparent !important;
         }
 
-        header.mobile-header-main .mobile-nav-icons .hj-lang-switch,
-        header.mobile-header-main .mobile-nav-icons .hj-lang-switch button {
+        header.mobile-header-main .mobile-nav-icons .hj-region,
+        header.mobile-header-main .mobile-nav-icons .hj-region__trigger {
+          color: #ffffff !important;
+        }
+
+        header.mobile-header-main .hj-gold-menu__btn {
           color: #ffffff !important;
         }
 
@@ -877,8 +791,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           color: #000000 !important;
         }
 
-        header.mobile-header-main.hero-passed .mobile-nav-icons .hj-lang-switch,
-        header.mobile-header-main.hero-passed .mobile-nav-icons .hj-lang-switch button {
+        header.mobile-header-main.hero-passed .mobile-nav-icons .hj-region,
+        header.mobile-header-main.hero-passed .mobile-nav-icons .hj-region__trigger {
+          color: #000000 !important;
+        }
+
+        header.mobile-header-main.hero-passed .hj-gold-menu__btn {
           color: #000000 !important;
         }
 
@@ -928,130 +846,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     {{ __('site.jewellery') }}
   </a>
 
-  <div class="dropdown-menu mega-menu p-0 border-0 rounded-0 w-100"
+  <div class="dropdown-menu mega-menu hj-jewellery-mega-panel p-0 border-0 rounded-0"
+       data-bs-popper="static"
        aria-labelledby="JEWELLERYDropdown">
-
-    <div class="container-fluid py-4">
-      <div class="row py-4">
-
-        <div class="col-md-2 border-end d-flex flex-column align-items-center justify-content-center">
-          <a href="#" class="fw-bold text-dark">{{ __('site.house') }} <span class="break-line">{{ __('site.collections_word') }}</span></a>
-        </div>
- <div class="col-md-10">
-
-     @php
-$menus = [
-
-    'BRIDAL' => [
-        ['label' => __('site.col_gehnawa'),      'url' => route('gehnawa')],
-        ['label' => __('site.col_navratan'),     'url' => route('collections.navratan')],
-        ['label' => __('site.col_taj'),    'url' => route('taj-mahal')],
-        ['label' => __('site.col_heritage'),       'url' => url('collections/heritage')], // ✅ FIXED
-        ['label' => __('site.col_cleopatra'),    'url' => route('cleopatra')],
-        ['label' => __('site.col_timeless_menu'), 'url' => route('timeless-jewels')],
-    ],
-
-    'LIFESTYLE' => [
-        ['label' => __('site.col_ehed'),         'url' => route('ehed')],
-        ['label' => __('site.col_pure_lock'),    'url' => route('pure-lock')],
-        ['label' => __('site.col_selene'),       'url' => url('collections/selene')], // ✅ FIXED
-        ['label' => __('site.col_marchisio'),        'url' => route('marchisio')],
-        ['label' => __('site.col_divine'), 'url' => route('divine-treasures')],
-        ['label' => 'MOMENTU',       'url' => url('/collections/momentu')],
-        ['label' => __('site.col_miras'), 'url' => route('miras')],
-
-    ],
-     'Festive' => [
-        ['label' => 'Eid Par Sone ki Choriyan', 'url' => url('collections/eid-par-sony-ki-choriyan')],
-        ['label'=> 'Valentine Hearts', 'url' => url('collections/valentine-jewels')],
-
-
-    ],
-
-];
-
-$card = [
-    'img' => 'assets/f_assets/image/highend/9.png',
-    'btn' => __('site.explore_collection'),
-    'url' => url('collections/nagar'),
-];
-@endphp
-
-
-<div class="row g-0 align-items-start mt-4 mega-inner-wrap">
-
-    <!-- LEFT SIDE (BRIDAL + LIFESTYLE) -->
- <!-- LEFT SIDE (3 COLUMNS) -->
-    <div class="col-md-8">
-
-        <div class="row">
-
-            <!-- BRIDAL -->
-            <div class="col-md-4">
-                <div class="mega-heading">{{ __('site.bridal') }}</div>
-                <div class="mega-links">
-                    @foreach($menus['BRIDAL'] as $item)
-                        <a class="mega-link" href="{{ $item['url'] }}">
-                            {{ $item['label'] }}
-                        </a>
-                    @endforeach
-                </div>
-            </div>
-
-            <!-- LIFESTYLE -->
-            <div class="col-md-4">
-                <div class="mega-heading">{{ __('site.lifestyle') }}</div>
-                <div class="mega-links">
-                    @foreach($menus['LIFESTYLE'] as $item)
-                        <a class="mega-link" href="{{ $item['url'] }}">
-                            {{ $item['label'] }}
-                        </a>
-                    @endforeach
-                </div>
-            </div>
-
-            <!-- FESTIVE -->
-            <!-- <div class="col-md-4">
-                <div class="mega-heading">FESTIVE</div>
-                <div class="mega-links">
-                    @foreach($menus['Festive'] as $item)
-                        <a class="mega-link" href="{{ $item['url'] }}">
-                            {{ $item['label'] }}
-                        </a>
-                    @endforeach
-                </div>
-            </div> -->
-
-        </div>
-
-    </div>
-    <!-- RIGHT SIDE IMAGE -->
-<div class="col-md-4 ps-md-4">
-    <div class="hanif-mega-card">      
-        <!-- IMAGE -->
-        <a href="{{ $card['url'] }}" class="hanif-mega-card-img-wrap">
-            <img src="{{ asset($card['img']) }}" alt="Promo" class="hanif-mega-card-img">
-        </a>
-        <br>
-        <div class="hanif-mega-title">
-              {{ __('site.high_end_jewellery') }}
-        </div>
-        <!-- BUTTON -->
-        <a href="{{ $card['url'] }}" class="hanif-mega-card-btn">
-            {{ $card['btn'] }}
-        </a>
-    </div>
-</div>
-</div>
-
-          
-
-        </div>
-       
-
-      </div>
-    </div>
-
+    @include('public.partials.jewellery-mega-menu')
   </div>
 </div>
       <a href="{{ url('solitaire') }}">{{ __('site.solitaire') }}</a>
@@ -1082,10 +880,6 @@ $card = [
 </header>
 
 <div class="header-spacer"></div>
-
-  @php
-    $searchItems = app(\App\Services\ProductSearchService::class)->itemsForCurrentPage();
-  @endphp
 
     <style>
         .nav-search-wrapper {
@@ -1195,10 +989,11 @@ $card = [
         .nav-search-card img {
             width: 100%;
             aspect-ratio: 1 / 1;
-            object-fit: cover;
+            object-fit: contain;
+            object-position: center;
             border-radius: 4px;
             margin-bottom: 8px;
-            background: #fafafa;
+            background: #fff;
         }
         .nav-search-card .title {
             font-size: 14px;
@@ -1252,215 +1047,8 @@ $card = [
     @yield('content')
 
 @include('public.layouts.footer_home_page')
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  const header = document.querySelector('.luxury-header');
-
-  function setMegaTop(){
-    if (!header) return;
-    const rect = header.getBoundingClientRect();
-    document.documentElement.style.setProperty('--megaTop', rect.bottom + 'px');
-  }
-
-  // initial
-  setMegaTop();
-
-  // update on scroll/resize (header height changes when scrolled)
-  window.addEventListener('scroll', setMegaTop, { passive: true });
-  window.addEventListener('resize', setMegaTop);
-
-  // Desktop hover dropdown support (Bootstrap)
-  if (window.innerWidth >= 992 && window.bootstrap) {
-    document.querySelectorAll('header .hj-mega').forEach(function (dd) {
-      const toggle = dd.querySelector('[data-bs-toggle="dropdown"]');
-      const menu = dd.querySelector('.dropdown-menu.mega-menu');
-      if (!toggle) return;
-      const dropdown = bootstrap.Dropdown.getOrCreateInstance(toggle);
-      let closeTimer = null;
-
-      function openMega() {
-        clearTimeout(closeTimer);
-        setMegaTop();
-        dropdown.show();
-      }
-
-      function closeMega() {
-        closeTimer = setTimeout(function () {
-          if (dd.matches(':hover') || (menu && menu.matches(':hover'))) return;
-          dropdown.hide();
-        }, 180);
-      }
-
-      dd.addEventListener('mouseenter', openMega);
-      dd.addEventListener('mouseleave', closeMega);
-
-      if (menu) {
-        menu.addEventListener('mouseenter', openMega);
-        menu.addEventListener('mouseleave', closeMega);
-      }
-    });
-
-  }
-});
-</script>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  const desktopHeader = document.querySelector('.luxury-header');
-  const mobileHeader = document.querySelector('header.mobile-header-main');
-  const heroSelectors = [
-    '[data-header-hero]',
-    '.heroBanner',
-    '.bovet-hero',
-    '.chronoswiss-hero-media',
-    '.corum-hero-media',
-    '.fm-hero',
-    '.sectionOne',
-    '.rolex-carousel',
-    '.ehed-hero-section'
-  ];
-
-  function isVisible(el) {
-    const style = window.getComputedStyle(el);
-    return style.display !== 'none' && style.visibility !== 'hidden' && el.offsetHeight > 0;
-  }
-
-  function getHero() {
-    for (const selector of heroSelectors) {
-      const hero = Array.from(document.querySelectorAll(selector)).find(isVisible);
-      if (hero) return hero;
-    }
-
-    return Array.from(document.querySelectorAll('section')).find(isVisible);
-  }
-
-  function setHeaderAfterHero() {
-    const hero = getHero();
-    const activeHeader = window.innerWidth < 992 ? mobileHeader : desktopHeader;
-    const headerHeight = activeHeader ? activeHeader.offsetHeight : 0;
-    const isHeroPassed = hero ? hero.getBoundingClientRect().bottom <= headerHeight : window.scrollY > 80;
-
-    if (desktopHeader) desktopHeader.classList.toggle('hero-passed', isHeroPassed);
-    if (mobileHeader) mobileHeader.classList.toggle('hero-passed', isHeroPassed);
-  }
-
-  let ticking = false;
-  function requestHeaderUpdate() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(function () {
-      setHeaderAfterHero();
-      ticking = false;
-    });
-  }
-
-  setHeaderAfterHero();
-  window.addEventListener('scroll', requestHeaderUpdate, { passive: true });
-  window.addEventListener('resize', requestHeaderUpdate);
-  window.addEventListener('load', setHeaderAfterHero);
-});
-</script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const trigger = document.getElementById('navSearchTrigger');
-  const modalEl = document.getElementById('navSearchModal');
-
-  if (!trigger || !modalEl || !window.bootstrap) return;
-
-  const modal = bootstrap.Modal.getOrCreateInstance(modalEl, {
-    backdrop: true,
-    keyboard: true
-  });
-
-  trigger.addEventListener('click', function(e){
-    e.preventDefault();
-    e.stopPropagation();
-    modal.show();
-  });
-});
-</script>
- <script>
-document.addEventListener("DOMContentLoaded", function () {
-  // Navbar search modal logic
-  const searchData = @json($searchItems);
-  const searchModalEl = document.getElementById('navSearchModal');
-  const searchInput = document.getElementById('navSearchInput');
-  const searchResults = document.getElementById('navSearchResults');
-  const searchForm = document.getElementById('navSearchForm');
-  const searchEmpty = document.getElementById('navSearchEmpty');
-  const searchCount = document.getElementById('navSearchCount');
-
-  const renderResults = (term = '') => {
-    const normalized = term.trim().toLowerCase();
-    searchResults.innerHTML = '';
-    searchEmpty.textContent = '';
-    if (searchCount) searchCount.textContent = '';
-
-    if (!normalized) {
-      searchEmpty.textContent = @json(__('site.search_start'));
-      return;
-    }
-
-    const matches = searchData
-      .filter(item => normalized.split(/\s+/).every(token =>
-        (item.searchText || item.label || '').includes(token)
-      ));
-
-    if (!matches.length) {
-      searchEmpty.textContent = @json(__('site.no_results'));
-      return;
-    }
-
-    if (searchCount) searchCount.textContent = `Results (${matches.length})`;
-
-    matches.forEach(item => {
-      const card = document.createElement('a');
-      card.className = 'nav-search-card';
-      card.href = item.url;
-
-      const img = document.createElement('img');
-      img.src = item.image || '';
-      img.alt = item.label || 'Product';
-
-      const title = document.createElement('div');
-      title.className = 'title';
-      title.textContent = item.label || '';
-
-      card.appendChild(img);
-      card.appendChild(title);
-      searchResults.appendChild(card);
-    });
-  };
-
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => renderResults(e.target.value));
-  }
-
-  if (searchForm) {
-    searchForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const term = (searchInput.value || '').trim().toLowerCase();
-      if (!term) return;
-
-      const match = searchData.find(item => term.split(/\s+/).every(token =>
-        (item.searchText || item.label || '').includes(token)
-      ));
-
-      if (match) window.location.href = match.url;
-      else renderResults(term);
-    });
-  }
-
-  if (searchModalEl) {
-    searchModalEl.addEventListener('shown.bs.modal', () => {
-      if (!searchInput) return;
-      searchInput.value = '';
-      renderResults('');
-      searchInput.focus();
-    });
-  }
-});
-</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+@include('public.partials.nav-search-script', ['navSearchMode' => 'api'])
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const header = document.querySelector(".luxury-header");

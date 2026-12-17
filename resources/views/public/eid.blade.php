@@ -1,4 +1,5 @@
 @extends('public.layouts.header_latest')
+@section('title', 'Eid Collection')
 @section('content')
 <style>
 /* Remove any container restriction */

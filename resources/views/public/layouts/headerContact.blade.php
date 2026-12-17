@@ -58,7 +58,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <!-- TikTok Pixel Code End -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hanif Jewellers</title>
+    <title>@yield('title', 'Hanif Jewellers® OFFICIAL WEBSITE - Heritage Par Excellence Since 1978')@hasSection('title') | Hanif Jewellers® OFFICIAL WEBSITE - Heritage Par Excellence Since 1978 @endif</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="shortcut icon" href="{{ asset('assets/f_assets/image/favicon_hanif_32x32.jpg') }}" type="image/x-icon">
     @include('public.partials.locale-assets')
@@ -574,10 +574,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         .nav-search-card img {
             width: 100%;
             aspect-ratio: 1 / 1;
-            object-fit: cover;
+            object-fit: contain;
+            object-position: center;
             border-radius: 4px;
             margin-bottom: 8px;
-            background: #fafafa;
+            background: #fff;
         }
         .nav-search-card .title {
             font-size: 14px;
@@ -628,173 +629,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            // Navbar search modal logic
-            const searchData = @json($searchItems);
-            const searchModalEl = document.getElementById('navSearchModal');
-            const searchInput = document.getElementById('navSearchInput');
-            const searchResults = document.getElementById('navSearchResults');
-            const searchForm = document.getElementById('navSearchForm');
-            const searchEmpty = document.getElementById('navSearchEmpty');
-            const searchCount = document.getElementById('navSearchCount');
-
-            const renderResults = (term = '') => {
-                const normalized = term.trim().toLowerCase();
-                searchResults.innerHTML = '';
-                searchEmpty.textContent = '';
-                if (searchCount) searchCount.textContent = '';
-
-                if (!normalized) {
-                    searchEmpty.textContent = @json(__('site.search_start'));
-                    return;
-                }
-
-                const matches = searchData
-                    .filter(item => normalized.split(/\s+/).every(token =>
-                        (item.searchText || item.label || '').includes(token)
-                    ));
-
-                if (!matches.length) {
-                    searchEmpty.textContent = @json(__('site.no_results'));
-                    return;
-                }
-
-                if (searchCount) {
-                    searchCount.textContent = `Results (${matches.length})`;
-                }
-
-                matches.forEach(item => {
-                    const card = document.createElement('a');
-                    card.className = 'nav-search-card';
-                    card.href = item.url;
-
-                    const img = document.createElement('img');
-                    img.src = item.image || '';
-                    img.alt = item.label || 'Product';
-
-                    const title = document.createElement('div');
-                    title.className = 'title';
-                    title.textContent = item.label || '';
-
-                    card.appendChild(img);
-                    card.appendChild(title);
-                    searchResults.appendChild(card);
-                });
-            };
-
-            if (searchInput) {
-                searchInput.addEventListener('input', (e) => renderResults(e.target.value));
-            }
-
-            if (searchForm) {
-                searchForm.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    const term = searchInput.value.trim().toLowerCase();
-                    const match = searchData.find(item => term.split(/\s+/).every(token =>
-                        (item.searchText || item.label || '').includes(token)
-                    ));
-                    if (match) {
-                        window.location.href = match.url;
-                    } else {
-                        renderResults(term);
-                    }
-                });
-            }
-
-            if (searchModalEl) {
-                searchModalEl.addEventListener('shown.bs.modal', () => {
-                    if (searchInput) {
-                        searchInput.value = '';
-                        renderResults('');
-                        searchInput.focus();
-                    }
-                });
-            }
-
-            // Tab hover logic (keep as is)
-            const tabButtons = document.querySelectorAll('#collectionTabs .nav-link');
-            tabButtons.forEach(function (btn) {
-                btn.addEventListener('mouseenter', function (e) {
-                    e.preventDefault();
-                    const tab = new bootstrap.Tab(btn);
-                    tab.show();
-                });
-            });
-
-            // Swiper initialization on tab show
-            let swiperInstances = {};
-
-            function initSwiper(tabKey) {
-                // Destroy previous instance if it exists
-                if (swiperInstances[tabKey]) {
-                    swiperInstances[tabKey].destroy(true, true);
-                    swiperInstances[tabKey] = null;
-                }
-                var swiperEl = document.querySelector('.mySwiper-' + tabKey);
-                if (!swiperEl) return;
-                var slideCount = swiperEl.querySelectorAll('.swiper-slide').length;
-                var slidesPerView = 3;
-                var loopEnabled = slideCount > slidesPerView;
-
-                // Hide navigation arrows if not enough slides
-                var nextBtn = swiperEl.querySelector('.swiper-button-next');
-                var prevBtn = swiperEl.querySelector('.swiper-button-prev');
-                if (nextBtn && prevBtn) {
-                    if (loopEnabled) {
-                        nextBtn.style.display = '';
-                        prevBtn.style.display = '';
-                    } else {
-                        nextBtn.style.display = 'none';
-                        prevBtn.style.display = 'none';
-                    }
-                }
-
-                swiperInstances[tabKey] = new Swiper('.mySwiper-' + tabKey, {
-                    slidesPerView: slidesPerView,
-                    spaceBetween: 0,
-                    loop: loopEnabled,
-                    navigation: {
-                        nextEl: '.swiper-button-next-'+tabKey,
-                        prevEl: '.swiper-button-prev-'+tabKey,
-                    },
-                    autoplay: {
-                        delay: 2500,
-                        disableOnInteraction: false
-                    },
-                    observer: true,
-                    observeParents: true,
-                    watchSlidesProgress: true,
-                    breakpoints: {
-                        0: { slidesPerView: 3 }
-                    }
-                });
-            }
-
-            // Initialize the first tab's Swiper on page load
-            initSwiper('HIGH_END');
-
-            // Initialize Swiper when a tab is shown
-            tabButtons.forEach(function (btn) {
-                btn.addEventListener('shown.bs.tab', function () {
-                    const tabKey = btn.id.replace('tab-', '');
-                    setTimeout(function() {
-                        initSwiper(tabKey);
-                    }, 50); // 50ms delay ensures DOM is ready
-                });
-            });
-
-            // After Swiper initialization and tab event listeners
-            // Prevent Swiper nav arrow clicks from bubbling up
-            setTimeout(function() {
-                document.querySelectorAll('.swiper-button-next, .swiper-button-prev').forEach(function(btn) {
-                    btn.addEventListener('click', function(e) {
-                        e.stopPropagation();
-                    });
-                });
-            }, 100);
-        });
-    </script>
+@include('public.partials.nav-search-script', ['navSearchMode' => 'inline'])
 </body>
 
 </html>

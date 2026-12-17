@@ -1,4 +1,5 @@
 @extends('public.layouts.header_black')
+@section('title', 'Ehed Shop')
 
 @section('content')
 <style>

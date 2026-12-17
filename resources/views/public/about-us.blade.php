@@ -1,4 +1,5 @@
 @extends('public.layouts.header_black')
+@section('title', 'About Us')
 
 @section('content')
     <!-- Google Fonts: Cinzel -->

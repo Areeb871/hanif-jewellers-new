@@ -62,7 +62,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 <!-- TikTok Pixel Code End -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hanif Jewellers</title>
+    <title>@yield('title', 'Hanif Jewellers® OFFICIAL WEBSITE - Heritage Par Excellence Since 1978')@hasSection('title') | Hanif Jewellers® OFFICIAL WEBSITE - Heritage Par Excellence Since 1978 @endif</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="shortcut icon" href="{{ asset('assets/f_assets/image/favicon_hanif_32x32.jpg') }}" type="image/x-icon">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -1085,10 +1085,11 @@ $card = [
         .nav-search-card img {
             width: 100%;
             aspect-ratio: 1 / 1;
-            object-fit: cover;
+            object-fit: contain;
+            object-position: center;
             border-radius: 4px;
             margin-bottom: 8px;
-            background: #fafafa;
+            background: #fff;
         }
         .nav-search-card .title {
             font-size: 14px;
@@ -1143,216 +1144,7 @@ $card = [
 
 @include('public.layouts.footer_home_page')
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  const header = document.querySelector('.luxury-header');
-
-  function setMegaTop(){
-    if (!header) return;
-    const rect = header.getBoundingClientRect();
-    document.documentElement.style.setProperty('--megaTop', rect.bottom + 'px');
-  }
-
-  // initial
-  setMegaTop();
-
-  // update on scroll/resize (header height changes when scrolled)
-  window.addEventListener('scroll', setMegaTop, { passive: true });
-  window.addEventListener('resize', setMegaTop);
-
-  // Desktop hover dropdown support (Bootstrap)
-  if (window.innerWidth >= 992 && window.bootstrap) {
-    document.querySelectorAll('header .hj-mega').forEach(function (dd) {
-      const toggle = dd.querySelector('[data-bs-toggle="dropdown"]');
-      const menu = dd.querySelector('.dropdown-menu.mega-menu');
-      if (!toggle) return;
-      const dropdown = bootstrap.Dropdown.getOrCreateInstance(toggle);
-      let closeTimer = null;
-
-      function openMega() {
-        clearTimeout(closeTimer);
-        setMegaTop();
-        dropdown.show();
-      }
-
-      function closeMega() {
-        closeTimer = setTimeout(function () {
-          if (dd.matches(':hover') || (menu && menu.matches(':hover'))) return;
-          dropdown.hide();
-        }, 180);
-      }
-
-      dd.addEventListener('mouseenter', openMega);
-      dd.addEventListener('mouseleave', closeMega);
-
-      if (menu) {
-        menu.addEventListener('mouseenter', openMega);
-        menu.addEventListener('mouseleave', closeMega);
-      }
-    });
-
-  }
-});
-</script>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  const desktopHeader = document.querySelector('.luxury-header');
-  const mobileHeader = document.querySelector('header.mobile-header-main');
-  const heroSelectors = [
-    '[data-header-hero]',
-    '.tissot-home-hero',
-    '.tissot-video-hero',
-    '.heroBanner',
-    '.bovet-hero',
-    '.chronoswiss-hero-media',
-    '.corum-hero-media',
-    '.fm-hero',
-    '.sectionOne',
-    '.rolex-carousel',
-    '.ehed-hero-section'
-  ];
-
-  function isVisible(el) {
-    const style = window.getComputedStyle(el);
-    return style.display !== 'none' && style.visibility !== 'hidden' && el.offsetHeight > 0;
-  }
-
-  function getHero() {
-    for (const selector of heroSelectors) {
-      const hero = Array.from(document.querySelectorAll(selector)).find(isVisible);
-      if (hero) return hero;
-    }
-
-    return Array.from(document.querySelectorAll('section')).find(isVisible);
-  }
-
-  function setHeaderBackground() {
-    const hero = getHero();
-    const activeHeader = window.innerWidth < 992 ? mobileHeader : desktopHeader;
-    const headerHeight = activeHeader ? activeHeader.offsetHeight : 0;
-    const heroPassed = hero ? hero.getBoundingClientRect().bottom <= headerHeight : window.scrollY > 80;
-
-    if (desktopHeader) desktopHeader.classList.toggle('hero-passed', heroPassed);
-    if (mobileHeader) mobileHeader.classList.toggle('hero-passed', heroPassed);
-  }
-
-  let ticking = false;
-  function requestHeaderUpdate() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(function () {
-      setHeaderBackground();
-      ticking = false;
-    });
-  }
-
-  setHeaderBackground();
-  window.addEventListener('scroll', requestHeaderUpdate, { passive: true });
-  window.addEventListener('resize', requestHeaderUpdate);
-  window.addEventListener('load', setHeaderBackground);
-});
-</script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const trigger = document.getElementById('navSearchTrigger');
-  const modalEl = document.getElementById('navSearchModal');
-
-  if (!trigger || !modalEl || !window.bootstrap) return;
-
-  const modal = bootstrap.Modal.getOrCreateInstance(modalEl, {
-    backdrop: true,
-    keyboard: true
-  });
-
-  trigger.addEventListener('click', function(e){
-    e.preventDefault();
-    e.stopPropagation();
-    modal.show();
-  });
-});
-</script>
- <script>
-document.addEventListener("DOMContentLoaded", function () {
-  // Navbar search modal logic
-  const searchData = @json($searchItems);
-  const searchModalEl = document.getElementById('navSearchModal');
-  const searchInput = document.getElementById('navSearchInput');
-  const searchResults = document.getElementById('navSearchResults');
-  const searchForm = document.getElementById('navSearchForm');
-  const searchEmpty = document.getElementById('navSearchEmpty');
-  const searchCount = document.getElementById('navSearchCount');
-
-  const renderResults = (term = '') => {
-    const normalized = term.trim().toLowerCase();
-    searchResults.innerHTML = '';
-    searchEmpty.textContent = '';
-    if (searchCount) searchCount.textContent = '';
-
-    if (!normalized) {
-      searchEmpty.textContent = @json(__('site.search_start'));
-      return;
-    }
-
-    const matches = searchData
-      .filter(item => normalized.split(/\s+/).every(token =>
-        (item.searchText || item.label || '').includes(token)
-      ));
-
-    if (!matches.length) {
-      searchEmpty.textContent = @json(__('site.no_results'));
-      return;
-    }
-
-    if (searchCount) searchCount.textContent = `Results (${matches.length})`;
-
-    matches.forEach(item => {
-      const card = document.createElement('a');
-      card.className = 'nav-search-card';
-      card.href = item.url;
-
-      const img = document.createElement('img');
-      img.src = item.image || '';
-      img.alt = item.label || 'Product';
-
-      const title = document.createElement('div');
-      title.className = 'title';
-      title.textContent = item.label || '';
-
-      card.appendChild(img);
-      card.appendChild(title);
-      searchResults.appendChild(card);
-    });
-  };
-
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => renderResults(e.target.value));
-  }
-
-  if (searchForm) {
-    searchForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const term = (searchInput.value || '').trim().toLowerCase();
-      if (!term) return;
-
-      const match = searchData.find(item => term.split(/\s+/).every(token =>
-        (item.searchText || item.label || '').includes(token)
-      ));
-
-      if (match) window.location.href = match.url;
-      else renderResults(term);
-    });
-  }
-
-  if (searchModalEl) {
-    searchModalEl.addEventListener('shown.bs.modal', () => {
-      if (!searchInput) return;
-      searchInput.value = '';
-      renderResults('');
-      searchInput.focus();
-    });
-  }
-});
-</script>
+@include('public.partials.nav-search-script', ['navSearchMode' => 'inline'])
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const header = document.querySelector(".luxury-header");

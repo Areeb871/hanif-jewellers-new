@@ -1,4 +1,5 @@
 @extends('public.layouts.header_latest')
+@section('title', 'Friends of the Brand')
 
 @section('content')
 <style>

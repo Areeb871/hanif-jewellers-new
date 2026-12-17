@@ -1,4 +1,5 @@
 @extends('public.layouts.header_black_white_fixed')
+@section('title', 'Chronoswiss Watches')
 @section('content')
 
 <style>

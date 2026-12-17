@@ -1,4 +1,5 @@
 @extends('public.layouts.header_new')
+@section('title', 'Care Instructions')
 
 @section('content')
     <section class="careInstructionsSection" aria-label="Care instructions banner">

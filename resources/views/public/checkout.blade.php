@@ -1,4 +1,5 @@
 @extends('public.layouts.headerCheckout')
+@section('title', 'Checkout')
 
 @section('content')
 @php

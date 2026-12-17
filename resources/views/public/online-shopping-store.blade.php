@@ -2,6 +2,7 @@
 
 
 @extends('public.layouts.header_black')
+@section('title', 'Online Shopping Store')
 
 @section('content')
 <style>

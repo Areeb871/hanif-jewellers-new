@@ -1,4 +1,5 @@
 @extends('public.layouts.header_latest')
+@section('title', 'High End')
 
 @section('content')
     <section class="bovetSection p-5">

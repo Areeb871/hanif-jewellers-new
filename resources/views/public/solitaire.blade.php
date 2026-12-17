@@ -1,4 +1,5 @@
 @extends('public.layouts.header_latest')
+@section('title', 'Solitaire')
 
 @section('content')
     <!-- <section class="solitaireSection d-flex align-items-center" style="min-height:340px;">

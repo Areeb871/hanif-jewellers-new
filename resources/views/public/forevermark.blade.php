@@ -1,4 +1,5 @@
 @extends('public.layouts.header_black_white_fixed')
+@section('title', 'Forevermark')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('assets/f_assets/css/forevermark.css') }}">

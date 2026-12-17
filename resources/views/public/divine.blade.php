@@ -1,4 +1,5 @@
 @extends('public.layouts.header_latest')
+@section('title', 'Divine Treasures')
 
 @section('content')
     <section class="ehadBannerSection" style="background: url('{{ asset('assets/f_assets/image/Banner-ehad.jpg') }}') center center/cover no-repeat; min-height: 400px;">

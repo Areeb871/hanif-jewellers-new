@@ -1,4 +1,5 @@
 @extends('public.layouts.header_latest')
+@section('title', 'Breathtaking')
 
 @section('content')
     @if(isset($breathtakingSubcategory) && $breathtakingSubcategory && $breathtakingSubcategory->banner_url)

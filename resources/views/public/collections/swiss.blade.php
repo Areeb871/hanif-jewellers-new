@@ -1,4 +1,5 @@
 @extends('public.layouts.header_black_white_fixed')
+@section('title', 'Swiss Watches')
 
 @section('content')
     @if(isset($swissMilitarySubcategory) && $swissMilitarySubcategory && $swissMilitarySubcategory->banner_url)

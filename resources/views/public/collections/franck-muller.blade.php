@@ -1,4 +1,5 @@
 @extends('public.layouts.header_black_white_fixed')
+@section('title', 'Franck Muller Watches')
 
 @section('content')
 <style>
@@ -41,9 +42,9 @@
 }
 
 .watchland-banner img.watchland-banner-logo{
-    width: 240px;
-    min-width: 240px;
-    max-width: 240px;
+    width: 200px;
+    min-width: 200px;
+    max-width: 200px;
     height: auto;
     aspect-ratio: 3.4 / 1;
     object-fit: fill;
@@ -54,7 +55,7 @@
 /* Logo above WATCHLAND, the pair centered on the banner */
 .watchland-overlay{
     position: absolute;
-    top: 42%;
+    top: 36%;
     left: 50%;
     transform: translate(-50%, -50%);
     display: grid;
@@ -97,18 +98,33 @@
 }
 
 /* Mobile */
+@media(max-width:767.98px){
+    .watchland-overlay{
+        top: 36%;
+        gap: 10px;
+    }
+    .watchland-banner img.watchland-banner-logo{
+        width: 170px;
+        min-width: 170px;
+        max-width: 170px;
+    }
+    .watchland-title{
+        font-size:26px;
+        letter-spacing:4px;
+    }
+}
 @media(max-width:576px){
     .watchland-overlay{
-        top: 44%;
+        top: 30%;
         gap: 8px;
     }
     .watchland-banner img.watchland-banner-logo{
-        width: 160px;
-        min-width: 160px;
-        max-width: 160px;
+        width: 140px;
+        min-width: 140px;
+        max-width: 140px;
     }
     .watchland-title{
-        font-size:22px;
+        font-size:20px;
         letter-spacing:3px;
     }
 }
@@ -333,7 +349,18 @@
 
 <section class="watchland-section">
 <div class="watchland-banner" style="letter-spacing: 8px;font-weight: 300;">
-    <img src="{{ asset('assets/f_assets/image/watches/Watchland.webp') }}" alt="Watchland" loading="lazy" />
+    <img
+        src="{{ asset('assets/f_assets/image/watches/Watchland.webp') }}"
+        alt="Watchland"
+        class="d-none d-md-block"
+        loading="lazy"
+    >
+    <img
+        src="{{ asset('assets/f_assets/image/watches mobile view/fm_new.avif') }}"
+        alt="Franck Muller"
+        class="d-block d-md-none"
+        loading="lazy"
+    >
     <div class="watchland-overlay">
         <img
             src="{{ asset('assets/f_assets/image/watch logo/fm.png') }}"
@@ -584,7 +611,7 @@ Wasim Akram for Franck Muller — an enduring symbol of power, discipline, and t
     display:flex;
     justify-content:center;
     /* padding:12px 14px; */
-    padding-bottom:40px;
+    padding-bottom:35px;
     background:#fff;
 }
 
@@ -759,6 +786,7 @@ Wasim Akram for Franck Muller — an enduring symbol of power, discipline, and t
                             'Mariner'=>'Mariner',
                             'Secret Hours'=>'Secret Hours',
                             'Master Banker'=>'Master Banker'
+
                         ];
                     @endphp
                     @foreach($series as $s => $label)

@@ -1,5 +1,6 @@
 {{-- resources/views/public/haphazard.blade.php --}}
 @extends('public.layouts.header_black_white_fixed')
+@section('title', 'Haphazard')
 
 @section('content')
 @php

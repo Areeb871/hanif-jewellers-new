@@ -1,4 +1,5 @@
 @extends('public.layouts.header_new')
+@section('title', 'After Sale Services')
 
 @section('content')
     <section class="afterSaleServiceSection p-5">

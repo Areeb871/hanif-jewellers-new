@@ -1,4 +1,5 @@
 @extends('public.layouts.header_black_white_fixed')
+@section('title', 'Carl F. Bucherer Watches')
 
 @section('content')
     @if(isset($carlFBuchererSubcategory) && $carlFBuchererSubcategory && $carlFBuchererSubcategory->banner_url)

@@ -1,4 +1,5 @@
 @extends('public.layouts.header_latest')
+@section('title', 'Valentine Jewels')
 
 <style>
     .heroBanner{

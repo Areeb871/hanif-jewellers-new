@@ -1,4 +1,5 @@
 @extends('public.layouts.header_new')
+@section('title', 'Taj Mahal')
 
 @section('content')
 @if(isset($subcategory) && $subcategory->banner_url && Str::endsWith($subcategory->banner_url, ['.mp4', '.webm', '.ogg']))

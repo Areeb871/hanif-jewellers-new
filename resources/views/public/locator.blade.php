@@ -1,4 +1,5 @@
 @extends('public.layouts.header_latest')
+@section('title', 'Store Locator')
 
 @php
     $market = $market ?? \App\Models\Products::currentMarket();

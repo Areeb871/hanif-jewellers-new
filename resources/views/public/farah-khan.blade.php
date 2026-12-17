@@ -1,4 +1,5 @@
 @extends('public.layouts.header_latest')
+@section('title', 'Farah Khan')
 
 @section('content')
 <section class="farahKhanBannerSection">
