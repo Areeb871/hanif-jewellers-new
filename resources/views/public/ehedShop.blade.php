@@ -1,4 +1,4 @@
-@extends('public.layouts.header_black')
+@extends('public.layouts.header_new')
 @section('title', 'Ehed Shop')
 
 @section('content')
@@ -425,25 +425,25 @@
                             </div>
                             <ul class="sort-list" id="sortList">
                                 <li data-value="" class="{{ !request('sort') ? 'selected' : '' }}">
-                                    <span class="diamond">◆</span> Best Selling
+                                    <span class="diamond">?</span> Best Selling
                                 </li>
                                 <li data-value="az" class="{{ request('sort')=='az' ? 'selected' : '' }}">
-                                    <span class="diamond">◇</span> Alphabetically, A-Z
+                                    <span class="diamond">?</span> Alphabetically, A-Z
                                 </li>
                                 <li data-value="za" class="{{ request('sort')=='za' ? 'selected' : '' }}">
-                                    <span class="diamond">◇</span> Alphabetically, Z-A
+                                    <span class="diamond">?</span> Alphabetically, Z-A
                                 </li>
                                 <li data-value="price_low_high" class="{{ request('sort')=='price_low_high' ? 'selected' : '' }}">
-                                    <span class="diamond">◇</span> Price, low to high
+                                    <span class="diamond">?</span> Price, low to high
                                 </li>
                                 <li data-value="price_high_low" class="{{ request('sort')=='price_high_low' ? 'selected' : '' }}">
-                                    <span class="diamond">◇</span> Price, high to low
+                                    <span class="diamond">?</span> Price, high to low
                                 </li>
                                 <li data-value="new_old" class="{{ request('sort')=='new_old' ? 'selected' : '' }}">
-                                    <span class="diamond">◇</span> Date, new to old
+                                    <span class="diamond">?</span> Date, new to old
                                 </li>
                                 <li data-value="old_new" class="{{ request('sort')=='old_new' ? 'selected' : '' }}">
-                                    <span class="diamond">◇</span> Date, old to new
+                                    <span class="diamond">?</span> Date, old to new
                                 </li>
                             </ul>
                             <input type="hidden" name="sort" id="sortInput" value="{{ request('sort') }}">
@@ -493,7 +493,7 @@
                         } else {
                             // Expand
                             target.classList.add('show');
-                            element.textContent = '−';
+                            element.textContent = '-';
                         }
                     }
                 }
@@ -593,10 +593,10 @@
                                 // UI state
                                 sortList.querySelectorAll('li').forEach(x => {
                                     x.classList.remove('selected');
-                                    x.querySelector('.diamond').textContent = '◇';
+                                    x.querySelector('.diamond').textContent = '?';
                                 });
                                 this.classList.add('selected');
-                                this.querySelector('.diamond').textContent = '◆';
+                                this.querySelector('.diamond').textContent = '?';
                                 sortInput.value = this.getAttribute('data-value');
                                 // Fetch & render
                                 fetchAndRenderForSort();

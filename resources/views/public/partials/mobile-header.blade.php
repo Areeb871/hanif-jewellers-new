@@ -418,17 +418,15 @@
         flex-wrap: nowrap;
     }
 
-    header.mobile-header-main .mobile-nav-icons .hj-lang-switch {
-        gap: 4px;
+    header.mobile-header-main .mobile-nav-icons .hj-region {
         flex-shrink: 0;
-        color: #111;
-        font-size: 10px;
-        letter-spacing: 0.4px;
+        color: inherit;
     }
 
-    header.mobile-header-main .mobile-nav-icons .hj-lang-switch button {
-        padding: 2px 0;
+    header.mobile-header-main .mobile-nav-icons .hj-region__trigger {
         min-height: 28px;
+        padding: 2px 0;
+        color: inherit;
     }
 
     header.mobile-header-main .mobile-nav-icon {
@@ -573,7 +571,9 @@
                          alt="Hanif Jewellers"
                          class="mobile-logo"
                          width="300"
-                         height="88">
+                         height="88"
+                         decoding="async"
+                         onerror="this.remove()">
                 </a>
             </div>
 
@@ -838,6 +838,23 @@
 <script>
     // Mobile menu enhancements
     document.addEventListener('DOMContentLoaded', function() {
+        function withBootstrap(fn) {
+            if (window.bootstrap) {
+                fn();
+                return;
+            }
+            if (typeof window.__hjLoadBootstrap === 'function') {
+                window.__hjLoadBootstrap(fn);
+                return;
+            }
+            fn();
+        }
+
+        function showOffcanvas(el) {
+            if (!el || !window.bootstrap) return;
+            bootstrap.Offcanvas.getOrCreateInstance(el).show();
+        }
+
         // Handle collections link click for smooth transition
         const collectionsLink = document.querySelector('.collections-link');
         
@@ -845,13 +862,8 @@
             collectionsLink.addEventListener('click', function(e) {
                 e.preventDefault();
                 e.stopPropagation();
-                
                 const collectionsOffcanvas = document.getElementById('collectionsOffcanvas');
-                
-                if (collectionsOffcanvas) {
-                    const bsOffcanvas = new bootstrap.Offcanvas(collectionsOffcanvas);
-                    bsOffcanvas.show();
-                }
+                withBootstrap(function () { showOffcanvas(collectionsOffcanvas); });
             });
         }
         
@@ -882,10 +894,7 @@
                 
                 if (targetOffcanvasId) {
                     const targetOffcanvas = document.getElementById(targetOffcanvasId);
-                    if (targetOffcanvas) {
-                        const bsOffcanvas = new bootstrap.Offcanvas(targetOffcanvas);
-                        bsOffcanvas.show();
-                    }
+                    withBootstrap(function () { showOffcanvas(targetOffcanvas); });
                 }
             });
         });
@@ -894,13 +903,10 @@
         const collectionCards = document.querySelectorAll('.collection-card');
         collectionCards.forEach(card => {
             card.addEventListener('click', function() {
-                // Close all offcanvas menus
-                const allOffcanvas = document.querySelectorAll('.offcanvas');
-                allOffcanvas.forEach(offcanvas => {
+                if (!window.bootstrap) return;
+                document.querySelectorAll('.offcanvas').forEach(offcanvas => {
                     const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvas);
-                    if (bsOffcanvas) {
-                        bsOffcanvas.hide();
-                    }
+                    if (bsOffcanvas) bsOffcanvas.hide();
                 });
             });
         });
@@ -909,14 +915,11 @@
         const mobileNavLinks = document.querySelectorAll('.mobile-nav-link[href]:not([data-bs-toggle]):not(.collections-link)');
         mobileNavLinks.forEach(link => {
             link.addEventListener('click', function() {
+                if (!window.bootstrap) return;
                 const offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('mobileOffcanvas'));
                 const collectionsOffcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('collectionsOffcanvas'));
-                if (offcanvas) {
-                    offcanvas.hide();
-                }
-                if (collectionsOffcanvas) {
-                    collectionsOffcanvas.hide();
-                }
+                if (offcanvas) offcanvas.hide();
+                if (collectionsOffcanvas) collectionsOffcanvas.hide();
             });
         });
         

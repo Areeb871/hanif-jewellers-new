@@ -194,7 +194,9 @@ body{ margin:0; font-family:'OptimaNovaLTPro, sans-serif'; background:#fff; }
   scrollbar-width: none;
 }
 .main-nav::-webkit-scrollbar{ display:none; }
-.main-nav a{
+/* Top-level nav only — do NOT style mega-menu links (white-on-white bug) */
+.main-nav > a,
+.main-nav > .dropdown > .dropdown-toggle{
   text-decoration: none;
   color: var(--text);
   opacity: .9;
@@ -286,7 +288,10 @@ body{ margin:0; font-family:'OptimaNovaLTPro, sans-serif'; background:#fff; }
   .luxury-header .header-static-tools > .dropdown > a:hover,
   .luxury-header .header-static-tools > .dropdown > a:focus,
   .luxury-header .header-static-tools > .dropdown > a:active,
-  .luxury-header .header-static-tools > .dropdown > a:visited{
+  .luxury-header .header-static-tools > .dropdown > a:visited,
+  .luxury-header .header-static-tools .hj-region,
+  .luxury-header .header-static-tools .hj-region__trigger,
+  .luxury-header .hj-gold-menu__btn{
     color:#ffffff !important;
     opacity:1 !important;
     text-decoration:none !important;

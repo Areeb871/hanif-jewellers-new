@@ -1,4 +1,4 @@
-@extends('public.layouts.header_black_white_fixed')
+@extends('public.layouts.header_new')
 @section('title', 'Ehed')
 
 @section('content')
@@ -250,7 +250,7 @@ h1,h2,h3,h4,h5,h6{ margin-top:0; margin-bottom:0; }
     object-fit:cover; display:block; z-index:1;
 }
 
-/* Product tiles â€” aspect-ratio drives the row height */
+/* Product tiles — aspect-ratio drives the row height */
 .ehed-promo__tile{
     position:relative; display:block; width:100%; min-width:0;
     aspect-ratio:1/1; overflow:hidden;

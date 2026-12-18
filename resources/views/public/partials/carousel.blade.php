@@ -37,6 +37,8 @@
                     src="{{ $img['src'] }}" 
                     @if(isset($img['srcset'])) srcset="{{ $img['srcset'] }}" @endif
                     @if(isset($img['sizes'])) sizes="{{ $img['sizes'] }}" @else sizes="(max-width: 768px) 100vw, 600px" @endif
+                    @if(!empty($img['width'])) width="{{ $img['width'] }}" @endif
+                    @if(!empty($img['height'])) height="{{ $img['height'] }}" @endif
                     class="d-block w-100 img-fluid" 
                     alt="{{ $img['alt'] ?? '' }}" 
                     style="cursor: pointer;"

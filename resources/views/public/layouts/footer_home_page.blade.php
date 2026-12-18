@@ -36,53 +36,120 @@ footer h4 {
 }
 
 /* Newsletter block (top) */
+.hj-newsletter-section .hj-container{
+  display: flex;
+  justify-content: center; /* equal left/right space */
+  padding-left: 16px;
+  padding-right: 16px;
+  box-sizing: border-box;
+}
 .hj-footer .newsletter-wrap{
-  max-width: 390px;
-  margin: 0 auto 50px;
-  text-align:center;
+  /* Sized by the heading; form stretches to the same left/right edges */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 50px;
+  text-align: center;
   padding-top: 30px;
-
+  box-sizing: border-box;
 }
 
+@font-face {
+  font-family: "Chiffon Trial";
+  src: url("{{ asset('assets/f_assets/css/fonts/chiffon-trial-regular.ttf') }}") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 .hj-footer .newsletter-wrap h4{
-  font-family: "Montserrat", Almarai, Helvetica, Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: .14em;
+  font-family: "Chiffon Trial", Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: .08em;
   text-transform: uppercase;
   margin: 0 0 22px;
   color:#000;
+  white-space: nowrap;
+  line-height: 1.2;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+@media (max-width: 767.98px) {
+  .hj-footer .newsletter-wrap h4{
+    font-size: clamp(1.1rem, 4.8vw, 1.3rem);
+  }
+}
 
+.hj-newsletter-section{
+  background: #fff;
+  padding: 0 0 8px;
+}
 .hj-footer .newsletter-form{
-  display:flex;
-  align-items:center;
-  border-bottom: 1px solid #d7d7d7;
+  display: flex;
+  align-items: flex-end; /* email underline + button share the same bottom edge */
+  gap: 8px; /* squeeze space between field and button */
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  border-bottom: 0;
+  box-sizing: border-box;
 }
-
 .hj-footer .newsletter-form input{
-  flex:1;
-  border:0;
-  outline:0;
-  background:transparent;
-  padding: 12px 4px;
-  font-size: 14px;
-  color:#000;
+  flex: 1 1 0%; /* don't force wrap wider than the heading */
+  min-width: 0;
+  height: 42px;
+  border: 0;
+  border-bottom: 1px solid #111;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  padding: 0 2px 0;
+  margin: 0;
+  font-size: 15px;
+  line-height: 42px;
+  color: #000;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  box-sizing: border-box;
 }
-
-.hj-footer .newsletter-form input::placeholder{ color:#b5b5b5; }
-
+.hj-footer .newsletter-form input::placeholder{
+  color:#b5b5b5;
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
 .hj-footer .newsletter-form button{
-  background:#000;
-  color:#fff;
-  border:0;
-  padding: 12px 30px;
+  flex: 0 0 auto;
+  height: 42px;
+  background: #000;
+  color: #fff;
+  border: 0;
+  padding: 0 22px; /* squeeze button */
+  margin: 0;
+  font-family: "Bricolage Grotesque", sans-serif;
   font-size: 12px;
-  letter-spacing: .10em;
+  font-weight: 500;
+  letter-spacing: .12em;
   text-transform: uppercase;
-  cursor:pointer;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.hj-footer .newsletter-form button:disabled{
+  opacity: 0.65;
+  cursor: wait;
+}
+.hj-newsletter-status{
+  margin-top: 10px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #111;
+  min-height: 0;
+}
+.hj-newsletter-status:empty{
+  display: none;
 }
 
 /* Grid like Cartier (4 columns) */
@@ -327,22 +394,21 @@ footer h4 {
 <!-- ===== NEWSLETTER SECTION (SEPARATE) ===== -->
 
 <footer class="hj-footer">
-<!-- <section class="hj-newsletter-section">
+<section class="hj-newsletter-section" aria-label="Newsletter">
   <div class="hj-divider"></div>
 
   <div class="hj-container">
     <div class="newsletter-wrap">
       <h4>SUBSCRIBE TO OUR NEWSLETTER</h4>
-      <form class="newsletter-form">
-        <input type="email" placeholder="Email" required>
+      <form class="newsletter-form" id="hjNewsletterForm" action="{{ route('newsletter.subscribe') }}" method="POST" novalidate>
+        @csrf
+        <input type="email" name="email" placeholder="Email" required autocomplete="email" aria-label="Email">
         <button type="submit">SUBSCRIBE</button>
       </form>
+      <div class="hj-newsletter-status" id="hjNewsletterStatus" aria-live="polite"></div>
     </div>
   </div>
-
 </section>
-  <div class="hj-divider"></div> -->
-
 
   <div class="hj-divider"></div>
 
@@ -1187,4 +1253,58 @@ function openWhatsapp() {
 
     window.open(whatsappUrl, "_blank");
 }
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var form = document.getElementById('hjNewsletterForm');
+    var status = document.getElementById('hjNewsletterStatus');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = form.querySelector('button[type="submit"]');
+        var email = form.querySelector('input[name="email"]');
+        if (!email || !email.value.trim()) {
+            if (status) status.textContent = 'Please enter your email.';
+            return;
+        }
+
+        if (btn) btn.disabled = true;
+        if (status) status.textContent = 'Saving...';
+
+        fetch(form.action, {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRF-TOKEN': (form.querySelector('input[name="_token"]') || {}).value || ''
+            },
+            body: new FormData(form),
+            credentials: 'same-origin'
+        })
+        .then(function (res) {
+            return res.json().then(function (data) {
+                return { ok: res.ok, data: data, status: res.status };
+            }).catch(function () {
+                return { ok: res.ok, data: {}, status: res.status };
+            });
+        })
+        .then(function (result) {
+            if (result.ok) {
+                if (status) status.textContent = (result.data && result.data.message) || 'Thank you for subscribing.';
+                form.reset();
+            } else if (result.data && result.data.errors && result.data.errors.email) {
+                if (status) status.textContent = result.data.errors.email[0];
+            } else {
+                if (status) status.textContent = 'Could not subscribe. Please try again.';
+            }
+        })
+        .catch(function () {
+            if (status) status.textContent = 'Could not subscribe. Please try again.';
+        })
+        .finally(function () {
+            if (btn) btn.disabled = false;
+        });
+    });
+});
 </script>

@@ -79,11 +79,11 @@ header,
 }
 
 /* remove container spacing */
-header .container,
-header .row,
-header .col,
+/* exclude jewellery mega-menu rows so dropdown columns stay intact */
+header > .luxury-shell .row,
+header .mobile-header-main .row,
 .navbar .container,
-.navbar .row{
+.navbar > .container > .row{
     margin-top: 0 !important;
     margin-bottom: 0 !important;
     padding-top: 0 !important;

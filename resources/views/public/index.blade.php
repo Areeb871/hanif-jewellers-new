@@ -1,4 +1,5 @@
 @extends('public.layouts.header_new')
+@section('title', 'Home')
 
 @section('content')
 <style>
@@ -921,111 +922,40 @@ section.watch .card:hover {
     background-color: transparent !important;
     border: none !important;
 }
+.mobileStackImgWrap {
+    width: 100%;
+    overflow: hidden;
+}
 
+.mobileStackImage {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
 </style>
 
 <div style="display:flex;justify-content:center;width:100%;">
   <span style="width:100vw;background:#e6ded3;"></span>
 </div>
 
-<!-- <section class="custom-banner d-none d-md-block position-relative">
-    <img 
-        src="{{ asset('assets/f_assets/image/misterio_data/new3.jpeg') }}" 
-        alt="Nagar Collection" 
-        class="custom-banner-video"
-    >
-
-       {{-- Overlay Content --}}
-     <div class="banner-content"> 
-        <div class="banner-title">
-    <img src="{{ asset('assets/f_assets/image/misterio_data/misterio_logo.png') }}" alt="Hanif Jewellers Logo" class="banner-logo">
-</div>
-        <div class="banner-location">Exquisite masterpieces crafted with high-quality diamonds of unreachable purity and depth, 
-expertly calibrated to radiate brilliance, showcasing timeless artisanal craftsmanship and uniqueness, 
-culminating in a true resemblance of experience pure art.</div> 
-    <a href="/collections/misterio" class="custom-banner-btn">
-        DISCOVER MORE
-    </a>
-</div>
-</section> -->
-
-<!--<section class="custom-banner d-none d-md-block position-relative">-->
-<!-- <img-->
-<!--        src="{{ asset('assets/f_assets/image/pak-banner.jpeg') }}"-->
-<!--        alt="Jeweller of the Nation"-->
-<!--        class="custom-banner-video"-->
-<!--        width="3840"-->
-<!--        height="2160"-->
-<!--        fetchpriority="high"-->
-<!--    >-->
-<!--</section>-->
-
-
-
 <div class="home-hero-scroll">
 <section class="custom-banner d-none d-md-block">
     <video class="custom-banner-video" autoplay muted loop playsinline>
-        <source src="{{ asset('assets/f_assets/image/homepage video/desktop ayeza.mp4') }}" type="video/mp4">
+        <source src="{{ asset('assets/f_assets/image/homepage video/desktop ayeza.webm') }}" type="video/webm">
         Your browser does not support the video tag.
     </video>
 </section>
 <a href="/collections/gehnawa" class="custom-banner-btn d-none d-md-inline-block">{{ __('site.discover_more') }}</a>
 
-<!-- <section class="custom-banner d-none d-md-block position-relative">
-     @php
-        $backgroundType = 'video'; // 'video' or 'image'
-        $backgroundFile = 'assets/f_assets/image/devine-treasure/main.mp4';
-        // If using image, set $backgroundType='image' and $backgroundFile='path/to/image.jpg'
-    @endphp
 
-    {{-- Video Background --}}
-    @if(isset($backgroundType) && $backgroundType === 'video' && !empty($backgroundFile))
-        <video autoplay loop muted playsinline class="custom-banner-video">
-            <source src="{{ asset($backgroundFile) }}" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-
-    {{-- Image Background --}}
-    @elseif(isset($backgroundType) && $backgroundType === 'image' && !empty($backgroundFile))
-        <div class="custom-banner-image" style="background-image: url('{{ asset($backgroundFile) }}');"></div>
-    @endif 
-        <img src="{{ asset('assets/f_assets/image/eid/eid_banner.jpg') }}" alt="Eid Banner">
-
-
-       {{-- Overlay Content --}}
-     <div class="banner-content"> -->
-        <!-- <div class="banner-title">Divine Treasures</div> -->
-        <!-- <div class="banner-location">Crafted in the heart of the world’s
-towering peaks</div> 
-        <a href="/collections/eid-par-sony-ki-choriyan" class="custom-banner-btn">{{ __('site.discover_more') }}</a>
-
-</div>
-
-
-</section> -->
 <section class="home-hero-mobile d-block d-md-none">
   <div class="mobileStackImgWrap">
   <video class="mobileStackVideo" autoplay muted loop playsinline preload="metadata">
-    <source src="{{ asset('assets/f_assets/image/homepage video/mobile ayeza.mp4') }}" type="video/mp4">
+    <source src="{{ asset('assets/f_assets/image/Gehwana/Ayeza x Gehnawa Mobile View Banner.webm') }}" type="video/webm">
   </video>
-  
-  
-  
-  <!-- <img-->
-  <!--  class="mobileStackVideo"-->
-  <!--  src="{{ asset('assets/f_assets/image/homepage_2_banner/fm-mob-view.jpg') }}"-->
-  <!--  alt="Franck Muller"-->
-  <!--  fetchpriority="high"-->
-  <!-->-->
- <!-- <img
-  class="mobileStackVideo"
-  src="{{ asset('assets/f_assets/image/misterio_data/misterio_mobile.jpeg') }}"
-  alt="Divine Treasure"
-  loading="lazy"
-/> -->
-
   </div>
-</section>
+</section> 
 <a href="/collections/gehnawa" class="custom-banner-btn-new d-inline-block d-md-none">{{ __('site.discover_more') }}</a>
     <div class="home-hero-runway" aria-hidden="true"></div>
 </div>

@@ -39,9 +39,33 @@
     color:#666;
 }
 </style>
-<script src="{{ asset('assets/f_assets/js/nav-search.js') }}?v=6"></script>
+@php $cwvLite = !empty($cwvLite); @endphp
+@if($cwvLite)
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+(function () {
+  var SRC = @json(asset('assets/f_assets/js/nav-search.js') . '?v=6');
+  var booted = false;
+  window.__hjBootNavSearch = function (cb) {
+    if (window.HjNavSearch) { if (cb) cb(); return; }
+    if (booted) { if (cb) document.addEventListener('hj:navsearch', cb, { once: true }); return; }
+    booted = true;
+    var s = document.createElement('script');
+    s.src = SRC;
+    s.async = true;
+    s.onload = function () {
+      document.dispatchEvent(new Event('hj:navsearch'));
+      if (cb) cb();
+    };
+    document.head.appendChild(s);
+  };
+})();
+</script>
+@else
+<script src="{{ asset('assets/f_assets/js/nav-search.js') }}?v=6" defer></script>
+@endif
+<script>
+(function () {
+function bootNavSearch() {
   const INITIAL_LIMIT = 10;
   const DEBOUNCE_MS = 250;
   const searchModalEl = document.getElementById('navSearchModal');
@@ -313,5 +337,28 @@ document.addEventListener("DOMContentLoaded", function () {
       clearTimeout(debounceTimer);
     });
   }
-});
+}
+
+@if($cwvLite)
+  function armNavSearch() {
+    if (typeof window.__hjBootNavSearch === 'function') {
+      window.__hjBootNavSearch(bootNavSearch);
+    } else {
+      bootNavSearch();
+    }
+  }
+  ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, armNavSearch, { once: true, passive: true });
+  });
+  window.addEventListener('load', function () {
+    setTimeout(armNavSearch, 5500);
+  });
+@else
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootNavSearch, { once: true });
+  } else {
+    bootNavSearch();
+  }
+@endif
+})();
 </script>

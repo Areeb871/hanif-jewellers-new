@@ -16,6 +16,8 @@ return [
     'discover' => 'Discover',
     'learn_more' => 'Learn More',
     'shop_collection' => 'Shop the collection',
+    'view_all' => 'View All',
+    'watch_brands_pages' => 'Watch brand pages',
     'bespoke_title' => 'Bespoke Collection',
     'bespoke_text_1' => 'Jewellery becomes special when it feels like it was made with someone in mind.',
     'bespoke_text_2' => 'This collection brings together thoughtful design, fine craftsmanship and distinctive details to create pieces that feel personal, refined and full of character.',

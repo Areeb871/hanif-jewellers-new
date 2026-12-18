@@ -19,9 +19,12 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\SolitaireProductAdminController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\BankAlfalahPaymentController;
+use App\Http\Controllers\EnquireController;
 
 
 use App\Models\Tags;
+use App\Support\SiteRegion;
+
 Route::get('/clear/{key}', function ($key) {
     abort_unless($key === env('CLEAR_CACHE_KEY'), 403);
 
@@ -35,6 +38,15 @@ Route::post('/register-user', [AuthController::class, 'registerUser'])->name('re
 Route::post('/login-user', [AuthController::class, 'loginUser'])->name('login-user');
 
 Route::get('/', [HomeController::class, 'index'])->name('index');
+
+// Region path format: /en-pk/ /en-uae/ /ar-uae/ (replaces ?region=pk|uae|ar)
+Route::get('/{siteLocale}', [HomeController::class, 'index'])
+    ->whereIn('siteLocale', array_keys(\App\Support\SiteRegion::CODES))
+    ->name('site.locale.home');
+Route::get('/{siteLocale}/', [HomeController::class, 'index'])
+    ->whereIn('siteLocale', array_keys(\App\Support\SiteRegion::CODES));
+
+Route::post('/newsletter', [EnquireController::class, 'newsletter'])->name('newsletter.subscribe');
 Route::post('/set-currency', [CurrencyController::class, 'set'])->name('set.currency');
 Route::post('/locale', function (Request $request) {
     // Presets: PK (default English/PKR), UAE (English/AED), عربي (Arabic/UAE).
@@ -62,28 +74,20 @@ Route::post('/locale', function (Request $request) {
     $request->session()->put('market_source', $isAuto ? 'geo' : 'manual');
     $request->session()->save();
 
-    $region = $choice === 'ar' ? 'ar' : ($choice === 'uae' ? 'uae' : 'pk');
+    $code = \App\Support\SiteRegion::fromRegion($choice);
     $referer = (string) $request->headers->get('referer', '');
-    $autoQuery = $isAuto ? '&auto=1' : '';
 
-    // Always land on a region URL so live/CDN caches of "/" cannot keep
-    // serving the Pakistan homepage after UAE or Arabic is selected.
+    // Locator / social-links stay on the same page (session already switched).
     if (str_contains($referer, '/locator') || str_contains($referer, '/social-links')) {
         $target = $referer;
-        $separator = str_contains($target, '?') ? '&' : '?';
-        if (! str_contains($target, 'region=')) {
-            $target .= $separator.'region='.$region;
-        } else {
-            $target = preg_replace('/([?&])region=[^&]*/', '${1}region='.$region, $target) ?: $target;
-        }
-        if ($isAuto && ! str_contains($target, 'auto=')) {
-            $target .= (str_contains($target, '?') ? '&' : '?').'auto=1';
-        }
+        $target = preg_replace('/([?&])region=[^&]*/', '$1', $target) ?: $target;
+        $target = preg_replace('/\?&/', '?', $target) ?: $target;
+        $target = preg_replace('/[?&]$/', '', $target) ?: $target;
 
         return redirect()->to($target);
     }
 
-    return redirect()->to(url('/').'?region='.$region.$autoQuery);
+    return redirect()->to(\App\Support\SiteRegion::homeUrl($code, $isAuto));
 })->name('locale.set');
 Route::get('/collections/online-shopping-store', [HomeController::class, 'Online_Shopping_Store']);
 Route::get('/pages/contact-us', [HomeController::class, 'contact_us'])->name('contact-us');
@@ -109,6 +113,9 @@ Route::redirect('/care-instructions', '/pages/care-instructions', 301);
 Route::get('/collections/bovet', [HomeController::class, 'bovet']);
 Route::get('/collections/high-end', [HomeController::class, 'high_end']);
 Route::get('/highend-jewellery', [HomeController::class, 'highend']);
+Route::get('/collections/bespoke', fn () => app(HomeController::class)->collectionHub('bespoke'))->name('collections.bespoke');
+Route::get('/collections/bridals', fn () => app(HomeController::class)->collectionHub('bridals'))->name('collections.bridals');
+Route::get('/collections/lifestyle', fn () => app(HomeController::class)->collectionHub('lifestyle'))->name('collections.lifestyle');
 Route::get('ehed', [HomeController::class, 'ehed'])->name('ehed');
 Route::get('collections/cleopatra', [HomeController::class, 'cleopatra'])->name('cleopatra');
 Route::redirect('cleopatra', '/collections/cleopatra', 301);
@@ -334,6 +341,47 @@ Route::middleware(['web', 'auth'])->prefix('admin')->group(function () {
     
 
 });
+
+// Navbar search catalog — lazy-loaded so homepage HTML stays small (FCP/LCP)
+Route::get('/api/search-items', function (Request $request) {
+    $items = app(\App\Services\ProductSearchService::class)->itemsForCurrentPage();
+
+    return response()
+        ->json($items)
+        ->header('Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
+})->name('api.search-items');
+
+// Search analytics (unsuccessful queries, popular keywords, conversions)
+Route::post('/api/search-analytics', function (Request $request) {
+    $query = trim(mb_substr((string) $request->input('query', ''), 0, 255));
+    if ($query === '') {
+        return response()->json(['ok' => true]);
+    }
+
+    $hadResults = filter_var($request->input('had_results', false), FILTER_VALIDATE_BOOLEAN);
+    $converted = filter_var($request->input('converted', false), FILTER_VALIDATE_BOOLEAN);
+
+    try {
+        \App\Models\SearchLog::create([
+            'query' => $query,
+            'results_count' => (int) $request->input('results_count', 0),
+            'had_results' => $hadResults,
+            'converted' => $converted,
+            'clicked_url' => $request->filled('clicked_url')
+                ? mb_substr((string) $request->input('clicked_url'), 0, 500)
+                : null,
+            'market' => session('market'),
+            'locale' => app()->getLocale(),
+            'source' => mb_substr((string) $request->input('source', 'nav'), 0, 32),
+            'session_id' => substr((string) $request->session()->getId(), 0, 64),
+        ]);
+    } catch (\Throwable $e) {
+        // Table may not be migrated yet — fail open.
+        report($e);
+    }
+
+    return response()->json(['ok' => true]);
+})->name('api.search-analytics');
 
 // Product card partial rendering route
 Route::post('/api/render-product-card', function (Request $request) {

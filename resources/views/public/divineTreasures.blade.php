@@ -340,7 +340,7 @@ body.divine-modal-open {
 
 
 
-<!-- 🧠 JS + CSS -->
+<!-- ?? JS + CSS -->
 <style>
     .divine-slider-wrap {
         width: 100vw;
@@ -433,7 +433,7 @@ body.divine-modal-open {
 
 
 
-<!-- 💡 JS: Slider + Modal Controls -->
+<!-- ?? JS: Slider + Modal Controls -->
 
 
 

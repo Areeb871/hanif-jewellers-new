@@ -375,7 +375,7 @@ html, body{
         </div>
     </div>
 </section>
-{{-- ✅ SWIPER PRODUCT SLIDER (Desktop + Mobile) --}}
+{{-- ? SWIPER PRODUCT SLIDER (Desktop + Mobile) --}}
 <section class="onlineStore">
     <div class="swiper productSwiper">
         <div class="swiper-wrapper">
@@ -505,7 +505,7 @@ document.querySelectorAll(".productSwiper").forEach((swiperEl) => {
         grabCursor: true,
         watchOverflow: true,
 
-        // ✅ IMPORTANT: use breakpoints (your code was missing "breakpoints:")
+        // ? IMPORTANT: use breakpoints (your code was missing "breakpoints:")
         breakpoints: {
             // Mobile: 1 full image
             0: {

@@ -1,4 +1,4 @@
-@extends('public.layouts.header_black_white_fixed')
+@extends('public.layouts.header_new')
 @section('title', 'Selene')
 
 @section('content')

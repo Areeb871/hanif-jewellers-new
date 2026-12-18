@@ -203,11 +203,22 @@ body{ margin:0; font-family:'OptimaNovaLTPro, sans-serif'; background:#fff; }
   scrollbar-width: none;
 }
 .main-nav::-webkit-scrollbar{ display:none; }
-.main-nav a{
+/* Top-level nav only — keep mega-menu columns independent */
+.main-nav > a,
+.main-nav > .dropdown > .dropdown-toggle{
   text-decoration: none;
   color: var(--text);
   opacity: .9;
   flex: 0 0 auto;
+}
+.dropdown-menu.mega-menu,
+.dropdown-menu.mega-menu *{
+  white-space: normal;
+}
+.dropdown-menu.mega-menu .mega-link{
+  color: #222 !important;
+  opacity: 1 !important;
+  flex: initial !important;
 }
 .header-static-tools{
   position: absolute;
@@ -571,6 +582,14 @@ header .dropdown-menu.mega-menu .carousel-underline-wrapper::after{
 @media (max-width: 1200px){
   header .dropdown-menu.mega-menu .swiper-wrapper{
     column-gap: 50px;
+  }
+}
+
+/* Desktop hover: open Jewellery mega without click */
+@media (hover: hover) and (min-width: 992px){
+  .main-nav .hj-mega:hover > .dropdown-menu.mega-menu,
+  .main-nav .hj-mega:focus-within > .dropdown-menu.mega-menu{
+    display: block !important;
   }
 }
 
@@ -1168,6 +1187,45 @@ document.addEventListener("DOMContentLoaded", function () {
   const desktopHeader = document.querySelector(".luxury-header");
   const mobileHeader = document.querySelector("header.mobile-header-main");
   const spacer = document.querySelector(".header-spacer");
+
+  // Jewellery mega: open on hover (desktop), click on touch/mobile
+  document.querySelectorAll(".hj-mega").forEach(function (mega) {
+    var toggle = mega.querySelector(".dropdown-toggle");
+    var menu = mega.querySelector(".dropdown-menu");
+    var closeTimer = null;
+    var canHover = window.matchMedia("(hover: hover) and (min-width: 992px)").matches;
+
+    function openMega() {
+      clearTimeout(closeTimer);
+      mega.classList.add("show");
+      if (menu) menu.classList.add("show");
+      if (toggle) toggle.setAttribute("aria-expanded", "true");
+    }
+
+    function closeMega() {
+      mega.classList.remove("show");
+      if (menu) menu.classList.remove("show");
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+    }
+
+    function scheduleClose() {
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(closeMega, 120);
+    }
+
+    if (canHover) {
+      if (toggle) toggle.removeAttribute("data-bs-toggle");
+      mega.addEventListener("mouseenter", openMega);
+      mega.addEventListener("mouseleave", scheduleClose);
+      if (menu) {
+        menu.addEventListener("mouseenter", function () { clearTimeout(closeTimer); openMega(); });
+        menu.addEventListener("mouseleave", scheduleClose);
+      }
+      if (toggle) {
+        toggle.addEventListener("click", function (e) { e.preventDefault(); });
+      }
+    }
+  });
 
   if (!spacer) return;
 

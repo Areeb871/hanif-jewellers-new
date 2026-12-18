@@ -1,4 +1,4 @@
-@extends('public.layouts.header_latest')
+@extends('public.layouts.header_new')
 @section('title', optional($subcategory)->name ?? optional($category)->name ?? 'Collection')
 
 @section('content')

@@ -7,47 +7,120 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 @endif
 <style>
-.hj-lang-switch {
+/* Region globe dropdown (replaces old PAK | UAE | عربي text switch) */
+.hj-region {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
     margin: 0;
     color: inherit;
-    font-size: 11px;
-    letter-spacing: 1.2px;
-    line-height: 1;
+    z-index: 10040;
 }
-.hj-lang-switch button {
-    background: none;
+.hj-region__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 4px 2px;
     border: 0;
-    padding: 0;
-    font: inherit;
-    letter-spacing: inherit;
+    background: none;
     color: inherit;
     cursor: pointer;
-    opacity: 0.45;
+    line-height: 1;
 }
-.hj-lang-switch button.is-active {
-    opacity: 1;
+.hj-region__globe {
+    width: 18px;
+    height: 18px;
+    display: block;
 }
-.hj-lang-switch button[lang="ar"] {
-    font-family: "Cairo", sans-serif;
-    letter-spacing: 0;
-    text-transform: none;
+.hj-region__chevron {
+    width: 10px;
+    height: 7px;
+    display: block;
+    opacity: 0.85;
+    transition: transform 0.18s ease;
+}
+.hj-region.is-open .hj-region__chevron {
+    transform: rotate(180deg);
+}
+.hj-region__menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    inset-inline-end: 0;
+    min-width: 180px;
+    padding: 6px 0;
+    background: rgba(20, 20, 20, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(20px) saturate(1.5);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    z-index: 10050;
+}
+/* Soft glass tip — blends into panel (no solid border diamond) */
+.hj-region__menu::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    inset-inline-end: 16px;
+    width: 16px;
+    height: 8px;
+    background: rgba(20, 20, 20, 0.45);
+    border: 0;
+    box-shadow: none;
+    clip-path: polygon(50% 0, 0 100%, 100% 100%);
+    -webkit-clip-path: polygon(50% 0, 0 100%, 100% 100%);
+    pointer-events: none;
+}
+.hj-region__form {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+.hj-region__option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 10px 14px;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    background: transparent;
+    color: #fff;
     font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-align: start;
+    cursor: pointer;
+    white-space: nowrap;
 }
-.hj-lang-switch button[value="pk"],
-.hj-lang-switch button[value="uae"] {
-    text-transform: uppercase;
+.hj-region__option:last-child {
+    border-bottom: 0;
 }
-.hj-lang-divider {
-    opacity: 0.4;
+.hj-region__option:hover,
+.hj-region__option:focus {
+    background: rgba(255, 255, 255, 0.12);
+    outline: none;
+}
+.hj-region__option img {
+    width: 22px;
+    height: 16px;
+    object-fit: cover;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+.hj-region__option[lang="ar"] span {
+    font-family: "Cairo", "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 0;
 }
 .hj-lang-mobile {
     padding: 16px 20px 4px;
 }
-.mobile-nav-icons .hj-lang-switch {
-    color: #111;
+.mobile-nav-icons .hj-region,
+.mobile-nav-icons .hj-region__trigger {
+    color: inherit;
     margin-inline-end: 4px;
 }
 .hj-lang-mobile-bar {
@@ -57,14 +130,9 @@
     padding: 0 8px 8px;
     color: #111;
 }
-.hj-lang-mobile-bar .hj-lang-switch {
-    gap: 10px;
-    flex-wrap: nowrap;
-    white-space: nowrap;
-}
-.hj-lang-mobile-bar .hj-lang-switch button {
-    padding: 6px 2px;
-    min-height: 32px;
+.hj-lang-mobile-bar .hj-region,
+.hj-lang-mobile-bar .hj-region__trigger {
+    color: #111;
 }
 html[dir="rtl"] body {
     font-family: "Cairo", "Helvetica Neue", Arial, sans-serif !important;
@@ -82,10 +150,11 @@ html[dir="rtl"] .mega-menu .mega-heading,
 html[dir="rtl"] .menu-section-title {
     font-family: "Cairo", sans-serif;
 }
-.header-static-tools .hj-lang-switch {
+.header-static-tools .hj-region,
+.header-static-tools .hj-region__trigger {
     position: relative;
     z-index: 10030;
-    color: #111;
+    color: inherit;
     margin-inline-end: 8px;
 }
 html:not([dir="rtl"]) .luxury-header .main-nav,
@@ -94,25 +163,11 @@ html:not([dir="rtl"]) .luxury-header .main-nav button,
 html:not([dir="rtl"]) .luxury-header .header-left,
 html:not([dir="rtl"]) .luxury-header .header-left a,
 html:not([dir="rtl"]) .luxury-header .header-right,
-html:not([dir="rtl"]) .luxury-header .header-static-tools,
-html:not([dir="rtl"]) .luxury-header .hj-lang-switch,
-html:not([dir="rtl"]) .luxury-header .hj-lang-switch button {
+html:not([dir="rtl"]) .luxury-header .header-static-tools {
     font-family: "Argent CF", Georgia, serif !important;
     font-weight: 100 !important;
     font-size: 14px !important;
     font-synthesis: none !important;
-}
-html:not([dir="rtl"]) header.mobile-header-main .hj-lang-switch,
-html:not([dir="rtl"]) header.mobile-header-main .hj-lang-switch button {
-    font-family: "Argent CF", Georgia, serif !important;
-    font-weight: 100 !important;
-    font-size: 11px !important;
-    letter-spacing: 0.7px !important;
-    font-synthesis: none !important;
-}
-html:not([dir="rtl"]) header.mobile-header-main .hj-lang-switch button[lang="ar"] {
-    font-size: 12px !important;
-    letter-spacing: 0 !important;
 }
 html[dir="rtl"] .mega-menu .mega-heading::after,
 html[dir="rtl"] .menu-section-title::after {
@@ -369,16 +424,36 @@ window.__HJ_REGION = {
     }
 
     var current = cfg.market === 'uae' ? 'uae' : 'pk';
+    var codeMap = { pk: 'en-pk', uae: 'en-uae', ar: 'ar-uae' };
+    var wantedCode = codeMap[detected] || 'en-pk';
+    var path = window.location.pathname.replace(/\/+$/, '') || '/';
+    var parts = path.replace(/^\/+/, '').split('/');
+    var currentCode = (parts[0] === 'en-pk' || parts[0] === 'en-uae' || parts[0] === 'ar-uae') ? parts[0] : '';
+    var isHome = path === '/' || (currentCode && parts.length === 1);
     var params = new URLSearchParams(window.location.search);
-    if (detected === current && (params.get('region') === detected || !params.get('region'))) {
-        return;
-    }
-    if (params.get('region') === detected && params.get('auto') === '1') {
+
+    // Path region format is for homepage URLs only.
+    if (!isHome) {
+        if (detected === current) {
+            return;
+        }
+        params.set('region', detected);
+        params.delete('auto');
+        var otherQs = params.toString();
+        window.location.replace(window.location.pathname + (otherQs ? '?' + otherQs : '') + window.location.hash);
         return;
     }
 
-    params.set('region', detected);
-    params.set('auto', '1');
-    window.location.replace(window.location.pathname + '?' + params.toString() + window.location.hash);
+    if (detected === current && (currentCode === wantedCode || (!currentCode && !params.get('region')))) {
+        return;
+    }
+    if (currentCode === wantedCode) {
+        return;
+    }
+
+    params.delete('region');
+    params.delete('auto');
+    var homeQs = params.toString();
+    window.location.replace('/' + wantedCode + '/' + (homeQs ? '?' + homeQs : '') + window.location.hash);
 })();
 </script>

@@ -1,4 +1,25 @@
 @extends('public.layouts.header_new')
+@section('title', 'Home')
+<head>
+<!-- Meta Pixel Code -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '6885605118221115');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=6885605118221115&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+
 
 @section('content')
 <style>
@@ -1369,27 +1390,40 @@ section.watch .addToCartProductDetailsTop .carousel-control-next:hover {
 
 section.watch .addToCartProductDetailsTop .carousel-control-prev-icon,
 section.watch .addToCartProductDetailsTop .carousel-control-next-icon {
-    width: 10px;
-    height: 10px;
-    border: none;
+    display: block;
+    width: 22px;
+    height: 22px;
+    border: none !important;
     border-radius: 0;
     background-color: transparent;
-    background-image: none;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 18px 18px;
     box-shadow: none;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    opacity: 1;
+    transform: none !important;
 }
 
+/* Clear chevron arrows (not the old crop-mark / L-border trick) */
 section.watch .addToCartProductDetailsTop .carousel-control-prev-icon {
-    border-right: 1.5px solid #9a9a9a;
-    border-bottom: 1.5px solid #9a9a9a;
-    transform: rotate(135deg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 18l-6-6 6-6'/%3E%3C/svg%3E");
 }
 
 section.watch .addToCartProductDetailsTop .carousel-control-next-icon {
-    border-right: 1.5px solid #9a9a9a;
-    border-bottom: 1.5px solid #9a9a9a;
-    transform: rotate(-45deg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E");
+}
+
+/* Keep chevrons correct in Arabic RTL (do not flip with scaleX) */
+html[dir="rtl"] section.watch .addToCartProductDetailsTop .carousel-control-prev-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E");
+    transform: none !important;
+}
+
+html[dir="rtl"] section.watch .addToCartProductDetailsTop .carousel-control-next-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 18l-6-6 6-6'/%3E%3C/svg%3E");
+    transform: none !important;
 }
 
 /* Keep the complete product artwork visible, including on hover. */

@@ -1,4 +1,4 @@
-@extends('public.layouts.header_latest')
+@extends('public.layouts.header_black_white_fixed')
 @section('title', 'Solitaire')
 
 @section('content')
@@ -311,13 +311,13 @@
             <p>A perfect solitaire ring lets your gorgeous diamond take the center stage so everyone can admire it
                 along with you. Browse through our stylish solitaire rings in the latest couture designs and find
                 the one that tells your lovestory to perfection.</p>
-            <p>Can you do any better than perfection? Well, thatâ€™s a tough act to follow. The lady who is drawn to
+            <p>Can you do any better than perfection? Well, that’s a tough act to follow. The lady who is drawn to
                 the sophistication of a solitaire ring knows her mind. She knows what she likes, and reveals a
                 confidence born of a developed</p>
-            <p>sense of styleâ€”you donâ€™t followâ€”you lead the way with your effortless chic. There are so many ways to
-                personalize your solitaire ring, weâ€™ll let you decide how you want to show your style. Rose gold or
+            <p>sense of style—you don’t follow—you lead the way with your effortless chic. There are so many ways to
+                personalize your solitaire ring, we’ll let you decide how you want to show your style. Rose gold or
                 platinum can be your</p>
-            <p>heartâ€™s desire. But so can princess cut diamonds, or a romantic heart shaped stone. Your choice will
+            <p>heart’s desire. But so can princess cut diamonds, or a romantic heart shaped stone. Your choice will
                 be simply perfection.</p>
         </div> -->
     </section>

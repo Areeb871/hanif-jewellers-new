@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\SiteRegion;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,11 +24,21 @@ class SetLocale
         $source = $request->session()->get('market_source');
         $publicIp = $this->clientIp($request);
 
+        $pathCode = SiteRegion::codeFromRequestPath($request->path());
         $region = strtolower((string) $request->query('region', ''));
         $isAuto = $request->query('auto') === '1';
         $detectedMarket = null;
 
-        if (in_array($region, ['pk', 'uae', 'ar'], true)) {
+        if ($pathCode) {
+            $resolved = SiteRegion::resolve($pathCode);
+            $locale = $resolved['locale'];
+            $market = $resolved['market'];
+            if ($isAuto) {
+                $source = 'geo';
+            } elseif (! ($source === 'geo' && $request->session()->get('market') === $market)) {
+                $source = 'manual';
+            }
+        } elseif (in_array($region, ['pk', 'uae', 'ar'], true)) {
             [$locale, $market] = match ($region) {
                 'uae' => ['en', 'uae'],
                 'ar' => ['ar', 'uae'],
@@ -69,13 +80,46 @@ class SetLocale
         $request->session()->put('market_source', $source);
         $request->session()->put('market_ip', $publicIp);
 
+        // Old query format → path format: /?region=pk&auto=1 → /en-pk/
+        if (
+            $request->isMethod('GET')
+            && in_array($region, ['pk', 'uae', 'ar'], true)
+            && ! $pathCode
+        ) {
+            $code = SiteRegion::fromRegion($region);
+            $target = '/'.$code.'/';
+            $query = $request->query();
+            unset($query['region'], $query['auto']);
+            $qs = http_build_query($query);
+
+            return redirect()->to($target.($qs !== '' ? '?'.$qs : ''), 302);
+        }
+
+        // Strip visible ?auto=1 from region home URLs (session already has market_source).
+        if (
+            $request->isMethod('GET')
+            && $pathCode
+            && $request->query->has('auto')
+        ) {
+            $query = $request->query();
+            unset($query['auto'], $query['region']);
+            $qs = http_build_query($query);
+            $path = '/'.$pathCode.'/';
+
+            return redirect()->to($path.($qs !== '' ? '?'.$qs : ''), 302);
+        }
+
+        // Geo homepage → /en-pk/ or /en-uae/
         if (
             $request->isMethod('GET')
             && $request->routeIs('index')
+            && ! $pathCode
             && ! $request->query->has('region')
             && in_array($detectedMarket, ['pk', 'uae'], true)
         ) {
-            return redirect()->to(url('/').'?region='.$detectedMarket.'&auto=1');
+            return redirect()->to(
+                SiteRegion::homeUrl(SiteRegion::fromRegion($detectedMarket), true)
+            );
         }
 
         return $next($request);
@@ -89,10 +133,7 @@ class SetLocale
     }
 
     /**
-     * Free only: country header already on the request (Cloudflare / host).
-     * No outbound geo API.
-     *
-     * @return array{0: string, 1: ?string} [visitor ip, market pk|uae, or null when unknown]
+     * @return array{0: string, 1: ?string}
      */
     private function detectRegion(Request $request): array
     {

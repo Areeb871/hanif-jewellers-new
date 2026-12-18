@@ -63,6 +63,11 @@ class Products extends Model
 
     public static function currentMarket(): string
     {
+        $pathCode = \App\Support\SiteRegion::codeFromRequestPath();
+        if ($pathCode) {
+            return \App\Support\SiteRegion::resolve($pathCode)['market'];
+        }
+
         $region = request()?->query('region');
         if ($region === 'uae' || $region === 'ar') {
             return 'uae';
